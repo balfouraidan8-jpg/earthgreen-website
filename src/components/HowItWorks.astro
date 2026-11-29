@@ -1,0 +1,41 @@
+---
+import Icon from './Icon.astro';
+const steps = [
+  { icon: 'camera', title: 'Tell us about the job', text: 'Use the quote form, call or WhatsApp. A few photos of the garden help us quote faster.' },
+  { icon: 'chat', title: 'Get a clear quote', text: 'You’ll get a straightforward price and what’s included, before any work starts. No obligation.' },
+  { icon: 'calendar', title: 'We turn up and get it done', text: 'On the day we agreed, ready to work. We clean up after ourselves and take the green waste away.' },
+] as const;
+---
+<ol class="steps" role="list">
+  {steps.map((s, i) => (
+    <li class="step" data-reveal style={`transition-delay:${i * 90}ms`}>
+      <span class="num" aria-hidden="true">{i + 1}</span>
+      <div class="icon"><Icon name={s.icon} size={26} /></div>
+      <h3>{s.title}</h3>
+      <p>{s.text}</p>
+    </li>
+  ))}
+</ol>
+<style>
+  .steps { display: grid; gap: 20px; grid-template-columns: 1fr; counter-reset: s; position: relative; }
+  @media (min-width: 860px) {
+    .steps { grid-template-columns: repeat(3, 1fr); gap: 28px; }
+    .steps::before {
+      content: ''; position: absolute; top: 44px; left: 8%; right: 8%; height: 6px; border-radius: 3px;
+      background: linear-gradient(90deg, var(--lime), var(--leaf), var(--stem));
+    }
+  }
+  .step { position: relative; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px 24px; }
+  .num {
+    position: absolute; top: 18px; right: 20px;
+    font-family: var(--font-display); font-weight: 800; font-size: 3.4rem; line-height: 1;
+    color: var(--sand); -webkit-text-stroke: 1px var(--sand-300);
+  }
+  .icon {
+    width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center;
+    background: var(--soil); color: var(--lime); position: relative; z-index: 1;
+    box-shadow: 0 0 0 6px var(--paper);
+  }
+  h3 { margin-top: 1.2rem; font-size: var(--step-1); }
+  p { margin-top: 0.5rem; color: var(--ink-muted); }
+</style>

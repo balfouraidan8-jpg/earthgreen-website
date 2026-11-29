@@ -1,0 +1,84 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import BeforeAfter from '../components/BeforeAfter.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import { breadcrumbs } from '../lib/schema';
+
+const jobs = (await getCollection('gallery', ({ data }) => !data.draft)).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const withService = await Promise.all(jobs.map(async (j) => ({ job: j, service: await getEntry(j.data.service) })));
+const fmt = new Intl.DateTimeFormat('en-AU', { month: 'long', year: 'numeric' });
+---
+<BaseLayout
+  title="Our Work: Before & After Garden Photos"
+  description="Before-and-after photos of genuine Earth Green garden maintenance and clean-up jobs around Victoria Park and Perth's south-east suburbs."
+  schema={[breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Our work', path: '/our-work/' }])]}
+>
+  <PageHero
+    eyebrow="Our work"
+    title='Before & after, <span class="mark">for real</span>'
+    lede="Every photo on this page is from an actual Earth Green job, shared with the customer’s permission. No stock photos and no borrowed results."
+    crumbs={[{ name: 'Our work' }]}
+  />
+
+  <section class="section-tight bg-paper">
+    <div class="wrap">
+      {withService.length > 0 ? (
+        <ul class="jobs" role="list">
+          {withService.map(({ job, service }) => (
+            <li>
+              <article class="job card">
+                <BeforeAfter before={job.data.before} after={job.data.after} beforeAlt={job.data.beforeAlt} afterAlt={job.data.afterAlt} label={job.data.title} />
+                <div class="meta">
+                  <h2>{job.data.title}</h2>
+                  <p class="tags">
+                    <span class="chip"><Icon name="pin" size={14} /> {job.data.suburb}</span>
+                    {service && <a class="chip chip-lime" href={`/services/${service.id}/`}>{service.data.shortTitle}</a>}
+                    <span class="chip">{fmt.format(job.data.date)}</span>
+                  </p>
+                  {job.data.summary && <p class="muted">{job.data.summary}</p>}
+                </div>
+              </article>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <div class="empty">
+          <div class="slots" aria-hidden="true">
+            {[1, 2, 3].map(() => (
+              <div class="slot"><span class="b">Before</span><span class="a">After</span></div>
+            ))}
+          </div>
+          <h2>Our gallery is just getting started</h2>
+          <p class="muted">
+            We’re photographing jobs as we go and will add genuine before-and-afters here. In the meantime, we’re happy to
+            talk you through what we’d do in your garden, and send us photos for a free quote.
+          </p>
+          <div class="btn-row center"><a class="btn" href="/contact/#quote">Get a free quote <Icon name="arrow" /></a><a class="btn btn-outline" href="/services/">Browse services</a></div>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <CtaBand heading="Want a before & after of your own?" location="work_cta" />
+</BaseLayout>
+<style>
+  .jobs { display: grid; gap: 24px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr)); }
+  .job { overflow: hidden; padding: 10px; }
+  .meta { padding: 14px 10px 10px; display: grid; gap: 10px; }
+  .meta h2 { font-size: var(--step-1); }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tags a { text-decoration: none; }
+  .empty { text-align: center; max-width: 720px; margin-inline: auto; padding-block: 20px; }
+  .empty h2 { font-size: var(--step-3); margin-top: 2rem; }
+  .empty p { margin-top: 1rem; }
+  .center { justify-content: center; margin-top: 1.6rem; }
+  .slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .slot { display: flex; aspect-ratio: 4/3; border: 2px dashed var(--sand-300); border-radius: 14px; overflow: hidden; font-family: var(--font-display); font-weight: 800; font-size: 0.85rem; color: var(--soil-500); }
+  .slot span { flex: 1; display: grid; place-items: center; }
+  .slot .b { background: var(--cream); }
+  .slot .a { background: var(--lime-100); color: var(--stem-ink); }
+  @media (max-width: 560px) { .slots { grid-template-columns: 1fr 1fr; } .slot:last-child { display: none; } }
+</style>

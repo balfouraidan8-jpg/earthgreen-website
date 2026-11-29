@@ -1,0 +1,34 @@
+---
+/**
+ * A strip of grass blades, a nod to the grass border on the original flyer.
+ * Drawn as a deterministic SVG (no image file), so it's crisp and tiny.
+ * Place at the top of a section; `color` should match that section's background.
+ */
+interface Props { color?: string; flip?: boolean; class?: string; seed?: number }
+const { color = 'var(--soil)', flip = false, class: className, seed = 7 } = Astro.props;
+
+let s = seed;
+const rand = () => ((s = (s * 9301 + 49297) % 233280) / 233280);
+const W = 1440, H = 40;
+let d = `M0 ${H} `;
+let x = 0;
+while (x < W) {
+  const w = 6 + rand() * 10;
+  const h = 10 + rand() * 28;
+  const lean = (rand() - 0.5) * 12;
+  d += `L${x.toFixed(1)} ${H - 2} Q${(x + w / 2 + lean / 2).toFixed(1)} ${(H - h * 0.6).toFixed(1)} ${(x + w / 2 + lean).toFixed(1)} ${(H - h).toFixed(1)} Q${(x + w / 2).toFixed(1)} ${(H - h * 0.4).toFixed(1)} ${(x + w).toFixed(1)} ${H - 2} `;
+  x += w * 0.75;
+}
+d += `L${W} ${H} Z`;
+---
+<svg
+  class:list={['grass-edge', className, { flip }]}
+  viewBox={`0 0 ${W} ${H}`}
+  preserveAspectRatio="none"
+  aria-hidden="true"
+  focusable="false"
+><path d={d} fill={color} /></svg>
+<style>
+  .grass-edge { display: block; width: 100%; height: clamp(20px, 3vw, 40px); margin-bottom: -1px; }
+  .flip { transform: scaleY(-1); margin-bottom: 0; margin-top: -1px; }
+</style>

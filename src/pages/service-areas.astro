@@ -1,0 +1,83 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import AreaMap from '../components/AreaMap.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import { primaryAreas, nearbyAreas } from '../data/areas';
+import { breadcrumbs } from '../lib/schema';
+import { site } from '../config/site';
+const slug = (n: string) => n.toLowerCase().replace(/\s+/g, '-');
+---
+<BaseLayout
+  title="Gardener in South Perth, Victoria Park & Surrounds"
+  description="Based in Victoria Park, servicing South Perth, Como, Kensington, Applecross, Manning, Mount Pleasant, Maylands, Canning Vale and surrounding suburbs."
+  schema={[breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Service areas', path: '/service-areas/' }])]}
+>
+  <PageHero
+    eyebrow="Service areas"
+    title='Based in Victoria Park. <span class="mark">Working across Perth.</span>'
+    lede="We focus on suburbs close to home, so we spend our time in your garden, not stuck in traffic. That keeps us on time and keeps your quote sensible."
+    crumbs={[{ name: 'Service areas' }]}
+  />
+
+  <section class="section-tight bg-paper">
+    <div class="wrap grid-areas">
+      <div>
+        <h2>Suburbs we service</h2>
+        <ul class="suburbs" role="list">
+          {primaryAreas.map((a) => (
+            <li id={slug(a.name)}>
+              <span class="pin"><Icon name="pin" size={20} /></span>
+              <div>
+                <h3>{a.name} <span class="pc">WA {a.postcode}</span></h3>
+                {a.note && <p class="muted">{a.note}</p>}
+              </div>
+            </li>
+          ))}
+        </ul>
+        <h3 class="nearby-h">Also nearby</h3>
+        <ul class="nearby" role="list">
+          {nearbyAreas.map((a) => <li class="chip">{a.name}</li>)}
+        </ul>
+        <p class="ask">
+          <strong>Don’t see your suburb?</strong> Ask anyway. If it’s practical for us to get to you, we’ll quote. If it isn’t, we’ll say so.
+        </p>
+      </div>
+      <div class="map-col"><AreaMap /></div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="wrap-narrow center-text">
+      <h2>Popular around {site.base.suburb}</h2>
+      <p class="muted">The most requested jobs in our area.</p>
+      <ul class="pop" role="list">
+        <li><a href="/services/lawn-mowing-and-edging/">Lawn mowing in Victoria Park & South Perth</a></li>
+        <li><a href="/services/hedge-trimming-and-shaping/">Hedge trimming in Applecross & Mount Pleasant</a></li>
+        <li><a href="/services/overgrown-garden-clean-ups/">Garden clean-ups across Perth’s south-east</a></li>
+        <li><a href="/services/end-of-lease-garden-clean-ups/">End-of-lease garden clean-ups</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand heading="In our area? Let’s talk." location="areas_cta" />
+</BaseLayout>
+<style>
+  .grid-areas { display: grid; gap: 48px; align-items: start; }
+  @media (min-width: 1000px) { .grid-areas { grid-template-columns: 1fr 1fr; } .map-col { position: sticky; top: 110px; } }
+  h2 { font-size: var(--step-3); margin-bottom: 1.4rem; }
+  .suburbs { display: grid; gap: 4px; }
+  .suburbs li { display: flex; gap: 14px; padding: 14px 10px; border-bottom: 1px solid var(--line); border-radius: 10px; scroll-margin-top: 110px; }
+  .suburbs li:target { background: var(--lime-100); }
+  .pin { flex: none; width: 38px; height: 38px; display: grid; place-items: center; border-radius: 12px; background: var(--lime-100); color: var(--stem-ink); }
+  .suburbs h3 { font-size: var(--step-1); }
+  .pc { font-family: var(--font-body); font-weight: 600; font-size: 0.8em; color: var(--ink-muted); letter-spacing: 0; }
+  .nearby-h { margin-top: 2rem; font-size: var(--step-1); }
+  .nearby { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 0.8rem; }
+  .ask { margin-top: 1.6rem; padding: 18px 20px; background: var(--cream); border-radius: var(--radius-s); border-left: 6px solid var(--lime); }
+  .center-text { text-align: center; }
+  .pop { display: grid; gap: 10px; margin-top: 1.4rem; }
+  .pop a { display: block; padding: 16px 20px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-s); text-decoration: none; font-weight: 700; }
+  .pop a:hover { border-color: var(--leaf); background: var(--lime-100); }
+</style>

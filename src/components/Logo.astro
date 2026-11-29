@@ -1,0 +1,20 @@
+---
+/**
+ * The original Earth Green logo, used unaltered (background made transparent).
+ * Only place it on light backgrounds (cream/white), as on the original flyer.
+ */
+import { Image } from 'astro:assets';
+import logo from '../assets/brand/earth-green-logo.png';
+interface Props { width?: number; class?: string; eager?: boolean }
+const { width = 180, class: className, eager = false } = Astro.props;
+---
+<Image
+  src={logo}
+  alt="Earth Green"
+  width={width}
+  widths={[width, width * 2]}
+  sizes={`${width}px`}
+  class={className}
+  loading={eager ? 'eager' : 'lazy'}
+  fetchpriority={eager ? 'high' : undefined}
+/>

@@ -1,0 +1,37 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import ServiceIcon from './ServiceIcon.astro';
+import Icon from './Icon.astro';
+interface Props { service: CollectionEntry<'services'>; headingLevel?: 'h3' | 'h4' }
+const { service, headingLevel = 'h3' } = Astro.props;
+const H = headingLevel;
+const d = service.data;
+---
+<article class="svc card">
+  <ServiceIcon name={d.icon} size={52} />
+  <H class="title"><a href={`/services/${service.id}/`}>{d.shortTitle}</a></H>
+  <p>{d.summary}</p>
+  {d.byArrangement && <span class="chip">By arrangement</span>}
+  <span class="more" aria-hidden="true">Details <Icon name="arrow" size={18} /></span>
+</article>
+<style>
+  .svc {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    padding: 26px 24px 22px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s;
+  }
+  .svc:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: var(--sand-300); }
+  .svc:focus-within { box-shadow: 0 0 0 3px var(--stem); }
+  .title { font-size: var(--step-1); margin-top: 0.4rem; }
+  .title a { text-decoration: none; }
+  .title a::after { content: ''; position: absolute; inset: 0; border-radius: inherit; } /* whole card clickable */
+  .title a:focus-visible { outline: none; }
+  p { color: var(--ink-muted); flex: 1; }
+  .chip { align-self: flex-start; }
+  .more { display: inline-flex; gap: 6px; align-items: center; font-family: var(--font-display); font-weight: 700; color: var(--stem-ink); margin-top: 0.4rem; }
+  .svc:hover .more :global(svg) { transform: translateX(3px); }
+  .more :global(svg) { transition: transform 0.2s; }
+</style>

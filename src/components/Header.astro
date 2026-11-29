@@ -1,0 +1,152 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { nav, site, contactLinks } from '../config/site';
+const path = Astro.url.pathname;
+const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+---
+<header class="site-header" data-header>
+  <div class="wrap bar">
+    <a href="/" class="brand" aria-label="Earth Green — home">
+      <Logo width={150} eager />
+    </a>
+
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <ul role="list">
+        {nav.map((item) => (
+          <li>
+            <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a>
+          </li>
+        ))}
+        <li class="nav-contact-mobile"><a href="/contact/" aria-current={isCurrent('/contact/') ? 'page' : undefined}>Contact</a></li>
+      </ul>
+      <div class="nav-mobile-cta">
+        <a class="btn btn-lg" href="/contact/#quote" data-track="quote_click" data-track-location="menu">Get a free quote</a>
+        <a class="btn btn-soil btn-lg" href={contactLinks.tel} data-track="call_click" data-track-location="menu"><Icon name="phone" /> {site.phone.display}</a>
+      </div>
+    </nav>
+
+    <div class="actions">
+      <a class="phone" href={contactLinks.tel} data-track="call_click" data-track-location="header">
+        <Icon name="phone" size={20} />
+        <span>{site.phone.display}</span>
+      </a>
+      <a class="btn quote" href="/contact/#quote" data-track="quote_click" data-track-location="header">Free quote</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>
+        <span class="visually-hidden" data-menu-label>Open menu</span>
+        <Icon name="menu" size={26} class="i-open" />
+        <Icon name="close" size={26} class="i-close" />
+      </button>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgb(250 246 236 / 0.92);
+    backdrop-filter: saturate(1.4) blur(10px);
+    -webkit-backdrop-filter: saturate(1.4) blur(10px);
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .site-header.is-scrolled { border-color: var(--line); box-shadow: 0 6px 20px -16px rgb(65 32 10 / 0.5); }
+  .bar { display: flex; align-items: center; gap: 24px; min-height: var(--header-h); }
+  .brand { flex: none; display: block; padding-block: 8px; }
+  .brand :global(img) { width: 150px; height: auto; }
+
+  .nav { margin-left: auto; }
+  .nav ul { display: flex; gap: 4px; }
+  .nav a {
+    display: block;
+    padding: 10px 14px;
+    border-radius: var(--pill);
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.15s;
+  }
+  .nav a:hover { background: var(--sand); }
+  .nav a[aria-current='page'] { background: var(--lime-100); box-shadow: inset 0 -3px 0 var(--lime); }
+  .nav-contact-mobile, .nav-mobile-cta { display: none; }
+
+  .actions { display: flex; align-items: center; gap: 14px; }
+  .phone {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--font-display); font-weight: 700; font-size: 1.05rem;
+    text-decoration: none; white-space: nowrap;
+  }
+  .phone:hover span { text-decoration: underline; text-decoration-color: var(--leaf); text-decoration-thickness: 2px; }
+  .quote { min-height: 46px; padding-inline: 1.2em; }
+  .menu-toggle {
+    display: none;
+    width: 48px; height: 48px;
+    border: 0; border-radius: 14px;
+    background: var(--soil); color: var(--cream);
+    place-items: center;
+  }
+  .menu-toggle :global(.i-close) { display: none; }
+  .menu-toggle[aria-expanded='true'] :global(.i-open) { display: none; }
+  .menu-toggle[aria-expanded='true'] :global(.i-close) { display: block; }
+
+  @media (max-width: 1100px) {
+    .phone span { display: none; }
+    .phone { width: 46px; height: 46px; justify-content: center; border-radius: 50%; background: var(--sand); }
+  }
+
+  @media (max-width: 920px) {
+    .bar { gap: 12px; }
+    .brand :global(img) { width: 128px; }
+    .menu-toggle { display: grid; }
+    .phone { display: none; }
+    .nav {
+      position: fixed;
+      inset: var(--header-h) 0 0 0;
+      background: var(--cream);
+      padding: 20px var(--gutter) 40px;
+      overflow-y: auto;
+      display: none;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .nav.is-open { display: flex; }
+    .nav ul { flex-direction: column; gap: 2px; }
+    .nav a { font-family: var(--font-display); font-size: 1.6rem; font-weight: 700; padding: 12px 8px; border-radius: 12px; border-bottom: 1px solid var(--line); }
+    .nav a[aria-current='page'] { box-shadow: inset 6px 0 0 var(--lime); padding-left: 18px; }
+    .nav-contact-mobile { display: block; }
+    .nav-mobile-cta { display: grid; gap: 12px; }
+  }
+  @media (max-width: 420px) {
+    .quote { display: none; }
+  }
+</style>
+
+<noscript><style>@media (max-width: 920px){ .menu-toggle{display:none !important} .site-header .nav{display:flex !important; position:static; padding:0 0 16px} }</style></noscript>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-header]');
+  const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const label = document.querySelector<HTMLElement>('[data-menu-label]');
+  const nav = document.getElementById('site-nav');
+
+  const setOpen = (open: boolean) => {
+    if (!toggle || !nav) return;
+    toggle.setAttribute('aria-expanded', String(open));
+    nav.classList.toggle('is-open', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+    if (label) label.textContent = open ? 'Close menu' : 'Open menu';
+  };
+  toggle?.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && toggle?.getAttribute('aria-expanded') === 'true') {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+  window.matchMedia('(min-width: 921px)').addEventListener('change', (e) => e.matches && setOpen(false));
+
+  const onScroll = () => header?.classList.toggle('is-scrolled', window.scrollY > 8);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+</script>

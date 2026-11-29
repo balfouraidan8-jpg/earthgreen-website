@@ -1,0 +1,26 @@
+---
+interface Props { eyebrow: string; title: string; lede?: string; crumbs?: { name: string; href?: string }[] }
+const { eyebrow, title, lede, crumbs = [] } = Astro.props;
+---
+<section class="page-hero grain">
+  <div class="wrap">
+    {crumbs.length > 0 && (
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          {crumbs.map((c) => <li>{c.href ? <a href={c.href}>{c.name}</a> : <span aria-current="page">{c.name}</span>}</li>)}
+        </ol>
+      </nav>
+    )}
+    <div class="ph-body">
+      <p class="eyebrow">{eyebrow}</p>
+      <h1 set:html={title} />
+      {lede && <p class="lede">{lede}</p>}
+      <slot />
+    </div>
+  </div>
+</section>
+<style>
+  .ph-body { margin-top: 1.6rem; display: grid; justify-items: start; }
+  .ph-body :global(.btn-row) { margin-top: 1.6rem; }
+</style>

@@ -1,0 +1,50 @@
+---
+import '@fontsource-variable/outfit';
+import '@fontsource-variable/figtree';
+import '../styles/global.css';
+import Seo, { type SeoProps } from '../components/Seo.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import MobileActionBar from '../components/MobileActionBar.astro';
+import Analytics from '../components/Analytics.astro';
+import { getImage } from 'astro:assets';
+import logo from '../assets/brand/earth-green-logo.png';
+import ogDefault from '../assets/brand/og-default.jpg';
+import { localBusiness } from '../lib/schema';
+
+type Props = SeoProps;
+const props = Astro.props;
+
+const logoImg = await getImage({ src: logo, width: 600, format: 'png' });
+const ogImg = await getImage({ src: ogDefault, width: 1200, format: 'jpg' });
+const business = localBusiness(new URL(logoImg.src, Astro.site).href, new URL(ogImg.src, Astro.site).href);
+const schema = [business, ...(props.schema ?? [])];
+---
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#41200a" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/brand/icon-192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <Seo {...props} schema={schema} />
+    <Analytics />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Header />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+    <MobileActionBar />
+    <script>
+      import '../scripts/attribution';
+    </script>
+  </body>
+</html>

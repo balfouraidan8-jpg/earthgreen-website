@@ -1,0 +1,61 @@
+---
+/**
+ * Google reviews. No ratings or testimonials are invented.
+ * Today: an honest "new business" panel + links to Google (when the Place ID is set).
+ * Later: pass genuine `reviews` fetched from the Google Places API at build time
+ * (see docs/INTEGRATIONS.md → "Google reviews").
+ */
+import Icon from './Icon.astro';
+import { googleReviews } from '../config/site';
+export interface GoogleReview { author: string; rating: number; text: string; relativeTime: string }
+interface Props { reviews?: GoogleReview[]; compact?: boolean }
+const { reviews = [], compact = false } = Astro.props;
+---
+{reviews.length > 0 ? (
+  <div class="reviews">
+    {reviews.map((r) => (
+      <figure class="review card">
+        <div class="stars" role="img" aria-label={`${r.rating} out of 5 stars`}>
+          {Array.from({ length: 5 }, (_, i) => <Icon name="star" size={18} class={i < r.rating ? 'on' : 'off'} />)}
+        </div>
+        <blockquote><p>{r.text}</p></blockquote>
+        <figcaption>{r.author} · <span class="muted">{r.relativeTime} on Google</span></figcaption>
+      </figure>
+    ))}
+  </div>
+) : (
+  <div class:list={['empty', { compact }]}>
+    <div class="g" aria-hidden="true"><Icon name="quote" size={34} /></div>
+    <div class="copy">
+      <h3>Real reviews only, straight from Google</h3>
+      <p>
+        Earth Green is a growing local business. Rather than post testimonials you can’t check, we’ll show genuine
+        Google reviews here as customers leave them.
+      </p>
+      <div class="btn-row">
+        {googleReviews.readUrl && <a class="btn btn-soil" href={googleReviews.readUrl} target="_blank" rel="noopener">See us on Google<span class="visually-hidden"> (opens in a new tab)</span></a>}
+        {googleReviews.writeUrl && <a class="btn btn-outline" href={googleReviews.writeUrl} target="_blank" rel="noopener">Leave a review<span class="visually-hidden"> (opens in a new tab)</span></a>}
+        {!googleReviews.readUrl && !compact && <a class="btn btn-soil" href="/contact/#quote">Be one of our first customers</a>}
+      </div>
+    </div>
+  </div>
+)}
+<style>
+  .reviews { display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
+  .review { padding: 24px; display: grid; gap: 12px; }
+  .stars { display: flex; gap: 2px; }
+  .stars :global(.on) { fill: #e8a400; stroke: #e8a400; }
+  .stars :global(.off) { color: var(--sand-300); }
+  blockquote { font-size: var(--step-0); }
+  figcaption { font-weight: 700; font-size: var(--step--1); }
+  .empty {
+    display: grid; gap: 22px; grid-template-columns: auto 1fr; align-items: start;
+    background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-l);
+    padding: clamp(24px, 4vw, 40px);
+  }
+  @media (max-width: 560px) { .empty { grid-template-columns: 1fr; } }
+  .g { width: 64px; height: 64px; border-radius: 20px; display: grid; place-items: center; background: var(--lime); color: var(--soil); }
+  h3 { font-size: var(--step-2); }
+  p { margin-top: 0.6rem; color: var(--ink-muted); max-width: 58ch; }
+  .btn-row { margin-top: 1.2rem; }
+</style>

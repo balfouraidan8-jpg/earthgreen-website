@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { site, contactLinks } from '../config/site';
+---
+<BaseLayout title="Thanks for your enquiry" description="Your quote request has been received." noindex>
+  <section class="section ty grain">
+    <div class="wrap-narrow inner">
+      <div class="tick" aria-hidden="true"><Icon name="check" size={44} /></div>
+      <h1>Thanks, we’ve got it.</h1>
+      <p class="lede">We’ll be in touch soon using the contact method you chose. If it’s urgent, give us a call.</p>
+      <p class="ref" data-ref hidden>Your reference: <strong data-ref-value></strong></p>
+
+      <div class="notice" data-test hidden>
+        <Icon name="info" />
+        <div>
+          <strong>Test mode: this enquiry was not sent.</strong>
+          The quote form is still being tested, so nothing was stored or delivered. Please call
+          <a href={contactLinks.tel}>{site.phone.display}</a> or WhatsApp us to arrange your quote.
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <a class="btn btn-soil" href={contactLinks.tel}><Icon name="phone" /> {site.phone.display}</a>
+        <a class="btn btn-outline" href="/">Back to home</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+<script>
+  const qs = new URLSearchParams(location.search);
+  const ref = qs.get('ref');
+  if (ref && /^EG-\d{8}-[A-Z0-9]{4}$/.test(ref)) {
+    document.querySelector<HTMLElement>('[data-ref-value]')!.textContent = ref;
+    document.querySelector<HTMLElement>('[data-ref]')!.hidden = false;
+  }
+  if (qs.get('mode') !== 'live') document.querySelector<HTMLElement>('[data-test]')!.hidden = false;
+</script>
+<style>
+  .ty { min-height: 60vh; }
+  .inner { display: grid; gap: 1.2rem; justify-items: start; }
+  .tick { width: 84px; height: 84px; border-radius: 26px; background: var(--lime); display: grid; place-items: center; color: var(--soil); rotate: -6deg; box-shadow: 0 5px 0 #78a800; }
+  h1 { font-size: var(--step-4); }
+  .ref { font-size: var(--step-1); }
+  .notice a { color: inherit; }
+</style>

@@ -1,0 +1,43 @@
+---
+import Icon from './Icon.astro';
+import { contactLinks, site } from '../config/site';
+---
+<nav class="action-bar" aria-label="Quick contact">
+  <a href={contactLinks.tel} data-track="call_click" data-track-location="mobile_bar"><Icon name="phone" /><span>Call</span></a>
+  {site.whatsapp.enabled && (
+    <a href={contactLinks.whatsapp} target="_blank" rel="noopener" data-track="whatsapp_click" data-track-location="mobile_bar"><Icon name="whatsapp" /><span>WhatsApp</span></a>
+  )}
+  <a class="quote" href="/contact/#quote" data-track="quote_click" data-track-location="mobile_bar"><Icon name="chat" /><span>Free quote</span></a>
+</nav>
+<style>
+  .action-bar {
+    position: fixed;
+    inset: auto 10px 10px 10px;
+    z-index: 40;
+    display: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    gap: 6px;
+    padding: 6px;
+    background: var(--soil);
+    border-radius: 20px;
+    box-shadow: var(--shadow-l);
+    padding-bottom: calc(6px + env(safe-area-inset-bottom) * 0.5);
+  }
+  @media (max-width: 767px) { .action-bar { display: grid; } }
+  a {
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    font-size: 0.98rem;
+    white-space: nowrap;
+    min-height: 50px;
+    border-radius: 14px;
+    color: var(--cream);
+    text-decoration: none;
+    font-family: var(--font-display);
+    font-weight: 700;
+  }
+  a:active { background: var(--soil-700); }
+  .quote { background: var(--lime); color: var(--soil); }
+  a :global(svg) { width: 20px; height: 20px; flex: none; }
+  @media (max-width: 359px) { a { font-size: 0.9rem; } a :global(svg) { display: none; } }
+</style>

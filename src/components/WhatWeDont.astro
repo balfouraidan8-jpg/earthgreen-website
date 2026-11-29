@@ -1,0 +1,27 @@
+---
+/** An honest boundary — saves everyone time and builds trust. */
+---
+<aside class="dont" aria-labelledby="dont-h">
+  <h3 id="dont-h">Straight up: what we don’t do</h3>
+  <p>We focus on garden care and property tidy-ups, and we do them properly. We don’t take on:</p>
+  <ul role="list">
+    <li>Major landscaping or construction</li>
+    <li>Large tree removal or climbing work</li>
+    <li>Big planting or garden design projects</li>
+  </ul>
+  <p class="small">If your job needs one of these, we’ll tell you straight away so you’re not left waiting.</p>
+</aside>
+<style>
+  .dont {
+    border: 2px dashed var(--soil-500);
+    border-radius: var(--radius);
+    padding: 26px 26px 22px;
+    background: var(--cream);
+    position: relative;
+  }
+  h3 { font-size: var(--step-1); }
+  p { margin-top: 0.6rem; color: var(--ink-muted); }
+  ul { margin-top: 0.8rem; display: grid; gap: 0.45rem; }
+  li { display: flex; gap: 0.6rem; align-items: baseline; font-weight: 600; }
+  li::before { content: '✕'; color: #a2462b; font-weight: 800; font-size: 0.9em; }
+</style>

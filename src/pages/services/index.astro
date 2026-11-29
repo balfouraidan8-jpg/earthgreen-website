@@ -1,0 +1,55 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import ServiceCard from '../../components/ServiceCard.astro';
+import WhatWeDont from '../../components/WhatWeDont.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import ContactButtons from '../../components/ContactButtons.astro';
+import { breadcrumbs } from '../../lib/schema';
+
+const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+const groups = [
+  { key: 'regular', title: 'Regular garden care', text: 'Ongoing upkeep on a schedule that suits you, or as a one-off.' },
+  { key: 'cleanups', title: 'Clean-ups', text: 'Get an overgrown or messy garden back to a clean starting point.' },
+  { key: 'property', title: 'Property ready', text: 'For tenants, landlords, sellers and anyone with stuff that needs to go.' },
+] as const;
+---
+<BaseLayout
+  title="Gardening & Property Maintenance Services in Perth"
+  description="Lawn mowing, edging, hedge trimming, weeding, pruning, mulching, garden clean-ups, green waste removal and end-of-lease and pre-sale tidy-ups across Perth."
+  schema={[breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Services', path: '/services/' }])]}
+>
+  <PageHero
+    eyebrow="Services"
+    title='Garden care, <span class="mark">done right</span>'
+    lede="Book one service or mix a few together. Every quote is clear about what’s included before we start."
+    crumbs={[{ name: 'Services' }]}
+  >
+    <ContactButtons location="services_hero" size="md" />
+  </PageHero>
+
+  {groups.map((g, i) => (
+    <section class:list={['section-tight', { 'bg-paper': i % 2 === 0 }]} aria-labelledby={`g-${g.key}`}>
+      <div class="wrap">
+        <div class="group-head">
+          <h2 id={`g-${g.key}`}>{g.title}</h2>
+          <p class="muted">{g.text}</p>
+        </div>
+        <div class="grid grid-3">
+          {services.filter((s) => s.data.category === g.key).map((s) => <ServiceCard service={s} />)}
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <section class="section-tight">
+    <div class="wrap-narrow"><WhatWeDont /></div>
+  </section>
+
+  <CtaBand location="services_cta" />
+</BaseLayout>
+<style>
+  .group-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; margin-bottom: 24px; }
+  .group-head h2 { font-size: var(--step-3); }
+</style>

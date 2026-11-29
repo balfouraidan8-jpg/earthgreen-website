@@ -1,0 +1,343 @@
+---
+import { Picture } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactButtons from '../components/ContactButtons.astro';
+import Icon from '../components/Icon.astro';
+import ServiceIcon from '../components/ServiceIcon.astro';
+import HowItWorks from '../components/HowItWorks.astro';
+import WhatWeDont from '../components/WhatWeDont.astro';
+import ReviewsPanel from '../components/ReviewsPanel.astro';
+import BeforeAfter from '../components/BeforeAfter.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import GrassEdge from '../components/GrassEdge.astro';
+import { site } from '../config/site';
+import { primaryAreas } from '../data/areas';
+import { faqSchema } from '../lib/schema';
+
+import heroImg from '../assets/photos/lawn-mower.jpg';
+import catRegular from '../assets/photos/lawn-closeup.jpg';
+import catCleanups from '../assets/photos/lush-garden.jpg';
+import catProperty from '../assets/photos/house-lawn-path.jpg';
+
+const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+const featured = (await getCollection('gallery', ({ data }) => !data.draft && data.featured))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 2);
+
+const categories = [
+  { key: 'regular', title: 'Regular garden care', blurb: 'Keep things neat week to week, fortnight to fortnight.', img: catRegular, alt: 'Close-up of a healthy, freshly mown lawn' },
+  { key: 'cleanups', title: 'Clean-ups', blurb: 'One-off jobs to get an overgrown or messy garden back on track.', img: catCleanups, alt: 'A dense, overgrown garden bed' },
+  { key: 'property', title: 'Property ready', blurb: 'Leases ending, homes selling, rubbish that needs to go.', img: catProperty, alt: 'A tidy home with a neat front lawn and path' },
+] as const;
+
+const promises = [
+  { icon: 'clock', title: 'We turn up when we say', text: 'Reliability is the whole point. If something changes, you’ll hear from us before the day, not after.' },
+  { icon: 'chat', title: 'Clear quotes, no surprises', text: 'You’ll know what’s included and what it costs before we start. Honest advice, even if it’s “you don’t need that”.' },
+  { icon: 'leaf', title: 'A tidy finish', text: 'Edges done, paths blown clean, green waste taken away. We leave it looking finished.' },
+  { icon: 'shield', title: 'You deal with the owner', text: 'Earth Green is owner-operated. The person you talk to is responsible for the work.' },
+] as const;
+
+const faqs = [
+  { q: 'Are quotes free?', a: 'Yes. Quotes are free with no obligation. Sending a few photos through the quote form or WhatsApp usually means we can price the job quickly.' },
+  { q: 'Which suburbs do you cover?', a: `We’re based in ${site.base.suburb} and work across South Perth, Como, Kensington, Applecross, Manning, Mount Pleasant, Maylands, Canning Vale and surrounding Perth suburbs. If you’re not sure, just ask.` },
+  { q: 'Do you do one-off jobs or only regular maintenance?', a: 'Both. Plenty of jobs are one-off clean-ups, end-of-lease or pre-sale tidy-ups. If you’d like regular visits, we can set up a schedule that suits you, with no lock-in contract.' },
+  { q: 'Do you take the green waste away?', a: 'Yes. Clippings, prunings and garden waste from the job are cleaned up and taken away, so you’re not left with an overflowing bin.' },
+  { q: 'Do I need to be home?', a: 'Not necessarily. As long as we can safely get into the garden, we can work while you’re out. We’ll sort out access details when we book.' },
+  { q: 'Do you do landscaping or tree removal?', a: 'No. We focus on garden maintenance and property clean-ups. We don’t take on major landscaping, construction, large tree removal or big planting projects, and we’ll tell you up front if a job is outside what we do.' },
+];
+---
+<BaseLayout
+  title="Gardener & Lawn Mowing in Perth | Earth Green, Victoria Park"
+  description="Owner-operated gardener and lawn mowing in Victoria Park. Hedges, weeding, garden clean-ups and green waste removal across Perth's south-east. Free quotes."
+  schema={[faqSchema(faqs)]}
+>
+  <!-- ============ HERO ============ -->
+  <section class="hero grain" aria-labelledby="hero-h">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Perth gardening & property maintenance</p>
+        <h1 id="hero-h">Perth gardens, <span class="mark">properly</span> looked after.</h1>
+        <p class="lede">
+          Lawn mowing, hedges, weeding and garden clean-ups across {site.base.suburb}, South Perth, Como and surrounding suburbs.
+          Owner-operated, so you deal directly with the person doing the work.
+        </p>
+        <ContactButtons location="hero" />
+        <ul class="hero-ticks" role="list">
+          <li><Icon name="check" size={20} /> Free, no-obligation quotes</li>
+          <li><Icon name="check" size={20} /> Locally owned & operated</li>
+          <li><Icon name="check" size={20} /> Clear pricing before we start</li>
+          {site.publicLiabilityInsured && <li><Icon name="check" size={20} /> Fully insured</li>}
+        </ul>
+      </div>
+
+      <div class="hero-media">
+        <div class="arch">
+          <Picture
+            src={heroImg}
+            formats={['avif', 'webp']}
+            alt="A lawn mower cutting thick green grass"
+            widths={[480, 720, 960, 1280]}
+            sizes="(min-width: 1000px) 520px, 92vw"
+            loading="eager"
+            fetchpriority="high"
+          />
+        </div>
+        <div class="burst" aria-hidden="true">
+          <svg viewBox="0 0 200 200"><path d="M100 4l15 31 31-17 2 35 34 4-18 30 26 23-32 12 10 33-34-5-10 34-24-26-24 26-10-34-34 5 10-33-32-12 26-23-18-30 34-4 2-35 31 17z" /></svg>
+          <span>Free<br />quotes</span>
+        </div>
+        <div class="base-card">
+          <Icon name="pin" size={22} />
+          <div><strong>Based in {site.base.suburb}</strong><span>Servicing Perth’s inner south-east</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SERVICES ============ -->
+  <section class="section bg-paper" aria-labelledby="svc-h">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">What we do</p>
+        <h2 id="svc-h">Everything your garden needs to stay <span class="mark">tidy</span></h2>
+        <p class="lede">From a quick mow to a full clean-up before the removalists arrive. Choose one service or a mix. We’ll quote it as one job.</p>
+      </div>
+
+      <div class="cats">
+        {categories.map((c, i) => (
+          <article class="cat" data-reveal style={`transition-delay:${i * 80}ms`}>
+            <div class="cat-img">
+              <Picture src={c.img} formats={['avif', 'webp']} alt={c.alt} widths={[400, 640, 900]} sizes="(min-width: 1000px) 380px, (min-width: 700px) 50vw, 92vw" />
+            </div>
+            <div class="cat-body">
+              <h3>{c.title}</h3>
+              <p class="muted">{c.blurb}</p>
+              <ul role="list">
+                {services.filter((s) => s.data.category === c.key).map((s) => (
+                  <li>
+                    <a href={`/services/${s.id}/`}>
+                      <ServiceIcon name={s.data.icon} size={34} />
+                      <span>{s.data.shortTitle}</span>
+                      <Icon name="arrow" size={18} class="go" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </article>
+        ))}
+      </div>
+      <p class="all-link"><a class="btn btn-outline" href="/services/">Compare all services <Icon name="arrow" /></a></p>
+    </div>
+  </section>
+
+  <!-- ============ WHY ============ -->
+  <div class="bg-paper"><GrassEdge color="var(--soil)" seed={3} /></div>
+  <section class="section bg-soil on-dark why" aria-labelledby="why-h">
+    <div class="wrap why-grid">
+      <div class="section-head">
+        <p class="eyebrow">Why Earth Green</p>
+        <h2 id="why-h">Small business. <span class="lime">Serious about the basics.</span></h2>
+        <p class="lede">No call centre, no rotating crews you’ve never met. Just reliable work, honest communication and a garden you’re happy to come home to.</p>
+      </div>
+      <ul class="promises" role="list">
+        {promises.map((p, i) => (
+          <li data-reveal style={`transition-delay:${i * 70}ms`}>
+            <span class="p-icon"><Icon name={p.icon} size={24} /></span>
+            <h3>{p.title}</h3>
+            <p>{p.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <div class="bg-cream-edge"><GrassEdge color="var(--soil)" flip seed={11} /></div>
+
+  <!-- ============ HOW IT WORKS ============ -->
+  <section class="section" aria-labelledby="how-h">
+    <div class="wrap">
+      <div class="section-head center">
+        <p class="eyebrow">How it works</p>
+        <h2 id="how-h">Three steps to a sorted garden</h2>
+      </div>
+      <HowItWorks />
+      <div class="how-foot">
+        <WhatWeDont />
+        <div class="how-cta">
+          <h3>Ready when you are</h3>
+          <p class="muted">The quickest way to a price is to send a few photos. It takes about two minutes.</p>
+          <a class="btn btn-lg" href="/contact/#quote" data-track="quote_click" data-track-location="how_it_works">Start my free quote <Icon name="arrow" /></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROOF ============ -->
+  <section class="section bg-sand" aria-labelledby="proof-h">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Proof, not promises</p>
+        <h2 id="proof-h">Our work and our reviews, kept real</h2>
+        <p class="lede">Every before-and-after here is an actual Earth Green job, and every review comes straight from Google. Nothing staged, nothing made up.</p>
+      </div>
+      {featured.length > 0 ? (
+        <div class="grid grid-2">
+          {featured.map((g) => (
+            <figure class="job">
+              <BeforeAfter before={g.data.before} after={g.data.after} beforeAlt={g.data.beforeAlt} afterAlt={g.data.afterAlt} label={g.data.title} />
+              <figcaption><strong>{g.data.title}</strong> · {g.data.suburb}</figcaption>
+            </figure>
+          ))}
+        </div>
+      ) : (
+        <div class="proof-empty">
+          <div class="frame" aria-hidden="true">
+            <span class="b">Before</span><span class="a">After</span>
+            <svg viewBox="0 0 120 60"><path d="M0 50 Q30 20 60 40 T120 30" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 5" /></svg>
+          </div>
+          <div>
+            <h3>Before-and-afters are on the way</h3>
+            <p class="muted">We’re photographing jobs (with customers’ permission) and adding them as we go. <a href="/our-work/">See our work page</a>.</p>
+          </div>
+        </div>
+      )}
+      <div class="proof-reviews"><ReviewsPanel compact /></div>
+    </div>
+  </section>
+
+  <!-- ============ AREAS ============ -->
+  <section class="section-tight areas" aria-labelledby="areas-h">
+    <div class="wrap areas-grid">
+      <div>
+        <p class="eyebrow">Where we work</p>
+        <h2 id="areas-h">Local to {site.base.suburb} and nearby suburbs</h2>
+        <p class="muted">Not on the list? Ask. If it’s practical for us to get to you, we’ll happily quote.</p>
+        <a class="btn btn-soil" href="/service-areas/">View service areas <Icon name="arrow" /></a>
+      </div>
+      <ul class="area-chips" role="list">
+        {primaryAreas.map((a, i) => (
+          <li class:list={['chip', { 'chip-lime': i === 0 }]}><Icon name="pin" size={16} /> {a.name}</li>
+        ))}
+        <li class="chip">+ surrounding suburbs</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="section bg-paper" aria-labelledby="faq-h">
+    <div class="wrap-narrow">
+      <div class="section-head center">
+        <p class="eyebrow">Good questions</p>
+        <h2 id="faq-h">Frequently asked</h2>
+      </div>
+      <Faq faqs={faqs} />
+    </div>
+  </section>
+
+  <CtaBand location="home_cta" />
+</BaseLayout>
+
+<style>
+  /* Hero */
+  .hero { padding-block: clamp(28px, 5vw, 72px) clamp(56px, 7vw, 104px); overflow: hidden; }
+  .hero-grid { display: grid; gap: clamp(36px, 5vw, 64px); align-items: center; }
+  @media (min-width: 1000px) { .hero-grid { grid-template-columns: 1.08fr 0.92fr; } }
+  .hero-copy { display: grid; gap: 1.4rem; justify-items: start; }
+  .hero h1 { font-size: var(--step-5); max-width: 12ch; }
+  .hero-ticks { display: flex; flex-wrap: wrap; gap: 10px 22px; font-weight: 600; margin-top: 0.2rem; }
+  .hero-ticks li { display: inline-flex; align-items: center; gap: 8px; }
+  .hero-ticks :global(svg) { color: var(--stem); background: var(--lime-100); border-radius: 50%; padding: 2px; }
+
+  .hero-media { position: relative; max-width: 560px; justify-self: center; width: 100%; }
+  .arch {
+    border-radius: 280px 280px var(--radius-l) var(--radius-l);
+    overflow: hidden;
+    aspect-ratio: 5 / 6;
+    box-shadow: var(--shadow-l);
+    outline: 8px solid var(--paper);
+  }
+  .arch :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 40% 60%; }
+  .burst {
+    position: absolute; top: 4%; right: -2%;
+    width: clamp(112px, 15vw, 150px); aspect-ratio: 1;
+    display: grid; place-items: center;
+    rotate: 12deg;
+  }
+  .burst svg { position: absolute; inset: 0; fill: var(--lime); filter: drop-shadow(0 6px 10px rgb(44 22 7 / 0.3)); }
+  .burst span { position: relative; font-family: var(--font-display); font-weight: 800; font-size: clamp(1.05rem, 1.6vw, 1.3rem); line-height: 1; text-align: center; text-transform: uppercase; letter-spacing: -0.01em; }
+  @media (prefers-reduced-motion: no-preference) {
+    .burst { animation: wobble 6s ease-in-out infinite; }
+    @keyframes wobble { 50% { rotate: 4deg; } }
+  }
+  .base-card {
+    position: absolute; left: -4%; bottom: 8%;
+    display: flex; gap: 12px; align-items: center;
+    background: var(--soil); color: var(--cream);
+    padding: 14px 20px 14px 16px; border-radius: 18px;
+    box-shadow: var(--shadow-l);
+    rotate: -3deg;
+  }
+  .base-card :global(svg) { color: var(--lime); flex: none; }
+  .base-card div { display: grid; line-height: 1.25; }
+  .base-card strong { font-family: var(--font-display); font-size: 1.1rem; }
+  .base-card span { font-size: 0.9rem; color: #e3d3bd; }
+  @media (max-width: 520px) { .base-card { left: 4%; bottom: -6%; } }
+
+  /* Service categories */
+  .cats { display: grid; gap: 22px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+  .cat { background: var(--cream); border: 1px solid var(--line); border-radius: var(--radius-l); overflow: hidden; display: flex; flex-direction: column; }
+  .cat-img { aspect-ratio: 16 / 9; overflow: hidden; }
+  .cat-img :global(img) { width: 100%; height: 100%; object-fit: cover; transition: scale 0.6s ease; }
+  .cat:hover .cat-img :global(img) { scale: 1.04; }
+  .cat-body { padding: 24px 22px 18px; display: grid; gap: 0.5rem; }
+  .cat-body h3 { font-size: var(--step-2); }
+  .cat-body ul { margin-top: 0.8rem; display: grid; }
+  .cat-body li + li { border-top: 1px solid var(--line); }
+  .cat-body a { display: flex; align-items: center; gap: 12px; padding: 10px 4px; text-decoration: none; font-weight: 700; border-radius: 10px; }
+  .cat-body a:hover { background: var(--lime-100); }
+  .cat-body a span { flex: 1; }
+  .cat-body :global(.go) { color: var(--stem-ink); transition: translate 0.2s; }
+  .cat-body a:hover :global(.go) { translate: 3px 0; }
+  .all-link { margin-top: 32px; text-align: center; }
+
+  /* Why */
+  .why-grid { display: grid; gap: 40px; }
+  @media (min-width: 1000px) { .why-grid { grid-template-columns: 0.9fr 1.1fr; align-items: start; } .why .section-head { position: sticky; top: 120px; } }
+  .why h2 .lime { color: var(--lime); }
+  .promises { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); }
+  .promises li { background: rgb(255 255 255 / 0.05); border: 1px solid rgb(255 255 255 / 0.1); border-radius: var(--radius); padding: 24px; }
+  .p-icon { display: inline-grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; background: var(--lime); color: var(--soil); }
+  .promises h3 { font-size: var(--step-1); margin-top: 1rem; color: #fff; }
+  .promises p { margin-top: 0.5rem; color: #e3d3bd; }
+  .bg-cream-edge { background: var(--cream); }
+
+  /* How */
+  .how-foot { margin-top: 36px; display: grid; gap: 22px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); align-items: stretch; }
+  .how-cta { background: var(--lime-100); border-radius: var(--radius); padding: 28px; display: grid; gap: 0.7rem; align-content: center; justify-items: start; border: 1px solid var(--lime-200); }
+  .how-cta h3 { font-size: var(--step-2); }
+
+  /* Proof */
+  .proof-empty { display: grid; grid-template-columns: auto 1fr; gap: 24px; align-items: center; background: var(--paper); border-radius: var(--radius-l); padding: clamp(22px, 4vw, 36px); border: 1px solid var(--line); }
+  @media (max-width: 560px) { .proof-empty { grid-template-columns: 1fr; } }
+  .proof-empty h3 { font-size: var(--step-2); }
+  .proof-empty p { margin-top: 0.5rem; }
+  .frame { position: relative; width: 180px; height: 110px; border-radius: 14px; border: 2px dashed var(--soil-500); display: flex; color: var(--soil-500); overflow: hidden; }
+  .frame span { flex: 1; display: grid; place-items: center; font-weight: 800; font-family: var(--font-display); font-size: 0.9rem; }
+  .frame .b { background: var(--sand); color: var(--soil-700); }
+  .frame .a { background: var(--lime-100); color: var(--stem-ink); }
+  .frame svg { position: absolute; inset: auto 0 6px 0; height: 40px; width: 100%; }
+  .proof-reviews { margin-top: 22px; }
+  .job figcaption { margin-top: 10px; }
+
+  /* Areas */
+  .areas { border-bottom: 1px solid var(--line); }
+  .areas-grid { display: grid; gap: 32px; align-items: center; }
+  @media (min-width: 900px) { .areas-grid { grid-template-columns: 0.9fr 1.1fr; } }
+  .areas h2 { font-size: var(--step-3); margin: 0.8rem 0; }
+  .areas .btn { margin-top: 1.2rem; }
+  .area-chips { display: flex; flex-wrap: wrap; gap: 10px; }
+  .area-chips .chip { font-size: 1rem; padding: 0.5em 1em; }
+  .area-chips :global(svg) { color: var(--stem); }
+</style>

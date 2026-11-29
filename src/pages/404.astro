@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactButtons from '../components/ContactButtons.astro';
+---
+<BaseLayout title="Page not found" description="Sorry, that page couldn't be found." noindex>
+  <section class="section grain">
+    <div class="wrap-narrow inner">
+      <p class="eyebrow">Error 404</p>
+      <h1>This page has gone to <span class="mark">green waste.</span></h1>
+      <p class="lede">The page you’re after doesn’t exist or has moved. Try one of these instead.</p>
+      <ul class="links" role="list">
+        <li><a href="/services/">Our services</a></li>
+        <li><a href="/service-areas/">Service areas</a></li>
+        <li><a href="/contact/">Contact & free quotes</a></li>
+      </ul>
+      <ContactButtons location="404" size="md" />
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .inner { display: grid; gap: 1.2rem; justify-items: start; }
+  h1 { font-size: var(--step-4); }
+  .links { display: flex; flex-wrap: wrap; gap: 10px 22px; font-weight: 700; }
+</style>

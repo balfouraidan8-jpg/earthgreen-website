@@ -1,0 +1,76 @@
+---
+/**
+ * Distance diagram: each suburb plotted at its approximate real direction and
+ * distance from Victoria Park. Not a street map, just a quick sense of coverage.
+ */
+import { primaryAreas, baseSuburb } from '../data/areas';
+const W = 560, H = 465, cx = 300, cy = 220;
+const kmPerDegLat = 111.0;
+const kmPerDegLng = 111.32 * Math.cos((baseSuburb.lat! * Math.PI) / 180);
+// Square-root scale spreads out the close-in suburbs; rings are labelled in real km.
+const k = 62;
+const r = (km: number) => k * Math.sqrt(km);
+// Which side of the dot each label sits on, chosen to avoid overlaps.
+const leftLabels = new Set(['South Perth', 'Como', 'Applecross', 'Mount Pleasant']);
+const pts = primaryAreas
+  .filter((a) => a.lat && a.lng && a.name !== baseSuburb.name)
+  .map((a) => {
+    const dx = (a.lng! - baseSuburb.lng!) * kmPerDegLng;
+    const dy = (a.lat! - baseSuburb.lat!) * kmPerDegLat;
+    const km = Math.hypot(dx, dy);
+    return { ...a, x: cx + (dx / km) * r(km), y: cy - (dy / km) * r(km), km };
+  });
+// label placement: push labels outward from centre
+const label = (p: (typeof pts)[number]) => {
+  const left = leftLabels.has(p.name);
+  return { x: p.x + (left ? -12 : 12), anchor: left ? 'end' : 'start' };
+};
+const rings = [2, 5, 10];
+---
+<figure class="area-map">
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby="am-title am-desc">
+    <title id="am-title">Service area diagram</title>
+    <desc id="am-desc">
+      Suburbs plotted by approximate distance from Victoria Park: {pts.map((p) => `${p.name} about ${p.km.toFixed(0)} km`).join(', ')}.
+    </desc>
+    <defs>
+      <radialGradient id="am-glow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#a8e602" stop-opacity="0.35" />
+        <stop offset="100%" stop-color="#a8e602" stop-opacity="0" />
+      </radialGradient>
+    </defs>
+    <circle cx={cx} cy={cy} r={r(10)} fill="url(#am-glow)" />
+    {rings.map((km) => (
+      <g>
+        <circle cx={cx} cy={cy} r={r(km)} fill="none" stroke="#c9b894" stroke-width="1" stroke-dasharray="3 5" />
+        <text x={cx + r(km) * 0.72 + 4} y={cy - r(km) * 0.72 - 4} class="ring">{km} km</text>
+      </g>
+    ))}
+    <text x={W - 16} y={30} class="ring" text-anchor="end">N ↑</text>
+    {pts.map((p) => {
+      const l = label(p);
+      return (
+        <g>
+          <line x1={cx} y1={cy} x2={p.x} y2={p.y} stroke="#c9b894" stroke-width="1" />
+          <circle cx={p.x} cy={p.y} r="7" fill="#41200a" />
+          <circle cx={p.x} cy={p.y} r="3" fill="#a8e602" />
+          <text x={l.x} y={p.y + 5} text-anchor={l.anchor} class="lbl">{p.name}</text>
+        </g>
+      );
+    })}
+    <g>
+      <circle cx={cx} cy={cy} r="16" fill="#a8e602" stroke="#41200a" stroke-width="3" />
+      <path d={`M${cx - 6} ${cy + 1} l4 4 8-9`} fill="none" stroke="#41200a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+      <text x={cx + 22} y={cy - 18} class="base">Victoria Park</text>
+    </g>
+  </svg>
+  <figcaption class="small muted">Approximate direction and distance from our Victoria Park base. Not to scale or a street map.</figcaption>
+</figure>
+<style>
+  .area-map { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-l); padding: 16px 16px 14px; }
+  svg { width: 100%; height: auto; }
+  .lbl { font: 700 15px var(--font-body); fill: var(--soil); paint-order: stroke; stroke: var(--paper); stroke-width: 5px; }
+  .base { font: 800 17px var(--font-display); fill: var(--soil); paint-order: stroke; stroke: var(--paper); stroke-width: 5px; }
+  .ring { font: 600 12px var(--font-body); fill: #8b6b4d; }
+  figcaption { text-align: center; margin-top: 6px; }
+</style>

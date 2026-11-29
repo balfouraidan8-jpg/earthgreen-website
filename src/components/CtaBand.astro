@@ -1,0 +1,37 @@
+---
+import ContactButtons from './ContactButtons.astro';
+import GrassEdge from './GrassEdge.astro';
+interface Props { heading?: string; text?: string; location?: string }
+const {
+  heading = 'Let’s get your garden sorted.',
+  text = 'Tell us what needs doing. Photos help. You’ll get a clear, free quote with no obligation.',
+  location = 'cta_band',
+} = Astro.props;
+---
+<section class="cta-band" aria-labelledby="cta-heading">
+  <div class="wrap inner">
+    <div class="copy">
+      <h2 id="cta-heading">{heading}</h2>
+      <p>{text}</p>
+    </div>
+    <ContactButtons location={location} />
+  </div>
+  <GrassEdge color="var(--soil)" seed={21} class="cta-grass" />
+</section>
+<style>
+  .cta-band {
+    background: var(--mown);
+    padding-top: clamp(48px, 7vw, 88px);
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-band :global(.cta-grass) { margin-top: clamp(48px, 7vw, 88px); }
+  /* When the band sits right above the footer, its grass replaces the footer's */
+  :global(main:has(> .cta-band:last-child) + .site-footer > .grass-edge) { display: none; }
+  .inner { display: grid; gap: 28px; align-items: center; grid-template-columns: 1fr; }
+  @media (min-width: 960px) { .inner { grid-template-columns: 1.1fr auto; } }
+  h2 { font-size: var(--step-4); max-width: 16ch; }
+  p { margin-top: 0.8rem; font-size: var(--step-1); max-width: 46ch; font-weight: 500; }
+  .cta-band :global(.btn:not(.btn-soil):not(.btn-wa)) { --btn-bg: var(--paper); --btn-edge: #78a800; }
+  .cta-band :global(.btn:not(.btn-soil):not(.btn-wa):hover) { background: #fff; }
+</style>

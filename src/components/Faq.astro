@@ -1,0 +1,30 @@
+---
+interface Props { faqs: { q: string; a: string }[]; idPrefix?: string }
+const { faqs, idPrefix = 'faq' } = Astro.props;
+---
+<div class="faq">
+  {faqs.map((f, i) => (
+    <details name={idPrefix} id={`${idPrefix}-${i + 1}`}>
+      <summary><span>{f.q}</span><span class="pm" aria-hidden="true"></span></summary>
+      <div class="a"><p>{f.a}</p></div>
+    </details>
+  ))}
+</div>
+<style>
+  .faq { display: grid; gap: 10px; }
+  details { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-s); }
+  details[open] { border-color: var(--sand-300); box-shadow: var(--shadow-s); }
+  summary {
+    list-style: none; cursor: pointer;
+    display: flex; justify-content: space-between; gap: 16px; align-items: center;
+    padding: 18px 20px;
+    font-family: var(--font-display); font-weight: 700; font-size: var(--step-1); line-height: 1.25;
+  }
+  summary::-webkit-details-marker { display: none; }
+  .pm { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--lime-100); position: relative; }
+  .pm::before, .pm::after { content: ''; position: absolute; left: 50%; top: 50%; width: 12px; height: 2.5px; background: var(--soil); border-radius: 2px; translate: -50% -50%; transition: rotate 0.2s; }
+  .pm::after { rotate: 90deg; }
+  details[open] .pm::after { rotate: 0deg; }
+  details[open] .pm { background: var(--lime); }
+  .a { padding: 0 20px 20px; color: var(--ink-muted); max-width: 70ch; }
+</style>
