@@ -3,61 +3,92 @@ import { Picture } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import ContactButtons from '../components/ContactButtons.astro';
-import WhatWeDont from '../components/WhatWeDont.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Icon from '../components/Icon.astro';
-import Logo from '../components/Logo.astro';
 import SocialLinks from '../components/SocialLinks.astro';
 import { site } from '../config/site';
 import { breadcrumbs } from '../lib/schema';
-import gardenImg from '../assets/photos/clipped-hedges.jpg';
+// Swap this file for a photo of you at work: src/assets/photos/about-photo.jpg
+import aboutImg from '../assets/photos/about-photo.jpg';
+
+const knowHow = [
+  { n: '01', title: 'The right height for the season', text: 'Cutting a Perth lawn too short in summer scorches it. Mowing height is adjusted through the year so the lawn stays thick and green.' },
+  { n: '02', title: 'Clean, sharp cuts', text: 'Sharp blades and secateurs cut cleanly instead of tearing, so lawns, hedges and shrubs recover faster and look neater for longer.' },
+  { n: '03', title: 'Pruning at the right time', text: 'Hedges and flowering shrubs are cut to suit how they grow, so you get a good shape without losing next season’s flowers.' },
+  { n: '04', title: 'Weeds out by the root', text: 'Pulling the whole root, not just the top, means weeds take far longer to come back.' },
+  { n: '05', title: 'Care around your property', text: 'Watching out for sprinklers, garden lights, cars and windows while working, and leaving gates the way they were found.' },
+  { n: '06', title: 'A finished result', text: 'Edges trimmed, paths and driveways blown clean, and green waste taken away. Nothing left for you to tidy up.' },
+] as const;
 
 const values = [
   { icon: 'clock', title: 'Reliable & punctual', text: 'We arrive when we said we would. If anything changes, like weather or a hold-up on an earlier job, you’ll hear from us before the day.' },
-  { icon: 'leaf', title: 'Quality workmanship', text: 'Straight edges, clean cuts and a proper clean-up. We do the job the way we’d want it done at our own place.' },
-  { icon: 'chat', title: 'Honest communication', text: 'Quotes face to face, straight answers and no upselling. If you don’t need something, we’ll tell you. If a job isn’t for us, we’ll tell you that too.' },
-  { icon: 'pin', title: 'Local', text: `Based in ${site.base.suburb} and working in nearby suburbs, so we can be reliable about times and keep travel costs out of your quote.` },
+  { icon: 'chat', title: 'Honest communication', text: 'Quotes face to face, straight answers and no upselling. If you don’t need something, we’ll tell you.' },
+  { icon: 'leaf', title: 'Quality workmanship', text: 'Every job is done the way we’d want it done at our own place: neat, thorough and properly cleaned up.' },
+  { icon: 'pin', title: 'Local', text: `Based in ${site.base.suburb} and working nearby, so we can be on time and keep travel costs out of your quote.` },
 ] as const;
 ---
 <BaseLayout
   title="About Earth Green | Locally Owned Gardener, Victoria Park"
-  description="Earth Green is a locally owned and operated gardening and property maintenance business in Victoria Park, Perth. Reliable, punctual and honest."
+  description="Earth Green is a locally owned and operated gardening and property maintenance business in Victoria Park, Perth. Reliable, skilled and honest."
   schema={[breadcrumbs([{ name: 'Home', path: '/' }, { name: 'About', path: '/about/' }])]}
 >
   <PageHero
     eyebrow="About Earth Green"
-    title='Locally owned. <span class="mark">Owner operated.</span>'
-    lede={`Earth Green is a ${site.base.suburb}-based gardening and property maintenance business. When you book us, you deal directly with the owner, from the first message through to the final clean-up.`}
+    title="Young business. Proper standards."
+    lede={`Earth Green is a locally owned gardening and property maintenance business in ${site.base.suburb}. You deal with the owner from the first call to the final clean-up.`}
     crumbs={[{ name: 'About' }]}
   />
 
   <section class="section bg-paper">
     <div class="wrap story">
-      <div class="note card">
-        <p class="hi">G’day, I’m {site.owner.firstName}.</p>
-        <p>
-          I run Earth Green to give Perth homeowners, tenants and landlords something that’s surprisingly hard to find:
-          a gardener who turns up when they say they will, does a tidy job and keeps you in the loop.
+      <div class="intro">
+        <h2 class="hi">Hi, I’m {site.owner.firstName}.</h2>
+        <p class="lead">
+          I run Earth Green to give Perth homeowners, tenants and landlords a gardener they can rely on: someone who turns up
+          on time, does the job properly and keeps them in the loop.
         </p>
         <p>
-          We keep our services focused on what we do well, which is lawns, hedges, weeding, pruning, clean-ups and getting
-          properties ready for inspections or sale. That way every job gets done properly.
+          I’m a young operator, and I see that as a reason to work harder, not cut corners. I quote every job in person,
+          so you know exactly what you’re getting, and I take pride in leaving every garden looking sharp.
         </p>
-        <p>If you’ve got a garden that needs looking after, I’d love to hear from you.</p>
-        <p class="sig">— {site.owner.firstName}, Earth Green</p>
-        <div class="badge"><Logo width={120} /></div>
+        <p>
+          Earth Green stays focused on the work it does well: lawns, hedges, weeding, pruning, clean-ups and getting
+          properties ready for inspection or sale.
+        </p>
+        <div class="intro-cta">
+          <ContactButtons location="about_intro" size="md" />
+        </div>
       </div>
       <div class="story-img">
-        <Picture src={gardenImg} formats={['avif', 'webp']} alt="Neatly clipped hedges lining a garden path" widths={[480, 720, 960]} sizes="(min-width: 1000px) 480px, 92vw" />
+        <Picture src={aboutImg} formats={['avif', 'webp']} alt="A well-kept garden with healthy shrubs" widths={[480, 720, 960]} sizes="(min-width: 1000px) 480px, 92vw" />
       </div>
     </div>
   </section>
 
-  <section class="section">
+  <section class="section" aria-labelledby="know-h">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Know-how</p>
+        <h2 id="know-h">How I look after a garden</h2>
+        <p class="lede">Good garden care is in the details. These are the standards every Earth Green job is done to.</p>
+      </div>
+      <ol class="know" role="list">
+        {knowHow.map((k) => (
+          <li>
+            <span class="n" aria-hidden="true">{k.n}</span>
+            <h3>{k.title}</h3>
+            <p>{k.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section bg-paper" aria-labelledby="values-h">
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">What you can expect</p>
-        <h2>The way we work</h2>
+        <h2 id="values-h">The way we work</h2>
       </div>
       <ul class="values" role="list">
         {values.map((v) => (
@@ -68,14 +99,12 @@ const values = [
           </li>
         ))}
       </ul>
-      <div class="about-foot">
-        <WhatWeDont />
-        <div class="contact-card card">
-          <h3>Talk to us directly</h3>
-          <p class="muted">Questions, a free quote, or just checking if we can help: call, WhatsApp or email.</p>
-          <ContactButtons location="about" size="md" />
-          <div class="follow"><span>Follow along</span><SocialLinks location="about" /></div>
+      <div class="follow-card">
+        <div>
+          <h3>Follow the work</h3>
+          <p class="muted">See recent jobs and get in touch on social media.</p>
         </div>
+        <SocialLinks size="lg" showLabels location="about" />
       </div>
     </div>
   </section>
@@ -84,22 +113,25 @@ const values = [
 </BaseLayout>
 <style>
   .story { display: grid; gap: 40px; align-items: center; }
-  @media (min-width: 1000px) { .story { grid-template-columns: 1.1fr 0.9fr; gap: 64px; } }
-  .note { position: relative; padding: clamp(28px, 4vw, 48px); background: var(--cream); border-radius: var(--radius-l); }
-  .note p + p { margin-top: 1rem; }
-  .note p { font-size: 1.08rem; max-width: 58ch; }
-  .hi { font-family: var(--font-display); font-weight: 800; font-size: var(--step-3); line-height: 1.1; letter-spacing: -0.02em; }
-  .sig { font-family: var(--font-display); font-weight: 700; color: var(--stem-ink); }
-  .badge { position: absolute; right: 22px; bottom: -22px; background: var(--paper); padding: 10px 14px; border-radius: 14px; box-shadow: var(--shadow); rotate: 4deg; }
-  .story-img { border-radius: 200px 200px var(--radius-l) var(--radius-l); overflow: hidden; aspect-ratio: 4 / 5; box-shadow: var(--shadow-l); }
+  @media (min-width: 1000px) { .story { grid-template-columns: 1.15fr 0.85fr; gap: 72px; } }
+  .intro p { margin-top: 1rem; font-size: 1.08rem; max-width: 60ch; color: var(--ink-muted); }
+  .intro .lead { font-size: var(--step-1); color: var(--ink); line-height: 1.5; margin-top: 1.2rem; }
+  .hi { font-size: var(--step-4); }
+  .intro-cta { margin-top: 1.8rem; }
+  .story-img { border-radius: var(--radius-l); overflow: hidden; aspect-ratio: 4 / 5; box-shadow: var(--shadow-l); }
   .story-img :global(img) { width: 100%; height: 100%; object-fit: cover; }
+
+  .know { display: grid; gap: 1px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); background: var(--line); border: 1px solid var(--line); border-radius: var(--radius-l); overflow: hidden; }
+  .know li { background: var(--cream); padding: 28px; display: grid; gap: 0.5rem; align-content: start; }
+  .n { font-family: var(--font-display); font-weight: 800; color: var(--stem-ink); letter-spacing: 0.04em; }
+  .know h3 { font-size: var(--step-1); }
+  .know p { color: var(--ink-muted); }
+
   .values { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); }
   .values li { padding: 26px; }
   .v-icon { display: inline-grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; background: var(--soil); color: var(--lime); }
   .values h3 { margin-top: 1rem; font-size: var(--step-1); }
   .values p { margin-top: 0.5rem; }
-  .about-foot { display: grid; gap: 22px; margin-top: 32px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); }
-  .contact-card { padding: 28px; display: grid; gap: 0.8rem; align-content: center; }
-  .contact-card h3 { font-size: var(--step-2); }
-  .follow { display: flex; align-items: center; gap: 12px; font-weight: 700; margin-top: 0.4rem; }
+  .follow-card { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 18px 32px; align-items: center; justify-content: space-between; padding: 26px 28px; background: var(--cream); border: 1px solid var(--line); border-radius: var(--radius); }
+  .follow-card h3 { font-size: var(--step-1); }
 </style>

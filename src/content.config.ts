@@ -1,4 +1,4 @@
-import { defineCollection, z } from 'astro:content';
+import { defineCollection, reference, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
 /**
@@ -23,4 +23,29 @@ const services = defineCollection({
     }),
 });
 
-export const collections = { services };
+/**
+ * RESULTS — genuine before & after photos of Earth Green jobs.
+ * Add one Markdown file per job in src/content/results/ (see _EXAMPLE.md).
+ * They appear side by side on the homepage and under the matching service.
+ */
+const results = defineCollection({
+  loader: glob({ pattern: '**/[^_]*.md', base: './src/content/results' }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      service: reference('services'),
+      before: image(),
+      after: image(),
+      beforeAlt: z.string(),
+      afterAlt: z.string(),
+      suburb: z.string().optional(),
+      /** Shown on the homepage (newest first, up to 4) */
+      featured: z.boolean().default(true),
+      date: z.coerce.date(),
+      /** Must be true: the customer agreed to the photos being shared */
+      customerPermission: z.literal(true),
+      draft: z.boolean().default(false),
+    }),
+});
+
+export const collections = { services, results };

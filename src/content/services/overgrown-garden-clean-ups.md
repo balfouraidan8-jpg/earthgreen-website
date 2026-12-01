@@ -17,6 +17,6 @@ includes:
 
 Life gets busy and gardens grow fast. If yours has turned into a jungle, we'll clear it back to a tidy, manageable state in one go.
 
-We cut back overgrowth, clear out the weeds, prune shrubs and hedges back into shape, and take every bit of green waste away with us. You'll get a clear quote first, based on photos or a quick look at the property.
+We cut back overgrowth, clear out the weeds, prune shrubs and hedges back into shape, and take every bit of green waste away with us. We'll come and look at the property first and give you a clear quote in person.
 
 Once it's sorted, many people keep it that way with a regular maintenance visit, but there's no obligation.

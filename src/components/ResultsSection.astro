@@ -1,0 +1,64 @@
+---
+/**
+ * Before & after showcase.
+ * - Shows genuine results from src/content/results/ (featured, newest first).
+ * - No results yet: preview builds show example frames for lawn mowing and
+ *   hedge trimming so you can see the layout; the live site (indexing on)
+ *   hides the section completely until real photos are added.
+ */
+import { getCollection, getEntry } from 'astro:content';
+import BeforeAfterPair from './BeforeAfterPair.astro';
+import { allowIndexing } from '../config/site';
+interface Props { limit?: number }
+const { limit = 4 } = Astro.props;
+
+const results = (await getCollection('results', ({ data }) => !data.draft && data.featured))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, limit);
+const pairs = await Promise.all(results.map(async (r) => ({ r, svc: await getEntry(r.data.service) })));
+
+const showPlaceholders = pairs.length === 0 && !allowIndexing;
+const placeholderServices = showPlaceholders
+  ? (await Promise.all(['lawn-mowing-and-edging', 'hedge-trimming-and-shaping'].map((id) => getEntry('services', id)))).filter(Boolean)
+  : [];
+---
+{(pairs.length > 0 || showPlaceholders) && (
+  <section class="section results bg-paper" aria-labelledby="results-h">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Before & after</p>
+        <h2 id="results-h">The difference a proper job makes</h2>
+        <p class="lede">Real Earth Green jobs, photographed from the same spot before and after the work.</p>
+      </div>
+      {showPlaceholders && (
+        <p class="preview-note">
+          <strong>Preview only:</strong> these frames fill with your photos once you add them (see <code>src/content/results/_EXAMPLE.md</code>).
+          This section stays hidden on the live site until then.
+        </p>
+      )}
+      <div class="grid-pairs">
+        {pairs.map(({ r, svc }) => (
+          <BeforeAfterPair
+            title={r.data.title}
+            serviceLabel={svc?.data.shortTitle ?? ''}
+            serviceIcon={svc?.data.icon ?? 'leaves'}
+            suburb={r.data.suburb}
+            before={r.data.before}
+            after={r.data.after}
+            beforeAlt={r.data.beforeAlt}
+            afterAlt={r.data.afterAlt}
+          />
+        ))}
+        {placeholderServices.map((s) => (
+          <BeforeAfterPair title="Your photos will appear here" serviceLabel={s!.data.shortTitle} serviceIcon={s!.data.icon} />
+        ))}
+      </div>
+    </div>
+  </section>
+)}
+<style>
+  .results { padding-top: 0; }
+  .grid-pairs { display: grid; gap: 24px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 480px), 1fr)); }
+  .preview-note { margin: -1rem 0 24px; padding: 12px 16px; border-radius: var(--radius-s); background: #fff6d6; border: 1px dashed #d9b850; font-size: var(--step--1); color: #4b3505; }
+  code { font-size: 0.9em; }
+</style>

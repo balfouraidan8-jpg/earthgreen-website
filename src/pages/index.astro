@@ -13,6 +13,7 @@ import CtaBand from '../components/CtaBand.astro';
 import GrassEdge from '../components/GrassEdge.astro';
 import PhotoStrip from '../components/PhotoStrip.astro';
 import CallPanel from '../components/CallPanel.astro';
+import ResultsSection from '../components/ResultsSection.astro';
 import { site, contactLinks } from '../config/site';
 import { primaryAreas } from '../data/areas';
 import { faqSchema } from '../lib/schema';
@@ -101,7 +102,7 @@ const faqs = [
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">What we do</p>
-        <h2 id="svc-h">Everything your garden needs to stay <span class="mark">tidy</span></h2>
+        <h2 id="svc-h">Everything your garden needs to stay tidy</h2>
         <p class="lede">From a quick mow to a full clean-up before the removalists arrive. One service or a mix. We’ll quote it as one job.</p>
       </div>
 
@@ -132,6 +133,8 @@ const faqs = [
       <p class="all-link"><a class="btn btn-outline" href="/services/">See all services <Icon name="arrow" /></a></p>
     </div>
   </section>
+
+  <ResultsSection />
 
   <!-- ============ WHY ============ -->
   <div class="bg-paper"><GrassEdge color="var(--soil)" seed={3} /></div>
@@ -227,21 +230,16 @@ const faqs = [
     position: absolute; top: 4%; right: -2%;
     width: clamp(112px, 15vw, 150px); aspect-ratio: 1;
     display: grid; place-items: center;
-    rotate: 12deg;
+    rotate: 8deg;
   }
   .burst svg { position: absolute; inset: 0; fill: var(--lime); filter: drop-shadow(0 6px 10px rgb(44 22 7 / 0.3)); }
   .burst span { position: relative; font-family: var(--font-display); font-weight: 800; font-size: clamp(1.05rem, 1.6vw, 1.3rem); line-height: 1; text-align: center; text-transform: uppercase; letter-spacing: -0.01em; }
-  @media (prefers-reduced-motion: no-preference) {
-    .burst { animation: wobble 6s ease-in-out infinite; }
-    @keyframes wobble { 50% { rotate: 4deg; } }
-  }
   .base-card {
     position: absolute; left: -4%; bottom: 8%;
     display: flex; gap: 12px; align-items: center;
     background: var(--soil); color: var(--cream);
     padding: 14px 20px 14px 16px; border-radius: 18px;
     box-shadow: var(--shadow-l);
-    rotate: -3deg;
   }
   .base-card :global(svg) { color: var(--lime); flex: none; }
   .base-card div { display: grid; line-height: 1.25; }

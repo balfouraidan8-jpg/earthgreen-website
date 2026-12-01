@@ -7,10 +7,13 @@ import ServiceIcon from '../../components/ServiceIcon.astro';
 import WhatWeDont from '../../components/WhatWeDont.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import ContactButtons from '../../components/ContactButtons.astro';
+import BeforeAfterPair from '../../components/BeforeAfterPair.astro';
 import { breadcrumbs } from '../../lib/schema';
 
 const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
 const rendered = await Promise.all(services.map(async (s) => ({ s, Content: (await render(s)).Content })));
+const results = (await getCollection('results', ({ data }) => !data.draft)).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const resultsFor = (id: string) => results.filter((r) => r.data.service.id === id).slice(0, 2);
 
 const groups = [
   { key: 'regular', title: 'Regular garden care', text: 'Ongoing upkeep on a schedule that suits you, or as a one-off.' },
@@ -25,7 +28,7 @@ const groups = [
 >
   <PageHero
     eyebrow="Services"
-    title='Garden care, <span class="mark">done right</span>'
+    title="Garden care, done right"
     lede="Book one service or mix a few together. Get in touch and we’ll come and quote in person, free and with no obligation."
     crumbs={[{ name: 'Services' }]}
   >
@@ -65,6 +68,14 @@ const groups = [
                 <h4>What’s included</h4>
                 <ul class="ticks">{s.data.includes.map((x) => <li>{x}</li>)}</ul>
               </div>
+              {resultsFor(s.id).length > 0 && (
+                <div class="svc-results">
+                  {resultsFor(s.id).map((r) => (
+                    <BeforeAfterPair title={r.data.title} serviceLabel={s.data.shortTitle} serviceIcon={s.data.icon} suburb={r.data.suburb}
+                      before={r.data.before} after={r.data.after} beforeAlt={r.data.beforeAlt} afterAlt={r.data.afterAlt} />
+                  ))}
+                </div>
+              )}
             </article>
           ))}
         </div>
@@ -100,11 +111,12 @@ const groups = [
   .svc-img :global(img) { width: 100%; height: 100%; object-fit: cover; }
   .svc-body { display: grid; gap: 0.9rem; justify-items: start; transition: padding 0.2s; }
   .svc-title { display: flex; align-items: center; gap: 14px; }
-  .ic { flex: none; width: 60px; height: 60px; border-radius: 18px; background: var(--cream); border: 1px solid var(--line); display: grid; place-items: center; rotate: -4deg; }
+  .ic { flex: none; width: 60px; height: 60px; border-radius: 18px; background: var(--cream); border: 1px solid var(--line); display: grid; place-items: center; }
   .bg-paper .ic { background: var(--cream); }
   h3 { font-size: var(--step-2); }
   .summary { font-size: var(--step-1); font-weight: 600; line-height: 1.4; }
   .prose { color: var(--ink-muted); max-width: 62ch; }
   .prose :global(p + p) { margin-top: 0.8rem; }
+  .svc-results { order: 3; grid-column: 1 / -1; display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr)); }
   h4 { margin-top: 0.4rem; font-size: var(--step-0); text-transform: uppercase; letter-spacing: 0.06em; }
 </style>

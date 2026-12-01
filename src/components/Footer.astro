@@ -51,7 +51,7 @@ const year = new Date().getFullYear();
 
     <div class="wrap legal">
       <p>© {year} {site.legalName}{site.abn && <> · ABN {site.abn}</>}. Locally owned and operated in Perth, Western Australia.</p>
-      <p>Photos on this site are illustrative stock images.</p>
+      {site.usesStockPhotos && <p>Photos on this site are illustrative stock images.</p>}
     </div>
   </div>
 </footer>
@@ -59,7 +59,7 @@ const year = new Date().getFullYear();
   .body { background: var(--soil); color: #eadbc6; padding-block: clamp(48px, 6vw, 80px) 28px; }
   .grid-f { display: grid; gap: 40px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
   @media (min-width: 1000px) { .grid-f { grid-template-columns: 1.5fr 1fr 1fr 0.8fr; } }
-  .logo-badge { display: inline-block; background: var(--cream); padding: 14px 18px; border-radius: 18px; transform: rotate(-2deg); box-shadow: 0 4px 0 var(--lime); }
+  .logo-badge { display: inline-block; background: var(--cream); padding: 14px 18px; border-radius: 18px; box-shadow: 0 4px 0 var(--lime); }
   .logo-badge :global(img) { width: 170px; }
   .blurb { margin-top: 1.4rem; max-width: 34ch; }
   h2 { font-size: 1rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--lime); margin-bottom: 1rem; }

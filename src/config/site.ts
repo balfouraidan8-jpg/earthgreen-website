@@ -58,6 +58,12 @@ export const site = {
    */
   publicLiabilityInsured: false,
 
+  /**
+   * Set to false once the site uses your own photos — removes the
+   * "illustrative stock images" note from the footer.
+   */
+  usesStockPhotos: true,
+
   /** TODO(confirm): opening hours, e.g. [{ days: 'Mon–Fri', hours: '7am–5pm' }]. Hidden when empty. */
   hours: [] as { days: string; hours: string }[],
 

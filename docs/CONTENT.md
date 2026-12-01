@@ -39,11 +39,27 @@ To **remove** a service, delete its file. To **hide** one temporarily, rename it
 
 `src/data/areas.ts`. Shown on the homepage, Contact page and footer. Add or remove suburbs from `primaryAreas` (shown in full) or `nearbyAreas` (shown as tags). Adding `lat`/`lng` puts a suburb on the distance diagram.
 
+## Adding before & after photos
+
+Before/after pairs show side by side on the **homepage** (newest 4) and under the matching service on the **Services** page.
+
+1. Take the **before** and **after** photos from the same spot and angle, in landscape. Avoid house numbers, number plates and faces.
+2. Ask the customer if you can share them.
+3. Put both photos in `src/content/results/images/`, e.g. `2027-01-como-lawn-before.jpg` and `2027-01-como-lawn-after.jpg`.
+4. Run `npm run images` to shrink them and strip GPS location data from phone photos.
+5. Copy `src/content/results/_EXAMPLE.md` to a new file without the underscore (e.g. `2027-01-como-lawn.md`) and fill it in. `service:` must match a service file name, e.g. `lawn-mowing-and-edging` or `hedge-trimming-and-shaping`.
+6. Rebuild and upload (or push). Done.
+
+Until you add your first pair, preview builds show two empty example frames (lawn mowing and hedge trimming) with a yellow "preview only" note. The **live** site (`PUBLIC_ALLOW_INDEXING=true`) hides the section completely until real photos exist, so it never looks unfinished.
+
+**If a build complains about a missing image** after you delete or rename photos, delete the hidden `.astro` folder in the project and build again. It's just a cache.
+
 ## Replacing stock photos
 
 All current photos are licensed stock (see `src/assets/photos/CREDITS.md`) and are labelled as illustrative in the footer. Your own photos will build more trust:
 
-- **Top priority:** a friendly photo of you at work (with branded shirt or vehicle if you have one). It suits the About page and could replace the homepage hero.
+- **Top priority:** a friendly photo of you at work (with branded shirt or vehicle if you have one). Save it as `src/assets/photos/about-photo.jpg` (portrait works best) and it appears on the About page.
+- When all the stock photos are gone, set `usesStockPhotos: false` in `src/config/site.ts` to remove the footer note.
 - The photo strip under the homepage hero is in `src/components/PhotoStrip.astro`. It's a great spot for your own job photos.
 - Replace a file **with the same name** to swap it everywhere, or point a service's `image:` at a new file.
 - Use landscape JPGs at least 1600px wide, then run `npm run images`.
