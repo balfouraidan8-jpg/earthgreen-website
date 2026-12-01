@@ -48,9 +48,8 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
     position: sticky;
     top: 0;
     z-index: 50;
-    background: rgb(250 246 236 / 0.92);
-    backdrop-filter: saturate(1.4) blur(10px);
-    -webkit-backdrop-filter: saturate(1.4) blur(10px);
+    /* Solid background (no backdrop blur) keeps scrolling smooth on phones */
+    background: var(--cream);
     border-bottom: 1px solid transparent;
     transition: border-color 0.2s, box-shadow 0.2s;
   }

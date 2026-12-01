@@ -18,6 +18,6 @@ document.documentElement.classList.add('js');
 const io = 'IntersectionObserver' in window
   ? new IntersectionObserver((entries) => {
       for (const en of entries) if (en.isIntersecting) { en.target.classList.add('is-in'); io?.unobserve(en.target); }
-    }, { rootMargin: '0px 0px -8% 0px' })
+    }, { rootMargin: '0px 0px 15% 0px' }) // start fading in just before it scrolls into view
   : null;
 document.querySelectorAll('[data-reveal]').forEach((el) => (io ? io.observe(el) : el.classList.add('is-in')));

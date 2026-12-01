@@ -37,7 +37,9 @@ To **remove** a service, delete its file. To **hide** one temporarily, rename it
 
 ## Suburbs
 
-`src/data/areas.ts`. Shown on the homepage, Contact page and footer. Add or remove suburbs from `primaryAreas` (shown in full) or `nearbyAreas` (shown as tags). Adding `lat`/`lng` puts a suburb on the distance diagram.
+`src/data/areas.ts`. Shown on the homepage, Contact page and footer.
+
+Suburbs with `lat`/`lng` get a pin on the Contact page map (a real OpenStreetMap map restyled in Earth Green colours). If you add a suburb outside the current map area, run `python3 scripts/make-map.py` after widening its bounds. Instructions are at the top of that file. The "© OpenStreetMap contributors" credit under the map is required by their licence, so keep it. Add or remove suburbs from `primaryAreas` (shown in full) or `nearbyAreas` (shown as tags). Adding `lat`/`lng` puts a suburb on the distance diagram.
 
 ## Adding before & after photos
 
