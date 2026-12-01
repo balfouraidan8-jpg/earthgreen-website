@@ -1,0 +1,41 @@
+---
+/**
+ * A full-width strip of garden photos with grass blades growing up over the
+ * top edge, like the left-hand photo column on the original flyer.
+ */
+import { Picture } from 'astro:assets';
+import GrassEdge from './GrassEdge.astro';
+import a from '../assets/photos/pruning-secateurs.jpg';
+import b from '../assets/photos/clipped-hedges.jpg';
+import c from '../assets/photos/modern-home-lawn.jpg';
+import d from '../assets/photos/garden-path.jpg';
+const photos = [
+  { src: a, alt: 'Pruning a shrub with secateurs' },
+  { src: b, alt: 'Clipped hedges lining a garden path' },
+  { src: c, alt: 'A modern home with a tidy front lawn' },
+  { src: d, alt: 'A garden path lined with plants' },
+];
+---
+<div class="strip" aria-label="Garden photos" role="group">
+  <div class="grass back" aria-hidden="true"><GrassEdge color="var(--stem)" seed={41} /></div>
+  <div class="grass front" aria-hidden="true"><GrassEdge color="var(--leaf)" seed={8} /></div>
+  <ul role="list">
+    {photos.map((p) => (
+      <li><Picture src={p.src} formats={['avif', 'webp']} alt={p.alt} widths={[360, 560, 800]} sizes="(min-width: 900px) 25vw, 50vw" /></li>
+    ))}
+  </ul>
+</div>
+<style>
+  .strip { position: relative; background: var(--stem); }
+  ul { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+  li { aspect-ratio: 4 / 3; overflow: hidden; }
+  li :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  @media (max-width: 700px) {
+    ul { grid-template-columns: repeat(2, 1fr); }
+    li { aspect-ratio: 1; }
+  }
+  .grass { position: absolute; left: 0; right: 0; bottom: 100%; pointer-events: none; z-index: 1; }
+  .grass :global(.grass-edge) { height: clamp(26px, 4vw, 52px); }
+  .back { transform: translateY(2px) scaleY(1.25); transform-origin: bottom; }
+  .front { transform: translateY(14px); }
+</style>

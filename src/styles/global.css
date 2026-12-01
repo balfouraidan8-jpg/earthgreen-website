@@ -312,3 +312,33 @@ a:not([class]):hover { text-decoration-color: var(--soil); }
 @media (max-width: 767px) {
   .site-footer .body { padding-bottom: 104px !important; }
 }
+
+/* ------------------------------------------------------------------
+   FLYER WASH — the bright lime-to-yellow glow fading into white from
+   the original Earth Green flyer, with its faint oversized leaves.
+   ------------------------------------------------------------------ */
+.flyer-wash {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background:
+    radial-gradient(ellipse 60% 75% at 12% 0%, rgb(214 240 60 / 0.75) 0%, rgb(232 246 130 / 0.55) 35%, transparent 70%),
+    radial-gradient(ellipse 50% 60% at 95% 100%, rgb(190 232 60 / 0.35) 0%, transparent 70%),
+    linear-gradient(165deg, #f2f9c4 0%, #f8fbe2 40%, var(--cream) 75%, #fffdf6 100%);
+}
+.flyer-wash::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: -6%;
+  right: -4%;
+  width: min(48vw, 560px);
+  aspect-ratio: 1;
+  background: url('/brand/icon-512.png') center / contain no-repeat;
+  opacity: 0.1;
+  rotate: -8deg;
+  pointer-events: none;
+}
+@media (max-width: 700px) {
+  .flyer-wash::before { width: 70vw; top: auto; bottom: -10%; right: -18%; opacity: 0.08; }
+}

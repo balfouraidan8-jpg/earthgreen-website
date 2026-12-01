@@ -29,17 +29,14 @@ export const site = {
     enabled: true,
     /** International format, digits only (no +, no spaces) */
     number: '61447911809',
-    prefill: "Hi Earth Green, I'd like a quote for some garden work.",
+    prefill: "Hi Earth Green, I'd like to arrange a quote for some garden work.",
   },
 
   email: {
-    /**
-     * TODO(confirm): PLACEHOLDER — mailbox not set up yet.
-     * The address is hidden from the public site until `confirmed` is true,
-     * so customers can't send mail to an inbox that doesn't exist.
-     */
+    /** TODO(confirm): make sure this mailbox is set up and receiving before launch. */
     address: 'aidan@earthgreen.com.au',
-    confirmed: false,
+    /** Subject line pre-filled when someone taps the email link */
+    subject: 'Garden enquiry',
   },
 
   base: {
@@ -64,33 +61,42 @@ export const site = {
   /** TODO(confirm): opening hours, e.g. [{ days: 'Mon–Fri', hours: '7am–5pm' }]. Hidden when empty. */
   hours: [] as { days: string; hours: string }[],
 
+  /**
+   * Social media. Paste your full profile links here.
+   * TODO(confirm): replace these placeholders with your real page links.
+   * Leave a value as '' to hide that icon everywhere on the site.
+   */
   social: {
-    facebook: '',
-    instagram: '',
+    facebook: 'https://www.facebook.com/',
+    instagram: 'https://www.instagram.com/',
+    tiktok: '',
+    googleBusiness: '',
   },
 } as const;
 
 export const contactLinks = {
   tel: `tel:${site.phone.e164}`,
   whatsapp: `https://wa.me/${site.whatsapp.number}?text=${encodeURIComponent(site.whatsapp.prefill)}`,
-  email: site.email.confirmed ? `mailto:${site.email.address}` : null,
+  email: `mailto:${site.email.address}?subject=${encodeURIComponent(site.email.subject)}`,
 };
 
-const placeId = import.meta.env.PUBLIC_GOOGLE_PLACE_ID as string | undefined;
-export const googleReviews = {
-  placeId: placeId || null,
-  /** Opens the "write a review" box on your Google Business Profile */
-  writeUrl: placeId ? `https://search.google.com/local/writereview?placeid=${placeId}` : null,
-  /** Shows your profile and existing reviews */
-  readUrl: placeId ? `https://www.google.com/maps/place/?q=place_id:${placeId}` : null,
+export type SocialKey = keyof typeof site.social;
+export const socialLabels: Record<SocialKey, string> = {
+  facebook: 'Facebook',
+  instagram: 'Instagram',
+  tiktok: 'TikTok',
+  googleBusiness: 'Google',
 };
+/** Only the social profiles that have a link filled in */
+export const socialLinks = (Object.keys(site.social) as SocialKey[])
+  .filter((k) => site.social[k])
+  .map((k) => ({ key: k, label: socialLabels[k], href: site.social[k] }));
 
 export const nav = [
+  { label: 'Home', href: '/' },
   { label: 'Services', href: '/services/' },
-  { label: 'Our work', href: '/our-work/' },
-  { label: 'Reviews', href: '/reviews/' },
-  { label: 'Service areas', href: '/service-areas/' },
   { label: 'About', href: '/about/' },
+  { label: 'Contact', href: '/contact/' },
 ];
 
 export const allowIndexing = import.meta.env.PUBLIC_ALLOW_INDEXING === 'true';

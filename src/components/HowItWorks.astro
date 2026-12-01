@@ -1,9 +1,9 @@
 ---
 import Icon from './Icon.astro';
 const steps = [
-  { icon: 'camera', title: 'Tell us about the job', text: 'Use the quote form, call or WhatsApp. A few photos of the garden help us quote faster.' },
-  { icon: 'chat', title: 'Get a clear quote', text: 'You’ll get a straightforward price and what’s included, before any work starts. No obligation.' },
-  { icon: 'calendar', title: 'We turn up and get it done', text: 'On the day we agreed, ready to work. We clean up after ourselves and take the green waste away.' },
+  { icon: 'phone', title: 'Get in touch', text: 'Call, WhatsApp or email. Tell us roughly what needs doing and where you are.' },
+  { icon: 'pin', title: 'Free quote in person', text: 'We come round, have a look at the garden with you and give you a clear price on the spot. No obligation.' },
+  { icon: 'calendar', title: 'We get it done', text: 'On the day we agreed, ready to work. We clean up after ourselves and take the green waste away.' },
 ] as const;
 ---
 <ol class="steps" role="list">
@@ -17,7 +17,7 @@ const steps = [
   ))}
 </ol>
 <style>
-  .steps { display: grid; gap: 20px; grid-template-columns: 1fr; counter-reset: s; position: relative; }
+  .steps { display: grid; gap: 20px; grid-template-columns: 1fr; position: relative; }
   @media (min-width: 860px) {
     .steps { grid-template-columns: repeat(3, 1fr); gap: 28px; }
     .steps::before {

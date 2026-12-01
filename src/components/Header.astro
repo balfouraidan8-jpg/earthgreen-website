@@ -1,6 +1,7 @@
 ---
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
+import SocialLinks from './SocialLinks.astro';
 import { nav, site, contactLinks } from '../config/site';
 const path = Astro.url.pathname;
 const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
@@ -18,11 +19,12 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
             <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a>
           </li>
         ))}
-        <li class="nav-contact-mobile"><a href="/contact/" aria-current={isCurrent('/contact/') ? 'page' : undefined}>Contact</a></li>
       </ul>
       <div class="nav-mobile-cta">
-        <a class="btn btn-lg" href="/contact/#quote" data-track="quote_click" data-track-location="menu">Get a free quote</a>
-        <a class="btn btn-soil btn-lg" href={contactLinks.tel} data-track="call_click" data-track-location="menu"><Icon name="phone" /> {site.phone.display}</a>
+        <a class="btn btn-lg" href={contactLinks.tel} data-track="call_click" data-track-location="menu"><Icon name="phone" /> {site.phone.display}</a>
+        {site.whatsapp.enabled && <a class="btn btn-wa btn-lg" href={contactLinks.whatsapp} target="_blank" rel="noopener" data-track="whatsapp_click" data-track-location="menu"><Icon name="whatsapp" /> WhatsApp</a>}
+        <a class="btn btn-soil btn-lg" href={contactLinks.email} data-track="email_click" data-track-location="menu"><Icon name="mail" /> {site.email.address}</a>
+        <SocialLinks size="lg" showLabels location="menu" />
       </div>
     </nav>
 
@@ -31,7 +33,7 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
         <Icon name="phone" size={20} />
         <span>{site.phone.display}</span>
       </a>
-      <a class="btn quote" href="/contact/#quote" data-track="quote_click" data-track-location="header">Free quote</a>
+      <a class="btn quote" href="/contact/" data-track="contact_click" data-track-location="header">Get in touch</a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>
         <span class="visually-hidden" data-menu-label>Open menu</span>
         <Icon name="menu" size={26} class="i-open" />
@@ -69,7 +71,7 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
   }
   .nav a:hover { background: var(--sand); }
   .nav a[aria-current='page'] { background: var(--lime-100); box-shadow: inset 0 -3px 0 var(--lime); }
-  .nav-contact-mobile, .nav-mobile-cta { display: none; }
+  .nav-mobile-cta { display: none; }
 
   .actions { display: flex; align-items: center; gap: 14px; }
   .phone {
@@ -115,8 +117,8 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
     .nav ul { flex-direction: column; gap: 2px; }
     .nav a { font-family: var(--font-display); font-size: 1.6rem; font-weight: 700; padding: 12px 8px; border-radius: 12px; border-bottom: 1px solid var(--line); }
     .nav a[aria-current='page'] { box-shadow: inset 6px 0 0 var(--lime); padding-left: 18px; }
-    .nav-contact-mobile { display: block; }
     .nav-mobile-cta { display: grid; gap: 12px; }
+    .nav-mobile-cta .btn { white-space: normal; }
   }
   @media (max-width: 420px) {
     .quote { display: none; }

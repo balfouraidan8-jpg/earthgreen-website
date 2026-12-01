@@ -1,6 +1,6 @@
 /**
- * Suburbs we service. Edit freely: the Service Areas page, the quote form's
- * suburb suggestions and the structured data all read from this list.
+ * Suburbs we service. Edit freely: the homepage, Contact page, footer
+ * and the structured data all read from this list.
  */
 export interface Area {
   name: string;

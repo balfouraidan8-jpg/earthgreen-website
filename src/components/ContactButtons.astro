@@ -1,17 +1,16 @@
 ---
+/**
+ * The main call-to-action row: Call, WhatsApp and Email.
+ * Quotes are given in person, so every button starts a conversation.
+ */
 import Icon from './Icon.astro';
 import { site, contactLinks } from '../config/site';
-interface Props { location: string; showQuote?: boolean; size?: 'lg' | 'md'; dark?: boolean }
-const { location, showQuote = true, size = 'lg', dark = false } = Astro.props;
+interface Props { location: string; size?: 'lg' | 'md'; dark?: boolean }
+const { location, size = 'lg', dark = false } = Astro.props;
 const lg = size === 'lg' ? 'btn-lg' : '';
 ---
 <div class="btn-row contact-btns">
-  {showQuote && (
-    <a class:list={['btn', lg]} href="/contact/#quote" data-track="quote_click" data-track-location={location}>
-      Get a free quote <Icon name="arrow" />
-    </a>
-  )}
-  <a class:list={['btn', dark ? 'btn-outline' : 'btn-soil', lg]} href={contactLinks.tel} data-track="call_click" data-track-location={location}>
+  <a class:list={['btn', lg]} href={contactLinks.tel} data-track="call_click" data-track-location={location}>
     <Icon name="phone" /> <span><span class="visually-hidden">Call </span>{site.phone.display}</span>
   </a>
   {site.whatsapp.enabled && (
@@ -19,6 +18,9 @@ const lg = size === 'lg' ? 'btn-lg' : '';
       <Icon name="whatsapp" /> WhatsApp<span class="visually-hidden"> (opens in a new tab)</span>
     </a>
   )}
+  <a class:list={['btn', dark ? 'btn-outline' : 'btn-soil', lg]} href={contactLinks.email} data-track="email_click" data-track-location={location}>
+    <Icon name="mail" /> Email<span class="visually-hidden"> {site.email.address}</span>
+  </a>
 </div>
 <style>
   @media (max-width: 560px) {

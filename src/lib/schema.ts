@@ -6,7 +6,10 @@ const origin = () => (import.meta.env.PUBLIC_SITE_URL || 'https://earthgreen.com
 export const BUSINESS_ID = () => `${origin()}/#business`;
 
 export function localBusiness(logoUrl: string, imageUrl: string) {
-  const sameAs = [site.social.facebook, site.social.instagram].filter(Boolean);
+  // Only real profile links (not bare placeholders like https://www.facebook.com/)
+  const sameAs = Object.values(site.social).filter((u) => {
+    try { return Boolean(u) && new URL(u).pathname.length > 1; } catch { return false; }
+  });
   return {
     '@context': 'https://schema.org',
     '@type': 'HomeAndConstructionBusiness',
@@ -18,7 +21,7 @@ export function localBusiness(logoUrl: string, imageUrl: string) {
     logo: logoUrl,
     image: imageUrl,
     telephone: site.phone.e164,
-    email: site.email.confirmed ? site.email.address : undefined,
+    email: site.email.address,
     // Service-area business: suburb only, no street address published.
     address: {
       '@type': 'PostalAddress',
@@ -48,19 +51,6 @@ export function breadcrumbs(items: { name: string; path: string }[]) {
       name: it.name,
       item: `${origin()}${it.path}`,
     })),
-  };
-}
-
-export function serviceSchema(name: string, description: string, path: string) {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'Service',
-    name,
-    serviceType: name,
-    description,
-    url: `${origin()}${path}`,
-    provider: { '@id': BUSINESS_ID() },
-    areaServed: { '@type': 'City', name: 'Perth, Western Australia' },
   };
 }
 

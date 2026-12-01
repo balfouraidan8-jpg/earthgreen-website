@@ -1,102 +1,90 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
-import QuoteForm from '../components/QuoteForm.astro';
-import Icon from '../components/Icon.astro';
-import { site, contactLinks } from '../config/site';
+import AreaMap from '../components/AreaMap.astro';
+import CallPanel from '../components/CallPanel.astro';
+import Icon, { type IconName } from '../components/Icon.astro';
+import { site, contactLinks, socialLinks } from '../config/site';
+import { primaryAreas, nearbyAreas } from '../data/areas';
 import { breadcrumbs } from '../lib/schema';
+
+const cards: { icon: IconName; label: string; value: string; href: string; track: string; external: boolean; note: string }[] = [
+  { icon: 'phone' as const, label: 'Phone', value: site.phone.display, href: contactLinks.tel, track: 'call_click', external: false, note: 'Best for booking a free quote' },
+  ...(site.whatsapp.enabled
+    ? [{ icon: 'whatsapp' as const, label: 'WhatsApp', value: 'Send a message', href: contactLinks.whatsapp, track: 'whatsapp_click', external: true, note: 'Handy for sending photos of the garden' }]
+    : []),
+  { icon: 'mail' as const, label: 'Email', value: site.email.address, href: contactLinks.email, track: 'email_click', external: false, note: 'We’ll reply as soon as we can' },
+  ...socialLinks.map((s) => ({ icon: s.key, label: s.label, value: `Earth Green on ${s.label}`, href: s.href, track: 'social_click', external: true, note: 'Follow along and message us' })),
+];
 ---
 <BaseLayout
-  title="Contact & Free Quote | Earth Green Perth"
-  description="Request a free gardening or lawn mowing quote from Earth Green. Call, WhatsApp or send photos of your garden. Based in Victoria Park, servicing Perth."
+  title="Contact Earth Green | Gardener in Victoria Park, Perth"
+  description={`Call ${site.phone.display}, WhatsApp or email Earth Green to book a free in-person garden quote. Based in Victoria Park, servicing South Perth, Como and surrounds.`}
   schema={[breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Contact', path: '/contact/' }])]}
 >
   <PageHero
-    eyebrow="Contact & quotes"
-    title='Get a <span class="mark">free quote</span>'
-    lede="Tell us a bit about the job and we’ll get back to you with a clear price. Prefer to talk? Call or WhatsApp. Whatever’s easiest."
+    eyebrow="Contact"
+    title='Let’s have a <span class="mark">chat</span>'
+    lede="Quotes are free and done in person. Get in touch however suits you, and we’ll arrange a time to come and look at the garden."
     crumbs={[{ name: 'Contact' }]}
   />
 
-  <section class="section-tight bg-paper" id="quote">
-    <div class="wrap contact-grid">
-      <div class="form-col">
-        <div class="notice test-notice" data-test-notice hidden>
-          <Icon name="info" />
-          <div>
-            <strong>This form is in testing.</strong>
-            Enquiries sent here are not delivered yet. To book or get a quote, please call <a href={contactLinks.tel}>{site.phone.display}</a> or message us on WhatsApp.
-          </div>
-        </div>
-        <h2 class="form-h">Quote request</h2>
-        <QuoteForm />
-      </div>
-
-      <aside class="side" aria-label="Other ways to contact us">
-        <div class="side-card soil on-dark">
-          <h2>Rather talk?</h2>
-          <a class="big-link" href={contactLinks.tel} data-track="call_click" data-track-location="contact_side">
-            <Icon name="phone" size={26} /> <span><span class="visually-hidden">Call </span>{site.phone.display}</span>
-          </a>
-          {site.whatsapp.enabled && (
-            <a class="btn btn-wa" href={contactLinks.whatsapp} target="_blank" rel="noopener" data-track="whatsapp_click" data-track-location="contact_side">
-              <Icon name="whatsapp" /> Message on WhatsApp<span class="visually-hidden"> (opens in a new tab)</span>
+  <section class="section-tight bg-paper">
+    <div class="wrap">
+      <CallPanel />
+      <ul class="cards" role="list">
+        {cards.map((c) => (
+          <li>
+            <a class="card c" href={c.href} target={c.external ? '_blank' : undefined} rel={c.external ? 'noopener' : undefined} data-track={c.track} data-track-location="contact_card">
+              <span class="ci"><Icon name={c.icon} size={26} /></span>
+              <span class="cl">{c.label}</span>
+              <span class="cv">{c.value}</span>
+              <span class="cn">{c.note}</span>
+              {c.external && <span class="visually-hidden">(opens in a new tab)</span>}
             </a>
-          )}
-          <p class="small">Tip: WhatsApp is a great way to send us photos of the garden.</p>
-          {contactLinks.email && <a class="email" href={contactLinks.email}><Icon name="mail" size={20} /> {site.email.address}</a>}
-        </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
 
-        <div class="side-card">
-          <h2>What happens next</h2>
-          <ol class="next" role="list">
-            <li><span>1</span>We’ll get back to you using your preferred contact method.</li>
-            <li><span>2</span>If we need more detail, we’ll ask for photos or arrange a quick look at the property.</li>
-            <li><span>3</span>You’ll get a clear quote. No obligation, no pressure.</li>
-          </ol>
-        </div>
-
-        <div class="side-card">
-          <h2>Where we work</h2>
-          <p class="muted">Based in {site.base.suburb}, servicing South Perth, Como, Kensington, Applecross, Manning, Mount Pleasant, Maylands, Canning Vale and surrounding suburbs.</p>
-          <a href="/service-areas/">See all service areas</a>
-        </div>
-      </aside>
+  <section class="section-tight" aria-labelledby="areas-h">
+    <div class="wrap grid-areas">
+      <div>
+        <p class="eyebrow">Service areas</p>
+        <h2 id="areas-h">Based in {site.base.suburb}, working across Perth’s south-east</h2>
+        <p class="muted lede-s">We focus on suburbs close to home, so we spend our time in your garden, not stuck in traffic.</p>
+        <ul class="suburbs" role="list">
+          {primaryAreas.map((a) => (
+            <li><Icon name="pin" size={18} /> <strong>{a.name}</strong> <span class="pc">{a.postcode}</span></li>
+          ))}
+        </ul>
+        <h3 class="nearby-h">Also nearby</h3>
+        <ul class="nearby" role="list">{nearbyAreas.map((a) => <li class="chip">{a.name}</li>)}</ul>
+        <p class="ask"><strong>Don’t see your suburb?</strong> Ask anyway. If it’s practical for us to get to you, we’ll quote. If it isn’t, we’ll say so.</p>
+      </div>
+      <AreaMap />
     </div>
   </section>
 </BaseLayout>
 
-<script>
-  // Show the testing notice when the enquiry endpoint reports test mode.
-  fetch('/api/enquiry', { headers: { Accept: 'application/json' } })
-    .then((r) => r.json())
-    .then((s: { mode?: string }) => {
-      if (s.mode !== 'live') document.querySelector<HTMLElement>('[data-test-notice]')!.hidden = false;
-    })
-    .catch(() => {});
-
-  // Pre-select a service passed from a service page: /contact/?service=mulching
-  const svc = new URLSearchParams(location.search).get('service');
-  const select = document.querySelector<HTMLSelectElement>('select[name="service"]');
-  if (svc && select && Array.from(select.options).some((o) => o.value === svc)) select.value = svc;
-</script>
-
 <style>
-  .contact-grid { display: grid; gap: 40px; align-items: start; }
-  @media (min-width: 1000px) { .contact-grid { grid-template-columns: 1.55fr 1fr; gap: 56px; } .side { position: sticky; top: 104px; } }
-  .form-col { background: var(--cream); border: 1px solid var(--line); border-radius: var(--radius-l); padding: clamp(20px, 4vw, 44px); }
-  .form-h { font-size: var(--step-3); margin-bottom: 1rem; }
-  .test-notice { margin-bottom: 24px; }
-  .test-notice a { color: inherit; }
-  .side { display: grid; gap: 18px; }
-  .side-card { background: var(--cream); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; display: grid; gap: 0.9rem; justify-items: start; }
-  .side-card h2 { font-size: var(--step-1); }
-  .soil { background: var(--soil); color: var(--cream); border-color: var(--soil); }
-  .big-link { display: inline-flex; align-items: center; gap: 12px; font-family: var(--font-display); font-weight: 800; font-size: var(--step-3); color: #fff; text-decoration: none; line-height: 1; }
-  .big-link :global(svg) { color: var(--lime); }
-  .big-link:hover { color: var(--lime-200); }
-  .email { display: inline-flex; gap: 8px; align-items: center; color: var(--cream); font-weight: 600; }
-  .next { display: grid; gap: 12px; counter-reset: n; }
-  .next li { display: flex; gap: 12px; align-items: flex-start; }
-  .next span { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--lime); display: grid; place-items: center; font-weight: 800; font-family: var(--font-display); }
+  .cards { margin-top: 28px; display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
+  .c { display: grid; gap: 4px; padding: 24px; text-decoration: none; height: 100%; transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s; }
+  .c:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: var(--leaf); }
+  .ci { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; background: var(--soil); color: var(--lime); margin-bottom: 10px; }
+  .cl { font-size: var(--step--1); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 700; color: var(--ink-muted); }
+  .cv { font-family: var(--font-display); font-weight: 800; font-size: var(--step-1); overflow-wrap: break-word; }
+  .cn { font-size: var(--step--1); color: var(--ink-muted); }
+
+  .grid-areas { display: grid; gap: 40px; align-items: start; }
+  @media (min-width: 1000px) { .grid-areas { grid-template-columns: 1fr 1fr; } }
+  h2 { font-size: var(--step-3); margin: 0.8rem 0; }
+  .suburbs { margin-top: 1.4rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px 16px; }
+  .suburbs li { display: flex; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .suburbs :global(svg) { color: var(--stem); flex: none; }
+  .pc { color: var(--ink-muted); font-size: var(--step--1); margin-left: auto; }
+  .nearby-h { margin-top: 1.6rem; font-size: var(--step-1); }
+  .nearby { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 0.8rem; }
+  .ask { margin-top: 1.6rem; padding: 18px 20px; background: var(--paper); border-radius: var(--radius-s); border-left: 6px solid var(--lime); }
 </style>

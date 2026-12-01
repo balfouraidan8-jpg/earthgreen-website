@@ -1,0 +1,39 @@
+---
+/**
+ * Social media icon links. Reads from `site.social` in src/config/site.ts —
+ * any profile left blank there is simply not shown.
+ */
+import Icon from './Icon.astro';
+import { socialLinks } from '../config/site';
+interface Props { variant?: 'light' | 'dark'; size?: 'md' | 'lg'; showLabels?: boolean; location?: string }
+const { variant = 'light', size = 'md', showLabels = false, location = 'social' } = Astro.props;
+---
+{socialLinks.length > 0 && (
+  <ul class:list={['social', variant, size, { labels: showLabels }]} role="list">
+    {socialLinks.map((s) => (
+      <li>
+        <a href={s.href} target="_blank" rel="noopener" data-track="social_click" data-track-location={`${location}_${s.key}`}>
+          <Icon name={s.key} size={size === 'lg' ? 24 : 20} />
+          {showLabels ? <span>{s.label}</span> : null}
+          <span class="visually-hidden">{showLabels ? '' : `Earth Green on ${s.label}`} (opens in a new tab)</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+)}
+<style>
+  .social { display: flex; flex-wrap: wrap; gap: 10px; }
+  a {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-width: 46px; height: 46px; padding: 0 12px;
+    border-radius: var(--pill);
+    text-decoration: none; font-weight: 700; font-family: var(--font-display);
+    transition: background-color 0.15s, transform 0.15s;
+  }
+  .lg a { height: 54px; min-width: 54px; padding: 0 16px; font-size: 1.05rem; }
+  .labels a { padding: 0 18px 0 14px; }
+  .light a { background: var(--paper); border: 2px solid var(--soil); color: var(--soil); }
+  .light a:hover { background: var(--lime); transform: translateY(-1px); }
+  .dark a { background: rgb(255 255 255 / 0.08); color: var(--cream); border: 1px solid rgb(255 255 255 / 0.18); }
+  .dark a:hover { background: var(--lime); color: var(--soil); }
+</style>

@@ -1,8 +1,6 @@
 ---
 title: Pre-sale property preparation
 shortTitle: Pre-sale preparation
-seoTitle: Pre-Sale Garden Preparation in Perth | Earth Green
-metaDescription: Pre-sale garden and property preparation in Perth. Make a strong first impression for photos and home opens. Lawns, hedges, mulch and clean-ups.
 summary: Make a strong first impression for listing photos and home opens, starting at the front kerb.
 category: property
 order: 11
@@ -15,13 +13,6 @@ includes:
   - Weeding and fresh mulch in garden beds
   - Clearing rubbish, leaves and clutter from outdoor areas
   - Optional touch-up visit before home opens
-goodFor:
-  - Homeowners getting ready to list
-  - Agents preparing a property for photography
-  - Keeping a vacant property presentable during a campaign
-faqs:
-  - q: When should I book before the photos?
-    a: Ideally a few days before the photographer comes, so edges and fresh mulch look settled. A quick touch-up visit before home opens is also available.
 ---
 
 Buyers start forming an opinion from the street. A sharp lawn, tidy hedges and fresh, weed-free garden beds tell them the home has been looked after.

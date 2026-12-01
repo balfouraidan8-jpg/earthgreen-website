@@ -2,7 +2,7 @@
 interface Props { eyebrow: string; title: string; lede?: string; crumbs?: { name: string; href?: string }[] }
 const { eyebrow, title, lede, crumbs = [] } = Astro.props;
 ---
-<section class="page-hero grain">
+<section class="page-hero flyer-wash">
   <div class="wrap">
     {crumbs.length > 0 && (
       <nav class="crumbs" aria-label="Breadcrumb">

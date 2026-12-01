@@ -4,8 +4,8 @@
  *   BASE_URL=http://localhost:4321 npm run test:e2e
  *
  * Covers: every page loads, SEO tags, accessibility (axe), no horizontal
- * scrolling on phone/desktop, mobile menu, quote form validation + submission
- * (test mode), no-JS fallback, API hardening and broken internal links.
+ * scrolling on phone/desktop, mobile menu, contact links (phone, WhatsApp,
+ * email, socials) and broken internal links.
  * Screenshots are written to tests/e2e/output/.
  */
 import { createRequire } from 'node:module';
@@ -18,10 +18,7 @@ const BASE = process.env.BASE_URL ?? 'http://localhost:4321';
 const OUT = new URL('./output/', import.meta.url).pathname;
 mkdirSync(OUT, { recursive: true });
 
-const PAGES = [
-  '/', '/services/', '/services/lawn-mowing-and-edging/', '/services/rubbish-and-furniture-removal/',
-  '/about/', '/our-work/', '/reviews/', '/service-areas/', '/contact/', '/privacy/', '/thank-you/',
-];
+const PAGES = ['/', '/services/', '/about/', '/contact/'];
 
 let failures = 0;
 const results = [];
@@ -115,85 +112,24 @@ for (const [label, ctxOpts] of [
   await page.close();
 }
 
-/* ------------------------------------------------------------ the form */
+/* ------------------------------------------------------ contact links */
 {
-  const page = await browser.newPage({ viewport: { width: 1366, height: 900 }, reducedMotion: 'reduce' });
-  await page.goto(BASE + '/contact/?service=mulching', { waitUntil: 'networkidle' });
-  check('service pre-selected from URL', (await page.locator('select[name=service]').inputValue()) === 'mulching');
-  check('test-mode notice shown', await page.locator('[data-test-notice]').isVisible());
-  await page.locator('select[name=service]').selectOption('');
-
-  await page.locator('[data-submit]').click();
-  const errs = await page.locator('.err:not(:empty)').count();
-  check('empty submit shows field errors', errs >= 5, `${errs} errors`);
-  check('focus moves to first invalid field', (await page.evaluate(() => document.activeElement?.getAttribute('name'))) === 'name');
-  check('invalid fields marked aria-invalid', (await page.locator('#qf-name[aria-invalid=true]').count()) === 1);
-
-  await page.fill('#qf-name', 'Test Person');
-  await page.fill('#qf-phone', '12345');
-  await page.locator('#qf-email').focus();
-  check('bad phone flagged on blur', (await page.locator('#qf-phone-err').textContent())?.includes('valid Australian'));
-  await page.fill('#qf-phone', '0412 345 678');
-  await page.fill('#qf-suburb', 'Como');
-  await page.selectOption('#qf-service', 'lawn-mowing-and-edging');
-  await page.fill('#qf-desc', 'This is an automated test enquiry. Please ignore.');
-  await page.locator('label.pill:has-text("Email")').click();
-  await page.locator('[data-submit]').click();
-  check('email required when contact method is email', (await page.locator('#qf-email-err').textContent())?.length > 0);
-  await page.locator('label.pill:has-text("Text message")').click();
-
-  await page.setInputFiles('#qf-photos', { name: 'garden.png', mimeType: 'image/png', buffer: Buffer.from('89504e470d0a1a0a0000000d49484452000000010000000108060000001f15c4890000000d4944415478da63f8ffff3f0005fe02fea7d6a4b40000000049454e44ae426082', 'hex') });
-  check('photo preview shown', (await page.locator('[data-previews] li').count()) === 1);
-  await page.check('input[name=consent]');
-  await Promise.all([page.waitForURL('**/thank-you/**'), page.locator('[data-submit]').click()]);
-  const url = new URL(page.url());
-  check('valid submit reaches thank-you (test mode)', url.searchParams.get('mode') === 'test' && /^EG-\d{8}-/.test(url.searchParams.get('ref') ?? ''), page.url());
-  check('thank-you shows test-mode warning', await page.locator('[data-test]').isVisible());
+  const page = await browser.newPage();
+  for (const path of PAGES) {
+    await page.goto(BASE + path, { waitUntil: 'networkidle' });
+    const hrefs = await page.$$eval('a[href]', (as) => as.map((a) => a.getAttribute('href')));
+    const has = (re) => hrefs.some((h) => re.test(h));
+    check(`${path} has phone link`, has(/^tel:\+61\d{9}$/));
+    check(`${path} has WhatsApp link`, has(/^https:\/\/wa\.me\/61\d{9}\?text=/));
+    check(`${path} has email link`, has(/^mailto:[^@]+@earthgreen\.com\.au/));
+    check(`${path} has Facebook link`, has(/facebook\.com/));
+    check(`${path} has Instagram link`, has(/instagram\.com/));
+    const forms = await page.locator('form').count();
+    check(`${path} has no forms (quotes are in person)`, forms === 0);
+  }
+  const ext = await page.$$eval('a[target=_blank]', (as) => as.filter((a) => !(a.rel || '').includes('noopener')).length);
+  check('external links use rel=noopener', ext === 0);
   await page.close();
-}
-
-/* ------------------------------------------------- no-JS form fallback */
-{
-  const ctx = await browser.newContext({ javaScriptEnabled: false, reducedMotion: 'reduce' });
-  const page = await ctx.newPage();
-  await page.goto(BASE + '/contact/');
-  await page.fill('#qf-name', 'No JS Person');
-  await page.fill('#qf-phone', '0412345678');
-  await page.fill('#qf-suburb', 'Manning');
-  await page.selectOption('#qf-service', 'hand-weeding');
-  await page.fill('#qf-desc', 'Automated no-JavaScript test enquiry.');
-  await page.check('input[name=consent]');
-  await Promise.all([page.waitForURL('**/thank-you/**'), page.click('[data-submit]')]);
-  check('form works without JavaScript', page.url().includes('/thank-you/?ref=EG-'));
-  await ctx.close();
-}
-
-/* ------------------------------------------------------- API hardening */
-{
-  const api = (body, headers = {}) => fetch(BASE + '/api/enquiry', { method: 'POST', body, headers: { Accept: 'application/json', Origin: BASE, ...headers } });
-  const base = () => {
-    const fd = new FormData();
-    Object.entries({ name: 'API Test', phone: '0412345678', suburb: 'Como', service: 'mulching', description: 'Automated API test enquiry.', contactMethod: 'phone', consent: 'on' }).forEach(([k, v]) => fd.append(k, v));
-    return fd;
-  };
-  let r = await fetch(BASE + '/api/enquiry');
-  check('GET reports mode only', (await r.json()).mode === 'test');
-
-  const fake = base();
-  fake.append('photos', new Blob(['<html>not an image</html>'], { type: 'image/jpeg' }), 'sneaky.jpg');
-  r = await api(fake);
-  check('rejects non-image disguised as JPG', r.status === 422);
-
-  const unknown = base(); unknown.set('service', 'tree-felling');
-  r = await api(unknown);
-  check('rejects unknown service', r.status === 422);
-
-  const bot = base(); bot.append('company_website', 'http://spam.example');
-  r = await api(bot);
-  check('honeypot gets silent fake success', r.status === 200 && (await r.json()).ok === true);
-
-  r = await api(base(), { Origin: 'https://evil.example' });
-  check('cross-site form posts blocked (CSRF)', r.status === 403, `status ${r.status}`);
 }
 
 /* ---------------------------------------------------- broken link crawl */

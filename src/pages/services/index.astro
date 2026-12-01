@@ -1,14 +1,17 @@
 ---
-import { getCollection } from 'astro:content';
+import { getCollection, render } from 'astro:content';
+import { Picture } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
-import ServiceCard from '../../components/ServiceCard.astro';
+import ServiceIcon from '../../components/ServiceIcon.astro';
 import WhatWeDont from '../../components/WhatWeDont.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import ContactButtons from '../../components/ContactButtons.astro';
 import { breadcrumbs } from '../../lib/schema';
 
 const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+const rendered = await Promise.all(services.map(async (s) => ({ s, Content: (await render(s)).Content })));
+
 const groups = [
   { key: 'regular', title: 'Regular garden care', text: 'Ongoing upkeep on a schedule that suits you, or as a one-off.' },
   { key: 'cleanups', title: 'Clean-ups', text: 'Get an overgrown or messy garden back to a clean starting point.' },
@@ -16,28 +19,54 @@ const groups = [
 ] as const;
 ---
 <BaseLayout
-  title="Gardening & Property Maintenance Services in Perth"
-  description="Lawn mowing, edging, hedge trimming, weeding, pruning, mulching, garden clean-ups, green waste removal and end-of-lease and pre-sale tidy-ups across Perth."
+  title="Garden Maintenance Services in Perth"
+  description="Lawn mowing, edging, hedge trimming, weeding, pruning, mulching, garden clean-ups, green waste removal, end-of-lease and pre-sale tidy-ups across Perth."
   schema={[breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Services', path: '/services/' }])]}
 >
   <PageHero
     eyebrow="Services"
     title='Garden care, <span class="mark">done right</span>'
-    lede="Book one service or mix a few together. Every quote is clear about what’s included before we start."
+    lede="Book one service or mix a few together. Get in touch and we’ll come and quote in person, free and with no obligation."
     crumbs={[{ name: 'Services' }]}
   >
     <ContactButtons location="services_hero" size="md" />
   </PageHero>
 
-  {groups.map((g, i) => (
-    <section class:list={['section-tight', { 'bg-paper': i % 2 === 0 }]} aria-labelledby={`g-${g.key}`}>
+  <nav class="jump" aria-label="Jump to a service">
+    <div class="wrap jump-inner">
+      {services.map((s) => (
+        <a href={`#${s.id}`}><ServiceIcon name={s.data.icon} size={24} />{s.data.shortTitle}</a>
+      ))}
+    </div>
+  </nav>
+
+  {groups.map((g, gi) => (
+    <section class:list={['section-tight', { 'bg-paper': gi % 2 === 0 }]} aria-labelledby={`g-${g.key}`}>
       <div class="wrap">
         <div class="group-head">
+          <p class="eyebrow">{String(gi + 1).padStart(2, '0')}</p>
           <h2 id={`g-${g.key}`}>{g.title}</h2>
           <p class="muted">{g.text}</p>
         </div>
-        <div class="grid grid-3">
-          {services.filter((s) => s.data.category === g.key).map((s) => <ServiceCard service={s} />)}
+        <div class="list">
+          {rendered.filter(({ s }) => s.data.category === g.key).map(({ s, Content }, i) => (
+            <article class:list={['svc', { flip: i % 2 === 1 }]} id={s.id} aria-labelledby={`${s.id}-h`}>
+              <div class="svc-img">
+                <Picture src={s.data.image} formats={['avif', 'webp']} alt={s.data.imageAlt} widths={[400, 640, 900]} sizes="(min-width: 960px) 440px, 92vw" />
+              </div>
+              <div class="svc-body">
+                <div class="svc-title">
+                  <span class="ic"><ServiceIcon name={s.data.icon} size={40} /></span>
+                  <h3 id={`${s.id}-h`}>{s.data.title}</h3>
+                </div>
+                {s.data.byArrangement && <p class="chip chip-lime">By arrangement. Ask us first.</p>}
+                <p class="summary">{s.data.summary}</p>
+                <div class="prose"><Content /></div>
+                <h4>What’s included</h4>
+                <ul class="ticks">{s.data.includes.map((x) => <li>{x}</li>)}</ul>
+              </div>
+            </article>
+          ))}
         </div>
       </div>
     </section>
@@ -50,6 +79,32 @@ const groups = [
   <CtaBand location="services_cta" />
 </BaseLayout>
 <style>
-  .group-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; margin-bottom: 24px; }
+  .jump { position: sticky; top: var(--header-h); z-index: 20; background: rgb(250 246 236 / 0.95); backdrop-filter: blur(8px); border-block: 1px solid var(--line); }
+  .jump-inner { display: flex; gap: 6px; overflow-x: auto; padding-block: 10px; scrollbar-width: thin; }
+  .jump a { flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px 6px 8px; border-radius: var(--pill); background: var(--paper); border: 1px solid var(--line); text-decoration: none; font-weight: 600; font-size: var(--step--1); white-space: nowrap; }
+  .jump a:hover { background: var(--lime-100); border-color: var(--leaf); }
+  .svc, .group-head { scroll-margin-top: calc(var(--header-h) + 72px); }
+
+  .group-head { display: grid; gap: 0.5rem; margin-bottom: 28px; max-width: 640px; }
   .group-head h2 { font-size: var(--step-3); }
+
+  .list { display: grid; gap: clamp(28px, 4vw, 48px); }
+  .svc { display: grid; gap: 24px 48px; align-items: start; padding-bottom: clamp(28px, 4vw, 48px); border-bottom: 1px solid var(--line); }
+  .list .svc:last-child { border-bottom: 0; padding-bottom: 0; }
+  @media (min-width: 900px) {
+    .svc { grid-template-columns: 0.85fr 1.15fr; }
+    .svc.flip .svc-img { order: 2; }
+  }
+  .svc:target .svc-body { box-shadow: inset 6px 0 0 var(--lime); padding-left: 18px; }
+  .svc-img { border-radius: var(--radius-l); overflow: hidden; aspect-ratio: 4 / 3; box-shadow: var(--shadow); }
+  .svc-img :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .svc-body { display: grid; gap: 0.9rem; justify-items: start; transition: padding 0.2s; }
+  .svc-title { display: flex; align-items: center; gap: 14px; }
+  .ic { flex: none; width: 60px; height: 60px; border-radius: 18px; background: var(--cream); border: 1px solid var(--line); display: grid; place-items: center; rotate: -4deg; }
+  .bg-paper .ic { background: var(--cream); }
+  h3 { font-size: var(--step-2); }
+  .summary { font-size: var(--step-1); font-weight: 600; line-height: 1.4; }
+  .prose { color: var(--ink-muted); max-width: 62ch; }
+  .prose :global(p + p) { margin-top: 0.8rem; }
+  h4 { margin-top: 0.4rem; font-size: var(--step-0); text-transform: uppercase; letter-spacing: 0.06em; }
 </style>

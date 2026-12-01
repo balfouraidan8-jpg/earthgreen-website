@@ -1,8 +1,6 @@
 ---
 title: Mulching
 shortTitle: Mulching
-seoTitle: Garden Mulching Service in Perth | Earth Green
-metaDescription: Garden bed mulching in Perth. Beds weeded and prepared, then mulched to help hold moisture and slow weeds. Victoria Park, Como, Manning and nearby suburbs.
 summary: Fresh mulch spread evenly over weeded beds, to help hold moisture and keep weeds down.
 category: cleanups
 order: 7
@@ -15,13 +13,6 @@ includes:
   - Spreading to an even, practical depth
   - Keeping mulch clear of stems and trunks
   - Cleaning up paths and paving afterwards
-goodFor:
-  - Getting garden beds ready for summer
-  - Finishing off a clean-up
-  - Freshening up a property before sale or rental
-faqs:
-  - q: Why mulch in Perth?
-    a: A layer of mulch helps garden beds hold moisture through hot, dry weather, slows weed growth, and makes beds look finished and cared for.
 ---
 
 Mulch is one of the simplest ways to make garden beds look sharp and stay healthier through Perth's summers. It helps the soil hold moisture and makes it harder for weeds to get going.

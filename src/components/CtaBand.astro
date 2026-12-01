@@ -1,10 +1,11 @@
 ---
 import ContactButtons from './ContactButtons.astro';
+import SocialLinks from './SocialLinks.astro';
 import GrassEdge from './GrassEdge.astro';
 interface Props { heading?: string; text?: string; location?: string }
 const {
   heading = 'Let’s get your garden sorted.',
-  text = 'Tell us what needs doing. Photos help. You’ll get a clear, free quote with no obligation.',
+  text = 'Give us a call, WhatsApp or email. We’ll come and take a look and give you a free quote in person.',
   location = 'cta_band',
 } = Astro.props;
 ---
@@ -14,24 +15,24 @@ const {
       <h2 id="cta-heading">{heading}</h2>
       <p>{text}</p>
     </div>
-    <ContactButtons location={location} />
+    <div class="actions">
+      <ContactButtons location={location} />
+      <div class="follow"><span>Follow us</span><SocialLinks location={location} /></div>
+    </div>
   </div>
   <GrassEdge color="var(--soil)" seed={21} class="cta-grass" />
 </section>
 <style>
-  .cta-band {
-    background: var(--mown);
-    padding-top: clamp(48px, 7vw, 88px);
-    position: relative;
-    overflow: hidden;
-  }
+  .cta-band { background: var(--mown); padding-top: clamp(48px, 7vw, 88px); position: relative; overflow: hidden; }
   .cta-band :global(.cta-grass) { margin-top: clamp(48px, 7vw, 88px); }
   /* When the band sits right above the footer, its grass replaces the footer's */
   :global(main:has(> .cta-band:last-child) + .site-footer > .grass-edge) { display: none; }
   .inner { display: grid; gap: 28px; align-items: center; grid-template-columns: 1fr; }
-  @media (min-width: 960px) { .inner { grid-template-columns: 1.1fr auto; } }
+  @media (min-width: 1000px) { .inner { grid-template-columns: 1fr auto; } }
   h2 { font-size: var(--step-4); max-width: 16ch; }
   p { margin-top: 0.8rem; font-size: var(--step-1); max-width: 46ch; font-weight: 500; }
+  .actions { display: grid; gap: 18px; }
+  .follow { display: flex; align-items: center; gap: 12px; font-family: var(--font-display); font-weight: 700; }
   .cta-band :global(.btn:not(.btn-soil):not(.btn-wa)) { --btn-bg: var(--paper); --btn-edge: #78a800; }
   .cta-band :global(.btn:not(.btn-soil):not(.btn-wa):hover) { background: #fff; }
 </style>

@@ -7,6 +7,7 @@ import WhatWeDont from '../components/WhatWeDont.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Icon from '../components/Icon.astro';
 import Logo from '../components/Logo.astro';
+import SocialLinks from '../components/SocialLinks.astro';
 import { site } from '../config/site';
 import { breadcrumbs } from '../lib/schema';
 import gardenImg from '../assets/photos/clipped-hedges.jpg';
@@ -14,7 +15,7 @@ import gardenImg from '../assets/photos/clipped-hedges.jpg';
 const values = [
   { icon: 'clock', title: 'Reliable & punctual', text: 'We arrive when we said we would. If anything changes, like weather or a hold-up on an earlier job, you’ll hear from us before the day.' },
   { icon: 'leaf', title: 'Quality workmanship', text: 'Straight edges, clean cuts and a proper clean-up. We do the job the way we’d want it done at our own place.' },
-  { icon: 'chat', title: 'Honest communication', text: 'Clear quotes, straight answers and no upselling. If you don’t need something, we’ll tell you. If a job isn’t for us, we’ll tell you that too.' },
+  { icon: 'chat', title: 'Honest communication', text: 'Quotes face to face, straight answers and no upselling. If you don’t need something, we’ll tell you. If a job isn’t for us, we’ll tell you that too.' },
   { icon: 'pin', title: 'Local', text: `Based in ${site.base.suburb} and working in nearby suburbs, so we can be reliable about times and keep travel costs out of your quote.` },
 ] as const;
 ---
@@ -71,8 +72,9 @@ const values = [
         <WhatWeDont />
         <div class="contact-card card">
           <h3>Talk to us directly</h3>
-          <p class="muted">Questions, quotes or just checking if we can help: call, WhatsApp or send the quote form.</p>
+          <p class="muted">Questions, a free quote, or just checking if we can help: call, WhatsApp or email.</p>
           <ContactButtons location="about" size="md" />
+          <div class="follow"><span>Follow along</span><SocialLinks location="about" /></div>
         </div>
       </div>
     </div>
@@ -99,4 +101,5 @@ const values = [
   .about-foot { display: grid; gap: 22px; margin-top: 32px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); }
   .contact-card { padding: 28px; display: grid; gap: 0.8rem; align-content: center; }
   .contact-card h3 { font-size: var(--step-2); }
+  .follow { display: flex; align-items: center; gap: 12px; font-weight: 700; margin-top: 0.4rem; }
 </style>

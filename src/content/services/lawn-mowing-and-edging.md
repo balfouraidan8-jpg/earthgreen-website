@@ -1,8 +1,6 @@
 ---
 title: Lawn mowing & edging
 shortTitle: Lawn mowing & edging
-seoTitle: Lawn Mowing & Edging in Perth | Earth Green
-metaDescription: Reliable lawn mowing and edging around Victoria Park, South Perth, Como and nearby Perth suburbs. Clippings cleared and paths blown clean. Free quotes.
 summary: Neat, even cuts and sharp edges, with clippings cleared and paths blown clean before we leave.
 category: regular
 order: 1
@@ -15,15 +13,6 @@ includes:
   - Whipper-snipping around fences, posts and tight spots
   - Verge mowing on request
   - Clippings collected and hard surfaces blown clean
-goodFor:
-  - Regular fortnightly or monthly visits
-  - One-off tidy-ups before guests or inspections
-  - Rentals and investment properties
-faqs:
-  - q: How often should my lawn be mowed?
-    a: In Perth's warmer months most lawns look best with a mow every one to two weeks. Over winter growth slows and every three to four weeks is often enough. We'll suggest a schedule that suits your lawn and budget.
-  - q: Do you take the clippings away?
-    a: Yes. Clippings are collected and hard surfaces are blown clean. If you'd rather keep clippings for compost, just let us know.
 ---
 
 A tidy lawn does most of the work in making a property look cared for. We mow at a height that suits the grass type and the time of year, which helps it hold up through Perth's hot, dry summers rather than browning off.

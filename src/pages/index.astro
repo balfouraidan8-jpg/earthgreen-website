@@ -3,16 +3,17 @@ import { Picture } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ContactButtons from '../components/ContactButtons.astro';
+import SocialLinks from '../components/SocialLinks.astro';
 import Icon from '../components/Icon.astro';
 import ServiceIcon from '../components/ServiceIcon.astro';
 import HowItWorks from '../components/HowItWorks.astro';
 import WhatWeDont from '../components/WhatWeDont.astro';
-import ReviewsPanel from '../components/ReviewsPanel.astro';
-import BeforeAfter from '../components/BeforeAfter.astro';
 import Faq from '../components/Faq.astro';
 import CtaBand from '../components/CtaBand.astro';
 import GrassEdge from '../components/GrassEdge.astro';
-import { site } from '../config/site';
+import PhotoStrip from '../components/PhotoStrip.astro';
+import CallPanel from '../components/CallPanel.astro';
+import { site, contactLinks } from '../config/site';
 import { primaryAreas } from '../data/areas';
 import { faqSchema } from '../lib/schema';
 
@@ -22,9 +23,6 @@ import catCleanups from '../assets/photos/lush-garden.jpg';
 import catProperty from '../assets/photos/house-lawn-path.jpg';
 
 const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
-const featured = (await getCollection('gallery', ({ data }) => !data.draft && data.featured))
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
-  .slice(0, 2);
 
 const categories = [
   { key: 'regular', title: 'Regular garden care', blurb: 'Keep things neat week to week, fortnight to fortnight.', img: catRegular, alt: 'Close-up of a healthy, freshly mown lawn' },
@@ -34,17 +32,16 @@ const categories = [
 
 const promises = [
   { icon: 'clock', title: 'We turn up when we say', text: 'Reliability is the whole point. If something changes, you’ll hear from us before the day, not after.' },
-  { icon: 'chat', title: 'Clear quotes, no surprises', text: 'You’ll know what’s included and what it costs before we start. Honest advice, even if it’s “you don’t need that”.' },
+  { icon: 'chat', title: 'Honest quotes, face to face', text: 'We look at the job with you and give you a clear price on the spot. Honest advice, even if it’s “you don’t need that”.' },
   { icon: 'leaf', title: 'A tidy finish', text: 'Edges done, paths blown clean, green waste taken away. We leave it looking finished.' },
   { icon: 'shield', title: 'You deal with the owner', text: 'Earth Green is owner-operated. The person you talk to is responsible for the work.' },
 ] as const;
 
 const faqs = [
-  { q: 'Are quotes free?', a: 'Yes. Quotes are free with no obligation. Sending a few photos through the quote form or WhatsApp usually means we can price the job quickly.' },
+  { q: 'How do I get a quote?', a: 'Call, WhatsApp or email us. We’ll arrange a time to come and look at the garden and give you a quote in person. Quotes are free with no obligation.' },
   { q: 'Which suburbs do you cover?', a: `We’re based in ${site.base.suburb} and work across South Perth, Como, Kensington, Applecross, Manning, Mount Pleasant, Maylands, Canning Vale and surrounding Perth suburbs. If you’re not sure, just ask.` },
-  { q: 'Do you do one-off jobs or only regular maintenance?', a: 'Both. Plenty of jobs are one-off clean-ups, end-of-lease or pre-sale tidy-ups. If you’d like regular visits, we can set up a schedule that suits you, with no lock-in contract.' },
+  { q: 'Do you do one-off jobs or only regular maintenance?', a: 'Both. Plenty of jobs are one-off clean-ups, end-of-lease or pre-sale tidy-ups. If you’d like regular visits, we can set up a schedule that suits you.' },
   { q: 'Do you take the green waste away?', a: 'Yes. Clippings, prunings and garden waste from the job are cleaned up and taken away, so you’re not left with an overflowing bin.' },
-  { q: 'Do I need to be home?', a: 'Not necessarily. As long as we can safely get into the garden, we can work while you’re out. We’ll sort out access details when we book.' },
   { q: 'Do you do landscaping or tree removal?', a: 'No. We focus on garden maintenance and property clean-ups. We don’t take on major landscaping, construction, large tree removal or big planting projects, and we’ll tell you up front if a job is outside what we do.' },
 ];
 ---
@@ -54,7 +51,7 @@ const faqs = [
   schema={[faqSchema(faqs)]}
 >
   <!-- ============ HERO ============ -->
-  <section class="hero grain" aria-labelledby="hero-h">
+  <section class="hero flyer-wash" aria-labelledby="hero-h">
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <p class="eyebrow">Perth gardening & property maintenance</p>
@@ -65,11 +62,12 @@ const faqs = [
         </p>
         <ContactButtons location="hero" />
         <ul class="hero-ticks" role="list">
-          <li><Icon name="check" size={20} /> Free, no-obligation quotes</li>
+          <li><Icon name="check" size={20} /> Free quotes, in person</li>
           <li><Icon name="check" size={20} /> Locally owned & operated</li>
-          <li><Icon name="check" size={20} /> Clear pricing before we start</li>
+          <li><Icon name="check" size={20} /> One-off or regular visits</li>
           {site.publicLiabilityInsured && <li><Icon name="check" size={20} /> Fully insured</li>}
         </ul>
+        <div class="hero-social"><span>Find us on</span><SocialLinks location="hero" /></div>
       </div>
 
       <div class="hero-media">
@@ -96,13 +94,15 @@ const faqs = [
     </div>
   </section>
 
+  <PhotoStrip />
+
   <!-- ============ SERVICES ============ -->
   <section class="section bg-paper" aria-labelledby="svc-h">
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">What we do</p>
         <h2 id="svc-h">Everything your garden needs to stay <span class="mark">tidy</span></h2>
-        <p class="lede">From a quick mow to a full clean-up before the removalists arrive. Choose one service or a mix. We’ll quote it as one job.</p>
+        <p class="lede">From a quick mow to a full clean-up before the removalists arrive. One service or a mix. We’ll quote it as one job.</p>
       </div>
 
       <div class="cats">
@@ -117,7 +117,7 @@ const faqs = [
               <ul role="list">
                 {services.filter((s) => s.data.category === c.key).map((s) => (
                   <li>
-                    <a href={`/services/${s.id}/`}>
+                    <a href={`/services/#${s.id}`}>
                       <ServiceIcon name={s.data.icon} size={34} />
                       <span>{s.data.shortTitle}</span>
                       <Icon name="arrow" size={18} class="go" />
@@ -129,7 +129,7 @@ const faqs = [
           </article>
         ))}
       </div>
-      <p class="all-link"><a class="btn btn-outline" href="/services/">Compare all services <Icon name="arrow" /></a></p>
+      <p class="all-link"><a class="btn btn-outline" href="/services/">See all services <Icon name="arrow" /></a></p>
     </div>
   </section>
 
@@ -141,6 +141,7 @@ const faqs = [
         <p class="eyebrow">Why Earth Green</p>
         <h2 id="why-h">Small business. <span class="lime">Serious about the basics.</span></h2>
         <p class="lede">No call centre, no rotating crews you’ve never met. Just reliable work, honest communication and a garden you’re happy to come home to.</p>
+        <a class="btn" href="/about/">About Earth Green <Icon name="arrow" /></a>
       </div>
       <ul class="promises" role="list">
         {promises.map((p, i) => (
@@ -164,57 +165,19 @@ const faqs = [
       </div>
       <HowItWorks />
       <div class="how-foot">
+        <CallPanel location="how_it_works" />
         <WhatWeDont />
-        <div class="how-cta">
-          <h3>Ready when you are</h3>
-          <p class="muted">The quickest way to a price is to send a few photos. It takes about two minutes.</p>
-          <a class="btn btn-lg" href="/contact/#quote" data-track="quote_click" data-track-location="how_it_works">Start my free quote <Icon name="arrow" /></a>
-        </div>
       </div>
-    </div>
-  </section>
-
-  <!-- ============ PROOF ============ -->
-  <section class="section bg-sand" aria-labelledby="proof-h">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">Proof, not promises</p>
-        <h2 id="proof-h">Our work and our reviews, kept real</h2>
-        <p class="lede">Every before-and-after here is an actual Earth Green job, and every review comes straight from Google. Nothing staged, nothing made up.</p>
-      </div>
-      {featured.length > 0 ? (
-        <div class="grid grid-2">
-          {featured.map((g) => (
-            <figure class="job">
-              <BeforeAfter before={g.data.before} after={g.data.after} beforeAlt={g.data.beforeAlt} afterAlt={g.data.afterAlt} label={g.data.title} />
-              <figcaption><strong>{g.data.title}</strong> · {g.data.suburb}</figcaption>
-            </figure>
-          ))}
-        </div>
-      ) : (
-        <div class="proof-empty">
-          <div class="frame" aria-hidden="true">
-            <span class="b">Before</span><span class="a">After</span>
-            <svg viewBox="0 0 120 60"><path d="M0 50 Q30 20 60 40 T120 30" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 5" /></svg>
-          </div>
-          <div>
-            <h3>Before-and-afters are on the way</h3>
-            <p class="muted">We’re photographing jobs (with customers’ permission) and adding them as we go. <a href="/our-work/">See our work page</a>.</p>
-          </div>
-        </div>
-      )}
-      <div class="proof-reviews"><ReviewsPanel compact /></div>
     </div>
   </section>
 
   <!-- ============ AREAS ============ -->
-  <section class="section-tight areas" aria-labelledby="areas-h">
+  <section class="section-tight bg-sand areas" aria-labelledby="areas-h">
     <div class="wrap areas-grid">
       <div>
         <p class="eyebrow">Where we work</p>
         <h2 id="areas-h">Local to {site.base.suburb} and nearby suburbs</h2>
         <p class="muted">Not on the list? Ask. If it’s practical for us to get to you, we’ll happily quote.</p>
-        <a class="btn btn-soil" href="/service-areas/">View service areas <Icon name="arrow" /></a>
       </div>
       <ul class="area-chips" role="list">
         {primaryAreas.map((a, i) => (
@@ -241,7 +204,7 @@ const faqs = [
 
 <style>
   /* Hero */
-  .hero { padding-block: clamp(28px, 5vw, 72px) clamp(56px, 7vw, 104px); overflow: hidden; }
+  .hero { padding-block: clamp(28px, 5vw, 72px) clamp(56px, 7vw, 96px); overflow: hidden; }
   .hero-grid { display: grid; gap: clamp(36px, 5vw, 64px); align-items: center; }
   @media (min-width: 1000px) { .hero-grid { grid-template-columns: 1.08fr 0.92fr; } }
   .hero-copy { display: grid; gap: 1.4rem; justify-items: start; }
@@ -249,6 +212,7 @@ const faqs = [
   .hero-ticks { display: flex; flex-wrap: wrap; gap: 10px 22px; font-weight: 600; margin-top: 0.2rem; }
   .hero-ticks li { display: inline-flex; align-items: center; gap: 8px; }
   .hero-ticks :global(svg) { color: var(--stem); background: var(--lime-100); border-radius: 50%; padding: 2px; }
+  .hero-social { display: flex; align-items: center; gap: 12px; font-weight: 600; color: var(--ink-muted); }
 
   .hero-media { position: relative; max-width: 560px; justify-self: center; width: 100%; }
   .arch {
@@ -304,6 +268,7 @@ const faqs = [
 
   /* Why */
   .why-grid { display: grid; gap: 40px; }
+  .why .section-head { justify-items: start; }
   @media (min-width: 1000px) { .why-grid { grid-template-columns: 0.9fr 1.1fr; align-items: start; } .why .section-head { position: sticky; top: 120px; } }
   .why h2 .lime { color: var(--lime); }
   .promises { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); }
@@ -314,29 +279,12 @@ const faqs = [
   .bg-cream-edge { background: var(--cream); }
 
   /* How */
-  .how-foot { margin-top: 36px; display: grid; gap: 22px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); align-items: stretch; }
-  .how-cta { background: var(--lime-100); border-radius: var(--radius); padding: 28px; display: grid; gap: 0.7rem; align-content: center; justify-items: start; border: 1px solid var(--lime-200); }
-  .how-cta h3 { font-size: var(--step-2); }
-
-  /* Proof */
-  .proof-empty { display: grid; grid-template-columns: auto 1fr; gap: 24px; align-items: center; background: var(--paper); border-radius: var(--radius-l); padding: clamp(22px, 4vw, 36px); border: 1px solid var(--line); }
-  @media (max-width: 560px) { .proof-empty { grid-template-columns: 1fr; } }
-  .proof-empty h3 { font-size: var(--step-2); }
-  .proof-empty p { margin-top: 0.5rem; }
-  .frame { position: relative; width: 180px; height: 110px; border-radius: 14px; border: 2px dashed var(--soil-500); display: flex; color: var(--soil-500); overflow: hidden; }
-  .frame span { flex: 1; display: grid; place-items: center; font-weight: 800; font-family: var(--font-display); font-size: 0.9rem; }
-  .frame .b { background: var(--sand); color: var(--soil-700); }
-  .frame .a { background: var(--lime-100); color: var(--stem-ink); }
-  .frame svg { position: absolute; inset: auto 0 6px 0; height: 40px; width: 100%; }
-  .proof-reviews { margin-top: 22px; }
-  .job figcaption { margin-top: 10px; }
+  .how-foot { margin-top: 36px; display: grid; gap: 22px; }
 
   /* Areas */
-  .areas { border-bottom: 1px solid var(--line); }
   .areas-grid { display: grid; gap: 32px; align-items: center; }
   @media (min-width: 900px) { .areas-grid { grid-template-columns: 0.9fr 1.1fr; } }
   .areas h2 { font-size: var(--step-3); margin: 0.8rem 0; }
-  .areas .btn { margin-top: 1.2rem; }
   .area-chips { display: flex; flex-wrap: wrap; gap: 10px; }
   .area-chips .chip { font-size: 1rem; padding: 0.5em 1em; }
   .area-chips :global(svg) { color: var(--stem); }

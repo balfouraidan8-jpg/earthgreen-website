@@ -1,0 +1,57 @@
+---
+/**
+ * The rounded brown "CALL NOW" panel from the original flyer, with the lime
+ * phone circle. Used on the homepage and Contact page.
+ */
+import Icon from './Icon.astro';
+import SocialLinks from './SocialLinks.astro';
+import { site, contactLinks } from '../config/site';
+interface Props { location?: string }
+const { location = 'call_panel' } = Astro.props;
+---
+<div class="call-panel on-dark">
+  <a class="call-main" href={contactLinks.tel} data-track="call_click" data-track-location={location}>
+    <span class="circle"><Icon name="phone" size={34} /></span>
+    <span class="txt">
+      <span class="now">Call now</span>
+      <span class="num">{site.phone.display}</span>
+    </span>
+  </a>
+  <div class="side">
+    <p>Free quotes in person · {site.base.suburb} & surrounds</p>
+    <div class="links">
+      {site.whatsapp.enabled && <a href={contactLinks.whatsapp} target="_blank" rel="noopener" data-track="whatsapp_click" data-track-location={location}><Icon name="whatsapp" size={20} /> WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a>}
+      <a href={contactLinks.email} data-track="email_click" data-track-location={location}><Icon name="mail" size={20} /> {site.email.address}</a>
+    </div>
+    <SocialLinks variant="dark" location={location} />
+  </div>
+</div>
+<style>
+  .call-panel {
+    display: grid; gap: 24px 40px; align-items: center;
+    background: var(--soil); color: var(--cream);
+    border-radius: 0 40px 40px 0;
+    border-left: 10px solid var(--lime);
+    padding: clamp(22px, 4vw, 36px) clamp(22px, 4vw, 44px);
+    box-shadow: var(--shadow-l);
+  }
+  @media (min-width: 900px) { .call-panel { grid-template-columns: auto 1fr; } }
+  .call-main { display: flex; align-items: center; gap: 18px; text-decoration: none; color: inherit; }
+  .circle {
+    flex: none; width: 76px; height: 76px; border-radius: 50%;
+    display: grid; place-items: center;
+    background: radial-gradient(circle at 35% 30%, #d9fb5a, var(--lime) 45%, var(--stem));
+    color: #fff; box-shadow: 0 0 0 5px rgb(168 230 2 / 0.25);
+    rotate: -12deg;
+  }
+  .txt { display: grid; line-height: 1; }
+  .now { font-family: var(--font-display); font-weight: 800; text-transform: uppercase; color: var(--lime); font-size: clamp(1.4rem, 3vw, 2rem); letter-spacing: 0.01em; }
+  .num { font-family: var(--font-display); font-weight: 800; font-size: clamp(2rem, 5vw, 3.2rem); color: #fff; letter-spacing: -0.01em; margin-top: 6px; white-space: nowrap; }
+  .call-main:hover .num { color: var(--lime-200); }
+  .side { display: grid; gap: 12px; justify-items: start; }
+  .side p { color: #e3d3bd; font-weight: 600; }
+  .links { display: flex; flex-wrap: wrap; gap: 10px 22px; }
+  .links a { display: inline-flex; align-items: center; gap: 8px; color: #fff; font-weight: 700; text-decoration: none; overflow-wrap: anywhere; }
+  .links a:hover { text-decoration: underline; text-decoration-color: var(--lime); }
+  .links :global(svg) { color: var(--lime); flex: none; }
+</style>
