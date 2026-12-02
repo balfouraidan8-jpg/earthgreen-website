@@ -26,3 +26,9 @@ Genuine photos of you at work will build more trust than any stock image.
 | garden-shrubs.jpg | 1444392061186-9fc38f84f726 |
 
 Source URL format: `https://unsplash.com/photos/<id>` (or `https://images.unsplash.com/photo-<id>`).
+
+## Earth Green's own photos
+
+`eg-mower.jpg`, `eg-home-dusk.jpg`, `eg-turf.jpg`, `eg-veggie-garden.jpg` were supplied by
+Earth Green (from the original flyer). They're 648 × 308 px, so they're only used where they
+display small: the homepage photo strip and two homepage service cards.

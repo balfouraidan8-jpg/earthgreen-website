@@ -2,6 +2,7 @@
 import ContactButtons from './ContactButtons.astro';
 import SocialLinks from './SocialLinks.astro';
 import GrassEdge from './GrassEdge.astro';
+import { socialLinks } from '../config/site';
 interface Props { heading?: string; text?: string; location?: string }
 const {
   heading = 'Let’s get your garden sorted.',
@@ -17,7 +18,7 @@ const {
     </div>
     <div class="actions">
       <ContactButtons location={location} />
-      <div class="follow"><span>Follow us</span><SocialLinks location={location} /></div>
+      {socialLinks.length > 0 && <div class="follow"><span>Follow us</span><SocialLinks location={location} /></div>}
     </div>
   </div>
   <GrassEdge color="var(--soil)" seed={21} class="cta-grass" />

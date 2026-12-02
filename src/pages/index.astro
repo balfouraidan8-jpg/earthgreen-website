@@ -14,21 +14,21 @@ import GrassEdge from '../components/GrassEdge.astro';
 import PhotoStrip from '../components/PhotoStrip.astro';
 import CallPanel from '../components/CallPanel.astro';
 import ResultsSection from '../components/ResultsSection.astro';
-import { site, contactLinks } from '../config/site';
+import { site, contactLinks, socialLinks } from '../config/site';
 import { primaryAreas } from '../data/areas';
 import { faqSchema } from '../lib/schema';
 
 import heroImg from '../assets/photos/lawn-mower.jpg';
-import catRegular from '../assets/photos/lawn-closeup.jpg';
+import catRegular from '../assets/photos/eg-mower.jpg';
 import catCleanups from '../assets/photos/lush-garden.jpg';
-import catProperty from '../assets/photos/house-lawn-path.jpg';
+import catProperty from '../assets/photos/eg-home-dusk.jpg';
 
 const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
 
 const categories = [
-  { key: 'regular', title: 'Regular garden care', blurb: 'Keep things neat week to week, fortnight to fortnight.', img: catRegular, alt: 'Close-up of a healthy, freshly mown lawn' },
+  { key: 'regular', title: 'Regular garden care', blurb: 'Keep things neat week to week, fortnight to fortnight.', img: catRegular, alt: 'An orange lawn mower on a freshly cut lawn' },
   { key: 'cleanups', title: 'Clean-ups', blurb: 'One-off jobs to get an overgrown or messy garden back on track.', img: catCleanups, alt: 'A dense, overgrown garden bed' },
-  { key: 'property', title: 'Property ready', blurb: 'Leases ending, homes selling, rubbish that needs to go.', img: catProperty, alt: 'A tidy home with a neat front lawn and path' },
+  { key: 'property', title: 'Property ready', blurb: 'Leases ending, homes selling, rubbish that needs to go.', img: catProperty, alt: 'A modern home with a tidy native front garden at dusk' },
 ] as const;
 
 const promises = [
@@ -68,7 +68,7 @@ const faqs = [
           <li><Icon name="check" size={20} /> One-off or regular visits</li>
           {site.publicLiabilityInsured && <li><Icon name="check" size={20} /> Fully insured</li>}
         </ul>
-        <div class="hero-social"><span>Find us on</span><SocialLinks location="hero" /></div>
+        {socialLinks.length > 0 && <div class="hero-social"><span>Find us on</span><SocialLinks location="hero" /></div>}
       </div>
 
       <div class="hero-media">
@@ -110,7 +110,7 @@ const faqs = [
         {categories.map((c, i) => (
           <article class="cat" data-reveal style={`transition-delay:${i * 80}ms`}>
             <div class="cat-img">
-              <Picture src={c.img} formats={['avif', 'webp']} alt={c.alt} widths={[400, 640, 900]} sizes="(min-width: 1000px) 380px, (min-width: 700px) 50vw, 92vw" />
+              <Picture src={c.img} formats={['avif', 'webp']} alt={c.alt} widths={[400, 640, 900].filter((w) => w <= c.img.width).concat(c.img.width < 900 ? [c.img.width] : [])} sizes="(min-width: 1000px) 380px, (min-width: 700px) 50vw, 92vw" quality={88} />
             </div>
             <div class="cat-body">
               <h3>{c.title}</h3>

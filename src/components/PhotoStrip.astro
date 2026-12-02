@@ -1,19 +1,20 @@
 ---
 /**
- * A full-width strip of garden photos with grass blades growing up over the
- * top edge, like the left-hand photo column on the original flyer.
+ * A full-width strip of Earth Green photos with grass blades growing up over
+ * the top edge, like the photo strip on the original flyer.
+ * These photos are 648px wide, so they're kept small to stay sharp.
  */
 import { Picture } from 'astro:assets';
 import GrassEdge from './GrassEdge.astro';
-import a from '../assets/photos/pruning-secateurs.jpg';
-import b from '../assets/photos/clipped-hedges.jpg';
-import c from '../assets/photos/modern-home-lawn.jpg';
-import d from '../assets/photos/garden-path.jpg';
+import a from '../assets/photos/eg-turf.jpg';
+import b from '../assets/photos/eg-mower.jpg';
+import c from '../assets/photos/eg-home-dusk.jpg';
+import d from '../assets/photos/eg-veggie-garden.jpg';
 const photos = [
-  { src: a, alt: 'Pruning a shrub with secateurs' },
-  { src: b, alt: 'Clipped hedges lining a garden path' },
-  { src: c, alt: 'A modern home with a tidy front lawn' },
-  { src: d, alt: 'A garden path lined with plants' },
+  { src: a, alt: 'Gloved hands rolling out fresh turf' },
+  { src: b, alt: 'An orange lawn mower on a freshly cut lawn' },
+  { src: c, alt: 'A modern home with a tidy native front garden at dusk' },
+  { src: d, alt: 'A vegetable garden with tomatoes beside a compost bin' },
 ];
 ---
 <div class="strip" aria-label="Garden photos" role="group">
@@ -21,18 +22,19 @@ const photos = [
   <div class="grass front" aria-hidden="true"><GrassEdge color="var(--leaf)" seed={8} /></div>
   <ul role="list">
     {photos.map((p) => (
-      <li><Picture src={p.src} formats={['avif', 'webp']} alt={p.alt} widths={[360, 560, 800]} sizes="(min-width: 900px) 25vw, 50vw" /></li>
+      <li><Picture src={p.src} formats={['avif', 'webp']} alt={p.alt} widths={[320, 480, 648]} sizes="(min-width: 900px) 25vw, 50vw" quality={88} /></li>
     ))}
   </ul>
 </div>
 <style>
   .strip { position: relative; background: var(--stem); }
   ul { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
-  li { aspect-ratio: 4 / 3; overflow: hidden; }
+  /* Same wide shape as the original photos, so nothing is cropped or stretched */
+  li { aspect-ratio: 648 / 308; overflow: hidden; }
   li :global(img) { width: 100%; height: 100%; object-fit: cover; }
-  @media (max-width: 700px) {
+  @media (max-width: 900px) {
     ul { grid-template-columns: repeat(2, 1fr); }
-    li { aspect-ratio: 1; }
+    li { aspect-ratio: 4 / 3; }
   }
   .grass { position: absolute; left: 0; right: 0; bottom: 100%; pointer-events: none; z-index: 1; }
   .grass :global(.grass-edge) { height: clamp(26px, 4vw, 52px); }

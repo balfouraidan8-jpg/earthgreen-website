@@ -6,7 +6,7 @@ import ContactButtons from '../components/ContactButtons.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Icon from '../components/Icon.astro';
 import SocialLinks from '../components/SocialLinks.astro';
-import { site } from '../config/site';
+import { site, socialLinks } from '../config/site';
 import { breadcrumbs } from '../lib/schema';
 // Swap this file for a photo of you at work: src/assets/photos/about-photo.jpg
 import aboutImg from '../assets/photos/about-photo.jpg';
@@ -99,6 +99,7 @@ const values = [
           </li>
         ))}
       </ul>
+      {socialLinks.length > 0 && (
       <div class="follow-card">
         <div>
           <h3>Follow the work</h3>
@@ -106,6 +107,7 @@ const values = [
         </div>
         <SocialLinks size="lg" showLabels location="about" />
       </div>
+      )}
     </div>
   </section>
 
