@@ -1,7 +1,7 @@
 ---
 title: End-of-lease garden clean-ups
 shortTitle: End-of-lease clean-ups
-summary: Get the garden inspection-ready before you hand back the keys, with lawns, beds and outdoor areas sorted.
+summary: Gardens and outdoor areas prepared to a presentable standard ahead of the final inspection.
 category: property
 order: 10
 icon: key
@@ -15,6 +15,6 @@ includes:
   - Removing all green waste
 ---
 
-The garden is often the last thing people think about when moving out, and one of the first things noticed at inspection. We'll get the lawns, beds, hedges and outdoor areas back to a tidy, presentable state before you hand over the keys.
+The condition of the garden is assessed at a final inspection like the rest of the property. We return lawns, garden beds, hedges and outdoor areas to a tidy, presentable state before the keys are handed back.
 
-Let us know your inspection date and any notes from your ingoing condition report, and we'll focus on what matters. We can also work directly with landlords and property managers.
+Let us know your inspection date and any relevant notes from the ingoing condition report, and we'll focus on the areas that matter. We also work directly with landlords and property managers.

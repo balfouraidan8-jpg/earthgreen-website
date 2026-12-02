@@ -1,7 +1,7 @@
 ---
 title: General garden maintenance
 shortTitle: Garden maintenance
-summary: A regular visit that keeps the whole garden in order — lawns, beds, hedges, paths and all.
+summary: Scheduled visits covering lawns, garden beds, hedges and paths, so the whole garden stays well kept.
 category: regular
 order: 5
 icon: rake
@@ -15,6 +15,6 @@ includes:
   - Keeping an eye out for problems such as dry patches or pests
 ---
 
-Most gardens don't need a big job. They need someone who turns up regularly and keeps on top of things. A general maintenance visit covers whatever your garden needs on the day, from the lawn and edges to the weeds, hedges and paths.
+General garden maintenance is a regular service tailored to your property. Each visit covers what the garden needs at the time, from mowing and edging to weeding, light pruning, hedge touch-ups and clearing paths and outdoor areas.
 
-We'll agree on what's included and how often we come, so you always know what to expect. Over time we get to know your garden, which means fewer surprises and a property that always looks looked-after.
+The scope of work and visit frequency are agreed in advance, so you know exactly what to expect. Regular visits also mean issues such as dry patches, pests or overgrowth are picked up early.

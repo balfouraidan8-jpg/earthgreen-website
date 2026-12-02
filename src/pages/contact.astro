@@ -9,12 +9,12 @@ import { primaryAreas, nearbyAreas } from '../data/areas';
 import { breadcrumbs } from '../lib/schema';
 
 const cards: { icon: IconName; label: string; value: string; href: string; track: string; external: boolean; note: string }[] = [
-  { icon: 'phone' as const, label: 'Phone', value: site.phone.display, href: contactLinks.tel, track: 'call_click', external: false, note: 'Best for booking a free quote' },
+  { icon: 'phone' as const, label: 'Phone', value: site.phone.display, href: contactLinks.tel, track: 'call_click', external: false, note: 'The quickest way to book an on-site quote' },
   ...(site.whatsapp.enabled
-    ? [{ icon: 'whatsapp' as const, label: 'WhatsApp', value: 'Send a message', href: contactLinks.whatsapp, track: 'whatsapp_click', external: true, note: 'Handy for sending photos of the garden' }]
+    ? [{ icon: 'whatsapp' as const, label: 'WhatsApp', value: 'Send a message', href: contactLinks.whatsapp, track: 'whatsapp_click', external: true, note: 'Useful for sending photos of the job' }]
     : []),
-  { icon: 'mail' as const, label: 'Email', value: site.email.address, href: contactLinks.email, track: 'email_click', external: false, note: 'We’ll reply as soon as we can' },
-  ...socialLinks.map((s) => ({ icon: s.key, label: s.label, value: `Earth Green on ${s.label}`, href: s.href, track: 'social_click', external: true, note: 'Follow along and message us' })),
+  { icon: 'mail' as const, label: 'Email', value: site.email.address, href: contactLinks.email, track: 'email_click', external: false, note: 'For general enquiries and quote requests' },
+  ...socialLinks.map((s) => ({ icon: s.key, label: s.label, value: `Earth Green on ${s.label}`, href: s.href, track: 'social_click', external: true, note: 'Recent work and updates' })),
 ];
 ---
 <BaseLayout
@@ -24,8 +24,8 @@ const cards: { icon: IconName; label: string; value: string; href: string; track
 >
   <PageHero
     eyebrow="Contact"
-    title="Get in touch"
-    lede="Quotes are free and done in person. Call, message or email, whichever suits you, and we’ll arrange a time to come and look at the garden."
+    title="Contact Earth Green"
+    lede="Quotes are provided free of charge, on site. Contact us by phone, WhatsApp or email to arrange a suitable time."
     crumbs={[{ name: 'Contact' }]}
   />
 
@@ -51,9 +51,9 @@ const cards: { icon: IconName; label: string; value: string; href: string; track
   <section class="section-tight" aria-labelledby="areas-h">
     <div class="wrap grid-areas">
       <div>
-        <p class="eyebrow">Service areas</p>
-        <h2 id="areas-h">Based in {site.base.suburb}, working across Perth’s south-east</h2>
-        <p class="muted lede-s">We focus on suburbs close to home, so we spend our time in your garden, not stuck in traffic.</p>
+        <p class="eyebrow">Service area</p>
+        <h2 id="areas-h">Based in {site.base.suburb}, servicing Perth’s south-east</h2>
+        <p class="muted lede-s">We focus on suburbs close to our {site.base.suburb} base, which allows us to be punctual and keep travel costs out of your quote.</p>
         <ul class="suburbs" role="list">
           {primaryAreas.map((a) => (
             <li><Icon name="pin" size={18} /> <strong>{a.name}</strong> <span class="pc">{a.postcode}</span></li>
@@ -61,7 +61,7 @@ const cards: { icon: IconName; label: string; value: string; href: string; track
         </ul>
         <h3 class="nearby-h">Also nearby</h3>
         <ul class="nearby" role="list">{nearbyAreas.map((a) => <li class="chip">{a.name}</li>)}</ul>
-        <p class="ask"><strong>Don’t see your suburb?</strong> Ask anyway. If it’s practical for us to get to you, we’ll quote. If it isn’t, we’ll say so.</p>
+        <p class="ask"><strong>Don’t see your suburb?</strong> Please get in touch to check availability.</p>
       </div>
       <AreaMap />
     </div>

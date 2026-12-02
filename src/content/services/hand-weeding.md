@@ -1,7 +1,7 @@
 ---
 title: Hand weeding
 shortTitle: Hand weeding
-summary: Weeds pulled out by the root from beds, paths and paving, so your garden stays clear for longer.
+summary: Weeds removed by hand, including the root, from garden beds, paths and paved areas.
 category: regular
 order: 3
 icon: weed
@@ -15,6 +15,6 @@ includes:
   - Advice on mulching to keep weeds down
 ---
 
-Weeds come back fast when they're only cut at the surface. We pull them out by the root, working carefully around the plants you want to keep.
+Weeds that are only cut at the surface return quickly. Hand weeding removes the whole plant, including the root, and allows us to work carefully around the plants you want to keep.
 
-We clear garden beds, the gaps between pavers, gravel areas and paths, then bag everything up and take it away. If your beds would benefit from mulch afterwards to slow weeds down, we'll let you know and can quote for it at the same time.
+We clear garden beds, paving joints, gravel areas and paths, and all weeds are bagged and removed. Where mulching would help keep beds clear for longer, we'll recommend it and can include it in the same quote.

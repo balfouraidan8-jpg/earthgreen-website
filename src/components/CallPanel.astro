@@ -18,7 +18,7 @@ const { location = 'call_panel' } = Astro.props;
     </span>
   </a>
   <div class="side">
-    <p>Free quotes in person · {site.base.suburb} & surrounds</p>
+    <p>Free on-site quotes · {site.base.suburb} and surrounding suburbs</p>
     <div class="links">
       {site.whatsapp.enabled && <a href={contactLinks.whatsapp} target="_blank" rel="noopener" data-track="whatsapp_click" data-track-location={location}><Icon name="whatsapp" size={20} /> WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a>}
       <a href={contactLinks.email} data-track="email_click" data-track-location={location}><Icon name="mail" size={20} /> {site.email.address}</a>

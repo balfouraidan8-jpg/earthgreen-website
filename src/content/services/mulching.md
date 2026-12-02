@@ -1,7 +1,7 @@
 ---
 title: Mulching
 shortTitle: Mulching
-summary: Fresh mulch spread evenly over weeded beds, to help hold moisture and keep weeds down.
+summary: Garden beds weeded, prepared and mulched to retain moisture, suppress weeds and finish the garden neatly.
 category: cleanups
 order: 7
 icon: wheelbarrow
@@ -15,6 +15,6 @@ includes:
   - Cleaning up paths and paving afterwards
 ---
 
-Mulch is one of the simplest ways to make garden beds look sharp and stay healthier through Perth's summers. It helps the soil hold moisture and makes it harder for weeds to get going.
+Mulch helps garden beds retain moisture through Perth's summers, slows weed growth and gives the garden a clean, finished appearance.
 
-We weed and prepare the beds first, then spread mulch evenly and keep it clear of plant stems. We can supply the mulch or spread what you already have. The quote will spell out which.
+Beds are weeded and prepared first, then mulch is spread to an even depth and kept clear of plant stems. We can supply the mulch or spread mulch you have already purchased; your quote will specify which.

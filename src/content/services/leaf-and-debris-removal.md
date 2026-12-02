@@ -1,7 +1,7 @@
 ---
 title: Leaf & debris removal
 shortTitle: Leaf & debris removal
-summary: Leaves, bark, fallen branches and storm mess cleared from lawns, beds, paths and courtyards.
+summary: Leaves, bark, fallen branches and storm debris cleared from lawns, beds, paths and outdoor areas.
 category: cleanups
 order: 8
 icon: leaves
@@ -14,6 +14,6 @@ includes:
   - Bagging and removing everything we collect
 ---
 
-Leaves and debris build up quickly, especially if you have big trees nearby or after a windy week. Left alone, they smother lawns, block drainage and make paths slippery.
+Leaf litter and debris build up quickly, particularly on properties with large trees or after strong winds. Left in place, it can smother lawns, block drainage and make paths slippery.
 
-We rake and blow everything up, from lawns and garden beds to courtyards and side passages, then bag it and take it away.
+We rake and blow lawns, garden beds, courtyards, patios and side passages clear, and all collected material is bagged and removed from site.

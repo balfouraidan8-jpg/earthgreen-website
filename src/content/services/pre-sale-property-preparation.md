@@ -1,7 +1,7 @@
 ---
 title: Pre-sale property preparation
 shortTitle: Pre-sale preparation
-summary: Make a strong first impression for listing photos and home opens, starting at the front kerb.
+summary: Gardens presented at their best for listing photography and home opens.
 category: property
 order: 11
 icon: sign
@@ -15,6 +15,6 @@ includes:
   - Optional touch-up visit before home opens
 ---
 
-Buyers start forming an opinion from the street. A sharp lawn, tidy hedges and fresh, weed-free garden beds tell them the home has been looked after.
+First impressions are formed from the street. A well-kept lawn, neatly trimmed hedges and clean, weed-free garden beds show buyers the property has been cared for.
 
-We'll work to your photography and home-open dates, and focus on the areas that make the biggest difference for the time and budget you have. If the property is vacant during the campaign, we can keep it presentable with regular touch-ups.
+We work to your photography and home-open dates and prioritise the areas with the greatest impact for your budget. For vacant properties, regular touch-up visits can keep the garden presentable throughout the campaign.

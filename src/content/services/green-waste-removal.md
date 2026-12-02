@@ -1,7 +1,7 @@
 ---
 title: Green waste removal
 shortTitle: Green waste removal
-summary: Piles of cuttings, branches and garden waste loaded up and taken away, so your bin isn't overflowing for weeks.
+summary: Existing piles of garden waste loaded, removed and the area left clean.
 category: cleanups
 order: 9
 icon: trailer
@@ -14,6 +14,6 @@ includes:
   - Area raked and swept afterwards
 ---
 
-Done the hard work yourself but stuck with a mountain of cuttings? We'll load it up and take it away.
+If you have green waste left from your own garden work or from storm damage, we can remove it for you. This includes grass clippings, leaves, prunings, branches and weeds, cut down to size for loading.
 
-We handle grass clippings, leaves, prunings, branches and weeds, cut down to size so they load properly. When we're done, the area is raked and swept so there's no trace of the pile left.
+Once removed, the area is raked and swept clean. Soil, rubble, treated timber and general rubbish are handled separately. Please ask if you need these removed.

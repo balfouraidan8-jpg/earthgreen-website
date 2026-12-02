@@ -1,12 +1,12 @@
 ---
 title: Overgrown garden clean-ups
 shortTitle: Garden clean-ups
-summary: When the garden has got away from you, we bring it back to a clean, manageable starting point.
+summary: One-off clean-ups that bring overgrown or neglected gardens back to a tidy, manageable standard.
 category: cleanups
 order: 6
 icon: clean
-image: ../../assets/photos/lush-garden.jpg
-imageAlt: An overgrown garden with dense green plants and shrubs
+image: ../../assets/photos/eg-perth-backyard.jpg
+imageAlt: A tidy Perth backyard with a mown lawn and well-kept garden beds along a brick wall
 includes:
   - Cutting back long grass, overgrowth and creepers
   - Weeding and clearing out garden beds
@@ -15,8 +15,8 @@ includes:
   - Taking away all green waste
 ---
 
-Life gets busy and gardens grow fast. If yours has turned into a jungle, we'll clear it back to a tidy, manageable state in one go.
+Garden clean-ups suit properties that have been left for a period of time, new homeowners taking over an established garden, or anyone who wants a fresh start.
 
-We cut back overgrowth, clear out the weeds, prune shrubs and hedges back into shape, and take every bit of green waste away with us. We'll come and look at the property first and give you a clear quote in person.
+The work typically includes cutting back overgrowth, clearing weeds from beds, pruning shrubs and hedges back into shape, removing garden debris, and taking away all green waste.
 
-Once it's sorted, many people keep it that way with a regular maintenance visit, but there's no obligation.
+We'll inspect the property, agree the scope with you and provide a clear quote before any work begins. Once complete, a regular maintenance plan can keep the garden in good condition, with no obligation.

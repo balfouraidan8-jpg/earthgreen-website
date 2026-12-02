@@ -12,7 +12,7 @@ export const site = {
   legalName: 'Earth Green',
   tagline: 'Gardening & property maintenance',
   description:
-    'Owner-operated gardening and property maintenance from Victoria Park. Lawn mowing, hedges, weeding, garden clean-ups and green waste removal across Perth.',
+    'Owner-operated garden maintenance based in Victoria Park, Perth. Lawn mowing, hedge trimming, weeding, pruning, garden clean-ups and green waste removal. Free on-site quotes.',
 
   owner: {
     /** First name shown on the About page. */

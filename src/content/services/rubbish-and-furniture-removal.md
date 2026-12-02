@@ -1,7 +1,7 @@
 ---
 title: Rubbish & furniture removal
 shortTitle: Rubbish & furniture removal
-summary: General rubbish and unwanted furniture taken away by arrangement. Tell us what needs to go and we'll confirm first.
+summary: General rubbish and unwanted furniture removed by arrangement, quoted before we arrive.
 category: property
 order: 12
 icon: couch
@@ -15,6 +15,6 @@ includes:
   - Quoted up front, based on photos and what's involved
 ---
 
-Got an old couch, a pile of junk down the side of the house, or a shed that needs clearing? We take general rubbish and furniture away by arrangement.
+We remove general household and garden rubbish, unwanted furniture and outdoor settings, and can clear sheds, side passages and backyards.
 
-Send us a few photos or a list of what needs to go and we'll confirm whether we can take it and what it will cost before we turn up. It's easy to combine with a garden clean-up, end-of-lease or pre-sale job.
+Send a description or photos of the items, and we'll confirm whether we can take them and provide a price before attending. This service can be combined with a garden clean-up, end-of-lease or pre-sale job.

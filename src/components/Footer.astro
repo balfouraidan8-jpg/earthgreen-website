@@ -15,7 +15,7 @@ const year = new Date().getFullYear();
     <div class="wrap grid-f">
       <div class="brand-col">
         <div class="logo-badge"><Logo width={170} /></div>
-        <p class="blurb">Owner-operated gardening and property maintenance, based in {site.base.suburb}, {site.base.city}. Free quotes in person.</p>
+        <p class="blurb">Owner-operated garden maintenance based in {site.base.suburb}, {site.base.city}. Free on-site quotes.</p>
         <ul class="contact" role="list">
           <li><a href={contactLinks.tel} data-track="call_click" data-track-location="footer"><Icon name="phone" size={20} /> {site.phone.display}</a></li>
           {site.whatsapp.enabled && <li><a href={contactLinks.whatsapp} target="_blank" rel="noopener" data-track="whatsapp_click" data-track-location="footer"><Icon name="whatsapp" size={20} /> WhatsApp us<span class="visually-hidden"> (opens in a new tab)</span></a></li>}

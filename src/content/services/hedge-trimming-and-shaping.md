@@ -1,7 +1,7 @@
 ---
 title: Hedge trimming & shaping
 shortTitle: Hedge trimming
-summary: Straight lines, even tops and tidy shapes, with every clipping raked up and taken away.
+summary: Hedges trimmed to clean, even lines and shaped to suit your garden, with all clippings removed.
 category: regular
 order: 2
 icon: hedge
@@ -15,8 +15,8 @@ includes:
   - Raking up and removing all clippings
 ---
 
-A sharp hedge makes the whole garden look intentional. We trim to clean lines and even tops, shape formal plantings, and pull back growth that's creeping over paths, windows and fences.
+Hedges are trimmed to straight lines and even tops, and formal hedges, balls and topiary are shaped to hold their form. Growth encroaching on paths, windows and fences is cut back.
 
-If a hedge has got away from you, we can bring it back in stages so it recovers well rather than being left bare. We'll explain what's realistic before we start.
+Overgrown hedges can be reduced in stages so they recover well rather than being left bare. We'll advise on what is achievable before work begins.
 
-All clippings are raked out of the beds and taken away, so the only thing left behind is a tidy hedge.
+All clippings are raked from garden beds and removed from site.

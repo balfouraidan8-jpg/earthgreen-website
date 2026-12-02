@@ -16,9 +16,9 @@ const results = (await getCollection('results', ({ data }) => !data.draft)).sort
 const resultsFor = (id: string) => results.filter((r) => r.data.service.id === id).slice(0, 2);
 
 const groups = [
-  { key: 'regular', title: 'Regular garden care', text: 'Ongoing upkeep on a schedule that suits you, or as a one-off.' },
-  { key: 'cleanups', title: 'Clean-ups', text: 'Get an overgrown or messy garden back to a clean starting point.' },
-  { key: 'property', title: 'Property ready', text: 'For tenants, landlords, sellers and anyone with stuff that needs to go.' },
+  { key: 'regular', title: 'Regular maintenance', text: 'Scheduled maintenance at a frequency that suits your property, or as a one-off service.' },
+  { key: 'cleanups', title: 'Garden clean-ups', text: 'One-off work to restore overgrown or neglected gardens.' },
+  { key: 'property', title: 'Property preparation', text: 'Preparation for end-of-lease inspections and property sales, plus rubbish removal by arrangement.' },
 ] as const;
 ---
 <BaseLayout
@@ -28,8 +28,8 @@ const groups = [
 >
   <PageHero
     eyebrow="Services"
-    title="Garden care, done right"
-    lede="Book one service or mix a few together. Get in touch and we’ll come and quote in person, free and with no obligation."
+    title="Our services"
+    lede="Regular garden maintenance, one-off clean-ups and property preparation across Perth’s south-east. All work is quoted on site, free of charge."
     crumbs={[{ name: 'Services' }]}
   >
     <ContactButtons location="services_hero" size="md" />
@@ -62,7 +62,7 @@ const groups = [
                   <span class="ic"><ServiceIcon name={s.data.icon} size={40} /></span>
                   <h3 id={`${s.id}-h`}>{s.data.title}</h3>
                 </div>
-                {s.data.byArrangement && <p class="chip chip-lime">By arrangement. Ask us first.</p>}
+                {s.data.byArrangement && <p class="chip chip-lime">Available by arrangement</p>}
                 <p class="summary">{s.data.summary}</p>
                 <div class="prose"><Content /></div>
                 <h4>What’s included</h4>

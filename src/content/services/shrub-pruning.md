@@ -1,7 +1,7 @@
 ---
 title: Shrub pruning
 shortTitle: Shrub pruning
-summary: Thoughtful pruning that keeps shrubs healthy, in shape and off your paths and windows.
+summary: Shrubs pruned for health, shape and clearance, at the right time of year for each plant.
 category: regular
 order: 4
 icon: secateurs
@@ -15,6 +15,6 @@ includes:
   - All cuttings removed
 ---
 
-Good pruning is about more than cutting things smaller. We take out dead and crossing branches, open shrubs up to light and air, and shape them so they grow back well.
+Correct pruning improves both the health and appearance of shrubs. Dead, damaged and crossing branches are removed, plants are opened up to light and air, and each shrub is shaped to encourage healthy regrowth.
 
-We'll also clear growth away from paths, windows, gutters and fences so your property is easy and safe to get around. All cuttings are cleaned up and taken away.
+We also cut back growth from paths, windows, gutters and fences to keep the property safe and accessible. All cuttings are removed from site.

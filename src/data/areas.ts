@@ -15,7 +15,7 @@ export interface Area {
 export const baseSuburb: Area = {
   name: 'Victoria Park',
   postcode: '6100',
-  note: 'Home base — our quickest suburb to get to.',
+  note: 'Earth Green’s home base.',
   lat: -31.9767,
   lng: 115.8963,
 };

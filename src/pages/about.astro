@@ -11,69 +11,71 @@ import { breadcrumbs } from '../lib/schema';
 // Swap this file for a photo of you at work: src/assets/photos/about-photo.jpg
 import aboutImg from '../assets/photos/about-photo.jpg';
 
-const knowHow = [
-  { n: '01', title: 'The right height for the season', text: 'Cutting a Perth lawn too short in summer scorches it. Mowing height is adjusted through the year so the lawn stays thick and green.' },
-  { n: '02', title: 'Clean, sharp cuts', text: 'Sharp blades and secateurs cut cleanly instead of tearing, so lawns, hedges and shrubs recover faster and look neater for longer.' },
-  { n: '03', title: 'Pruning at the right time', text: 'Hedges and flowering shrubs are cut to suit how they grow, so you get a good shape without losing next season’s flowers.' },
-  { n: '04', title: 'Weeds out by the root', text: 'Pulling the whole root, not just the top, means weeds take far longer to come back.' },
-  { n: '05', title: 'Care around your property', text: 'Watching out for sprinklers, garden lights, cars and windows while working, and leaving gates the way they were found.' },
-  { n: '06', title: 'A finished result', text: 'Edges trimmed, paths and driveways blown clean, and green waste taken away. Nothing left for you to tidy up.' },
+const standards = [
+  { n: '01', title: 'Correct mowing height', text: 'Lawns are cut to suit the grass type and season, reducing stress during Perth’s hot summers and keeping coverage thick and even.' },
+  { n: '02', title: 'Clean, precise cuts', text: 'Well-maintained equipment produces clean cuts that help lawns, hedges and shrubs recover quickly and stay tidy for longer.' },
+  { n: '03', title: 'Seasonal pruning', text: 'Hedges and shrubs are pruned at the right time for their growth cycle, maintaining shape without sacrificing flowering.' },
+  { n: '04', title: 'Thorough weeding', text: 'Weeds are removed with the root, not simply cut back, so garden beds stay clear for longer.' },
+  { n: '05', title: 'Respect for your property', text: 'Care is taken around reticulation, garden lighting, vehicles and windows, and gates are left as they were found.' },
+  { n: '06', title: 'Complete clean-up', text: 'Edges are trimmed, hard surfaces blown clean and all green waste removed before we leave.' },
 ] as const;
 
-const values = [
-  { icon: 'clock', title: 'Reliable & punctual', text: 'We arrive when we said we would. If anything changes, like weather or a hold-up on an earlier job, you’ll hear from us before the day.' },
-  { icon: 'chat', title: 'Honest communication', text: 'Quotes face to face, straight answers and no upselling. If you don’t need something, we’ll tell you.' },
-  { icon: 'leaf', title: 'Quality workmanship', text: 'Every job is done the way we’d want it done at our own place: neat, thorough and properly cleaned up.' },
-  { icon: 'pin', title: 'Local', text: `Based in ${site.base.suburb} and working nearby, so we can be on time and keep travel costs out of your quote.` },
+const clients = [
+  { icon: 'pin', title: 'Homeowners', text: 'Regular maintenance and one-off clean-ups for houses, townhouses and units.' },
+  { icon: 'shield', title: 'Landlords and property managers', text: 'Dependable upkeep during tenancies and preparation between them, with clear communication about access.' },
+  { icon: 'calendar', title: 'Tenants', text: 'End-of-lease garden clean-ups completed ahead of the final inspection.' },
+  { icon: 'leaf', title: 'Sellers and agents', text: 'Pre-sale garden preparation timed around listing photography and home opens.' },
 ] as const;
 ---
 <BaseLayout
-  title="About Earth Green | Locally Owned Gardener, Victoria Park"
-  description="Earth Green is a locally owned and operated gardening and property maintenance business in Victoria Park, Perth. Reliable, skilled and honest."
+  title="About Earth Green | Garden Maintenance, Victoria Park"
+  description="Earth Green is a locally owned garden maintenance business in Victoria Park, Perth, providing reliable, high-quality work across Perth's south-east."
   schema={[breadcrumbs([{ name: 'Home', path: '/' }, { name: 'About', path: '/about/' }])]}
 >
   <PageHero
-    eyebrow="About Earth Green"
-    title="Young business. Proper standards."
-    lede={`Earth Green is a locally owned gardening and property maintenance business in ${site.base.suburb}. You deal with the owner from the first call to the final clean-up.`}
+    eyebrow="About"
+    title="About Earth Green"
+    lede={`A locally owned garden maintenance business based in ${site.base.suburb}, providing reliable, high-quality work for homes and rental properties across Perth’s south-east.`}
     crumbs={[{ name: 'About' }]}
   />
 
   <section class="section bg-paper">
     <div class="wrap story">
       <div class="intro">
-        <h2 class="hi">Hi, I’m {site.owner.firstName}.</h2>
+        <p class="eyebrow">The owner</p>
+        <h2 class="hi">Owned and operated by {site.owner.firstName}</h2>
         <p class="lead">
-          I run Earth Green to give Perth homeowners, tenants and landlords a gardener they can rely on: someone who turns up
-          on time, does the job properly and keeps them in the loop.
+          Earth Green provides garden maintenance and property presentation services across {site.base.suburb} and
+          surrounding suburbs, including lawn care, hedge trimming, pruning, weeding, mulching and garden clean-ups.
         </p>
         <p>
-          I’m a young operator, and I see that as a reason to work harder, not cut corners. I quote every job in person,
-          so you know exactly what you’re getting, and I take pride in leaving every garden looking sharp.
+          The business is built on a simple standard: do the job properly, every time. That means arriving when agreed,
+          communicating clearly, and leaving every property clean and well presented.
         </p>
         <p>
-          Earth Green stays focused on the work it does well: lawns, hedges, weeding, pruning, clean-ups and getting
-          properties ready for inspection or sale.
+          Every quote is given in person after inspecting the job, so you know exactly what is included before any work
+          begins. As an owner-operated business, you deal directly with the person responsible for the work, from the
+          first enquiry to the finished result.
         </p>
         <div class="intro-cta">
           <ContactButtons location="about_intro" size="md" />
         </div>
       </div>
       <div class="story-img">
-        <Picture src={aboutImg} formats={['avif', 'webp']} alt="A well-kept garden with healthy shrubs" widths={[480, 720, 960]} sizes="(min-width: 1000px) 480px, 92vw" />
+        <Picture src={aboutImg} formats={['avif', 'webp']} alt="A freshly mown, striped lawn in a Perth courtyard garden" widths={[480, 720, 960]} sizes="(min-width: 1000px) 480px, 92vw" />
       </div>
     </div>
   </section>
 
-  <section class="section" aria-labelledby="know-h">
+  <section class="section" aria-labelledby="std-h">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow">Know-how</p>
-        <h2 id="know-h">How I look after a garden</h2>
-        <p class="lede">Good garden care is in the details. These are the standards every Earth Green job is done to.</p>
+        <p class="eyebrow">Our standards</p>
+        <h2 id="std-h">How we work</h2>
+        <p class="lede">Good garden maintenance comes down to doing the details properly. Every Earth Green job follows the same standards.</p>
       </div>
       <ol class="know" role="list">
-        {knowHow.map((k) => (
+        {standards.map((k) => (
           <li>
             <span class="n" aria-hidden="true">{k.n}</span>
             <h3>{k.title}</h3>
@@ -84,14 +86,14 @@ const values = [
     </div>
   </section>
 
-  <section class="section bg-paper" aria-labelledby="values-h">
+  <section class="section bg-paper" aria-labelledby="clients-h">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow">What you can expect</p>
-        <h2 id="values-h">The way we work</h2>
+        <p class="eyebrow">Who we work with</p>
+        <h2 id="clients-h">Services for every type of property</h2>
       </div>
       <ul class="values" role="list">
-        {values.map((v) => (
+        {clients.map((v) => (
           <li class="card">
             <span class="v-icon"><Icon name={v.icon} size={26} /></span>
             <h3>{v.title}</h3>
@@ -100,13 +102,13 @@ const values = [
         ))}
       </ul>
       {socialLinks.length > 0 && (
-      <div class="follow-card">
-        <div>
-          <h3>Follow the work</h3>
-          <p class="muted">See recent jobs and get in touch on social media.</p>
+        <div class="follow-card">
+          <div>
+            <h3>Follow Earth Green</h3>
+            <p class="muted">Recent work and updates on social media.</p>
+          </div>
+          <SocialLinks size="lg" showLabels location="about" />
         </div>
-        <SocialLinks size="lg" showLabels location="about" />
-      </div>
       )}
     </div>
   </section>
@@ -116,9 +118,9 @@ const values = [
 <style>
   .story { display: grid; gap: 40px; align-items: center; }
   @media (min-width: 1000px) { .story { grid-template-columns: 1.15fr 0.85fr; gap: 72px; } }
-  .intro p { margin-top: 1rem; font-size: 1.08rem; max-width: 60ch; color: var(--ink-muted); }
+  .intro p:not(.eyebrow) { margin-top: 1rem; font-size: 1.08rem; max-width: 60ch; color: var(--ink-muted); }
   .intro .lead { font-size: var(--step-1); color: var(--ink); line-height: 1.5; margin-top: 1.2rem; }
-  .hi { font-size: var(--step-4); }
+  .hi { font-size: var(--step-3); margin-top: 0.8rem; }
   .intro-cta { margin-top: 1.8rem; }
   .story-img { border-radius: var(--radius-l); overflow: hidden; aspect-ratio: 4 / 5; box-shadow: var(--shadow-l); }
   .story-img :global(img) { width: 100%; height: 100%; object-fit: cover; }

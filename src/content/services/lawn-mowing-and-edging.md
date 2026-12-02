@@ -1,7 +1,7 @@
 ---
 title: Lawn mowing & edging
 shortTitle: Lawn mowing & edging
-summary: Neat, even cuts and sharp edges, with clippings cleared and paths blown clean before we leave.
+summary: Lawns mown at the correct height, edges trimmed cleanly and hard surfaces blown clear on every visit.
 category: regular
 order: 1
 icon: mower
@@ -15,8 +15,8 @@ includes:
   - Clippings collected and hard surfaces blown clean
 ---
 
-A tidy lawn does most of the work in making a property look cared for. We mow at a height that suits the grass type and the time of year, which helps it hold up through Perth's hot, dry summers rather than browning off.
+A well-maintained lawn is the foundation of a well-presented property. Lawns are mown at a height suited to the grass type and the season, which helps them stay thick and healthy through Perth's hot, dry summers.
 
-Every visit finishes with crisp edges along paths and beds, a whipper-snip around the awkward bits, and a blow-down of driveways and paths so you're not left with clippings tracked through the house.
+Each visit includes edging along paths, driveways and garden beds, whipper-snipping around fences and fixtures, and blowing all hard surfaces clear of clippings.
 
-You can book us for a one-off cut or set up a regular schedule. Either way, you'll know when we're coming and what it costs before we start.
+Lawn mowing is available as a regular scheduled service or as a one-off job.
