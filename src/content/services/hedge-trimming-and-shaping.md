@@ -5,8 +5,8 @@ summary: Straight lines, even tops and tidy shapes, with every clipping raked up
 category: regular
 order: 2
 icon: hedge
-image: ../../assets/photos/clipped-hedges.jpg
-imageAlt: Neatly clipped low hedges lining a garden path
+image: ../../assets/photos/eg-hedge-driveway.jpg
+imageAlt: A long driveway lined with neatly trimmed hedges and lawn
 includes:
   - Trimming hedges to a clean, even line
   - Shaping formal hedges, balls and topiary

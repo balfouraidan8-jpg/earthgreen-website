@@ -5,8 +5,8 @@ summary: Fresh mulch spread evenly over weeded beds, to help hold moisture and k
 category: cleanups
 order: 7
 icon: wheelbarrow
-image: ../../assets/photos/soil-trowel.jpg
-imageAlt: A garden trowel resting in dark soil
+image: ../../assets/photos/eg-mulch-beds.jpg
+imageAlt: A lawn edged with freshly mulched garden beds and a stepping-stone path
 includes:
   - Weeding and preparing beds before mulching
   - Supplying mulch, or spreading mulch you've bought

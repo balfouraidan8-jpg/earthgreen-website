@@ -18,7 +18,7 @@ import { site, contactLinks, socialLinks } from '../config/site';
 import { primaryAreas } from '../data/areas';
 import { faqSchema } from '../lib/schema';
 
-import heroImg from '../assets/photos/lawn-mower.jpg';
+import heroImg from '../assets/photos/eg-hedge-driveway-hero.jpg';
 import catRegular from '../assets/photos/eg-mower.jpg';
 import catCleanups from '../assets/photos/lush-garden.jpg';
 import catProperty from '../assets/photos/eg-home-dusk.jpg';
@@ -76,8 +76,8 @@ const faqs = [
           <Picture
             src={heroImg}
             formats={['avif', 'webp']}
-            alt="A lawn mower cutting thick green grass"
-            widths={[480, 720, 960, 1280]}
+            alt="A long driveway lined with neatly trimmed hedges and lawn"
+            widths={[480, 720, 937]}
             sizes="(min-width: 1000px) 520px, 92vw"
             loading="eager"
             fetchpriority="high"
@@ -225,7 +225,7 @@ const faqs = [
     box-shadow: var(--shadow-l);
     outline: 8px solid var(--paper);
   }
-  .arch :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 40% 60%; }
+  .arch :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: center; }
   .burst {
     position: absolute; top: 4%; right: -2%;
     width: clamp(112px, 15vw, 150px); aspect-ratio: 1;

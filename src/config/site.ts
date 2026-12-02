@@ -20,15 +20,14 @@ export const site = {
   },
 
   phone: {
-    /** TODO(confirm): taken from the original flyer — check it is still current. */
-    display: '0447 911 809',
-    e164: '+61447911809',
+    display: '0438 963 499',
+    e164: '+61438963499',
   },
 
   whatsapp: {
     enabled: true,
     /** International format, digits only (no +, no spaces) */
-    number: '61447911809',
+    number: '61438963499',
     prefill: "Hi Earth Green, I'd like to arrange a quote for some garden work.",
   },
 

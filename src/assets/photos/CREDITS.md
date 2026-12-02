@@ -32,3 +32,10 @@ Source URL format: `https://unsplash.com/photos/<id>` (or `https://images.unspla
 `eg-mower.jpg`, `eg-home-dusk.jpg`, `eg-turf.jpg`, `eg-veggie-garden.jpg` were supplied by
 Earth Green (from the original flyer). They're 648 × 308 px, so they're only used where they
 display small: the homepage photo strip and two homepage service cards.
+
+## Earth Green job photos (full size)
+
+Supplied by Earth Green, cropped for the site (no location data):
+- `eg-hedge-driveway-hero.jpg` / `eg-hedge-driveway.jpg`: hedge-lined driveway (homepage main photo, hedge trimming service, link-sharing preview)
+- `eg-lawn-stripes.jpg`: striped courtyard lawn (lawn mowing service)
+- `eg-mulch-beds.jpg`: lawn with mulched beds (mulching service)

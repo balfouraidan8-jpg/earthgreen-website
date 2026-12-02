@@ -5,8 +5,8 @@ summary: Neat, even cuts and sharp edges, with clippings cleared and paths blown
 category: regular
 order: 1
 icon: mower
-image: ../../assets/photos/lawn-mower.jpg
-imageAlt: A lawn mower cutting thick green grass
+image: ../../assets/photos/eg-lawn-stripes.jpg
+imageAlt: A freshly mown courtyard lawn with neat stripes and clean edges
 includes:
   - Mowing front and back lawns at the right height for the season
   - Edging along paths, driveways and garden beds
