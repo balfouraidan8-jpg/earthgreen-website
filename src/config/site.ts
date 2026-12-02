@@ -33,8 +33,8 @@ export const site = {
   },
 
   email: {
-    /** TODO(confirm): make sure this mailbox is set up and receiving before launch. */
-    address: 'aidan@earthgreen.com.au',
+    /** Business email (hosted with Google). Every Email button on the site opens a new message to it. */
+    address: 'info@earthgreen.com.au',
     /** Subject line pre-filled when someone taps the email link */
     subject: 'Garden enquiry',
   },

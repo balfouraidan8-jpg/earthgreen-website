@@ -4,7 +4,7 @@
 - [ ] **Facebook and Instagram links** pasted in (they currently point to the Facebook/Instagram home pages as placeholders)
 - [ ] Phone **0447 911 809** confirmed current (taken from the original flyer)
 - [ ] WhatsApp works on that number (tap the button on your phone)
-- [ ] `aidan@earthgreen.com.au` mailbox set up and receiving (tap the Email button and send yourself a test)
+- [ ] `info@earthgreen.com.au` mailbox set up and receiving (tap the Email button and send yourself a test)
 - [ ] Trading name matches your ABN; ABN added (optional, shows in footer)
 - [ ] `publicLiabilityInsured: true` **only** if you hold a current policy
 - [ ] Opening hours (optional)

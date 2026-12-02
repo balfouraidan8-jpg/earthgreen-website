@@ -25,7 +25,7 @@ Every change you push (including edits made on github.com) then goes live in a f
 1. Cloudflare → **Add a domain** → `earthgreen.com.au` (Free plan).
 2. At your `.com.au` registrar, change the nameservers to the two Cloudflare gives you.
 3. Pages project → **Custom domains** → add `earthgreen.com.au` and `www.earthgreen.com.au`. HTTPS is automatic.
-4. Set up the `aidan@earthgreen.com.au` mailbox (Google Workspace or Microsoft 365) and add its DNS records in Cloudflare.
+4. Email (`info@earthgreen.com.au`) runs on Google. When adding the domain to Cloudflare, make sure the **MX** records pointing to Google (e.g. `smtp.google.com` / `aspmx.l.google.com`) are in the imported DNS list, or email will stop working. Do not turn on Cloudflare Email Routing.
 
 ## Launch day
 
