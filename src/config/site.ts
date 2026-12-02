@@ -94,8 +94,18 @@ export const socialLabels: Record<SocialKey, string> = {
   googleBusiness: 'Google',
 };
 /** Only the social profiles that have a link filled in */
+/** A bare home page like https://www.facebook.com/ is a placeholder, not your profile */
+const isPlaceholder = (url: string) => {
+  try { return new URL(url).pathname.length <= 1; } catch { return true; }
+};
+/**
+ * Only the social profiles that have a link filled in. On the live site
+ * (indexing on), placeholder links are hidden so customers never land on a
+ * generic page; previews still show them so you can see the layout.
+ */
 export const socialLinks = (Object.keys(site.social) as SocialKey[])
   .filter((k) => site.social[k])
+  .filter((k) => import.meta.env.PUBLIC_ALLOW_INDEXING !== 'true' || !isPlaceholder(site.social[k]))
   .map((k) => ({ key: k, label: socialLabels[k], href: site.social[k] }));
 
 export const nav = [

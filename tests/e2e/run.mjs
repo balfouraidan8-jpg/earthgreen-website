@@ -122,8 +122,11 @@ for (const [label, ctxOpts] of [
     check(`${path} has phone link`, has(/^tel:\+61\d{9}$/));
     check(`${path} has WhatsApp link`, has(/^https:\/\/wa\.me\/61\d{9}\?text=/));
     check(`${path} has email link`, has(/^mailto:[^@]+@earthgreen\.com\.au/));
-    check(`${path} has Facebook link`, has(/facebook\.com/));
-    check(`${path} has Instagram link`, has(/instagram\.com/));
+    // Live builds hide placeholder social links; set EXPECT_SOCIAL=0 to skip these
+    if (process.env.EXPECT_SOCIAL !== '0') {
+      check(`${path} has Facebook link`, has(/facebook\.com/));
+      check(`${path} has Instagram link`, has(/instagram\.com/));
+    }
     const forms = await page.locator('form').count();
     check(`${path} has no forms (quotes are in person)`, forms === 0);
   }
