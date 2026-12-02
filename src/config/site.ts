@@ -73,7 +73,7 @@ export const site = {
    * Leave a value as '' to hide that icon everywhere on the site.
    */
   social: {
-    facebook: 'https://www.facebook.com/',
+    facebook: 'https://www.facebook.com/profile.php?id=61596675887629',
     instagram: 'https://www.instagram.com/',
     tiktok: '',
     googleBusiness: '',
