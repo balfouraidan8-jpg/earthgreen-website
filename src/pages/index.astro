@@ -12,7 +12,6 @@ import CtaBand from '../components/CtaBand.astro';
 import GrassEdge from '../components/GrassEdge.astro';
 import PhotoStrip from '../components/PhotoStrip.astro';
 import CallPanel from '../components/CallPanel.astro';
-import ResultsSection from '../components/ResultsSection.astro';
 import { site, contactLinks, socialLinks } from '../config/site';
 import ServiceArea from '../components/ServiceArea.astro';
 import { faqSchema } from '../lib/schema';
@@ -122,8 +121,6 @@ const faqs = [
       <p class="all-link"><a class="btn btn-outline" href="/services/">See all services <Icon name="arrow" /></a></p>
     </div>
   </section>
-
-  <ResultsSection />
 
   <!-- ============ WHY ============ -->
   <div class="bg-paper"><GrassEdge color="var(--soil)" seed={3} /></div>
