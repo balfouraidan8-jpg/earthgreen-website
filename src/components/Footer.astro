@@ -4,8 +4,7 @@ import Icon from './Icon.astro';
 import GrassEdge from './GrassEdge.astro';
 import SocialLinks from './SocialLinks.astro';
 import { getCollection } from 'astro:content';
-import { site, contactLinks, nav } from '../config/site';
-import { primaryAreas } from '../data/areas';
+import { site, contactLinks, nav, serviceArea } from '../config/site';
 const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
 const year = new Date().getFullYear();
 ---
@@ -34,11 +33,8 @@ const year = new Date().getFullYear();
       </nav>
 
       <div>
-        <h2 id="f-areas">Service areas</h2>
-        <ul role="list" aria-labelledby="f-areas" class="areas">
-          {primaryAreas.map((a) => <li>{a.name}</li>)}
-          <li>+ surrounding suburbs</li>
-        </ul>
+        <h2 id="f-areas">Service area</h2>
+        <p class="area-txt">{serviceArea.statement}</p>
       </div>
 
       <nav aria-labelledby="f-site">
@@ -66,7 +62,7 @@ const year = new Date().getFullYear();
   ul { display: grid; gap: 0.45rem; }
   a { color: #fff7ea; text-decoration: none; }
   a:hover { text-decoration: underline; text-decoration-color: var(--lime); text-decoration-thickness: 2px; }
-  .areas li { color: #fff7ea; }
+  .area-txt { color: #fff7ea; max-width: 26ch; }
   .contact { margin-top: 1.4rem; }
   .contact a, .contact span { display: inline-flex; gap: 10px; align-items: center; font-weight: 600; }
   .contact :global(svg) { color: var(--lime); }

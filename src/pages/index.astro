@@ -15,7 +15,7 @@ import PhotoStrip from '../components/PhotoStrip.astro';
 import CallPanel from '../components/CallPanel.astro';
 import ResultsSection from '../components/ResultsSection.astro';
 import { site, contactLinks, socialLinks } from '../config/site';
-import { primaryAreas } from '../data/areas';
+import ServiceArea from '../components/ServiceArea.astro';
 import { faqSchema } from '../lib/schema';
 
 import heroImg from '../assets/photos/eg-hedge-driveway-hero.jpg';
@@ -33,25 +33,25 @@ const categories = [
 
 const faqs = [
   { q: 'How are quotes provided?', a: 'All quotes are provided on site, free of charge.' },
-  { q: 'Which areas do you service?', a: `Victoria Park and surrounding suburbs, including South Perth, Como, Kensington, Applecross, Manning, Mount Pleasant, Maylands and Canning Vale.` },
+  { q: 'Which areas do you service?', a: 'Earth Green is based in Victoria Park and services the Perth metropolitan area.' },
   { q: 'Is green waste removal included?', a: 'Yes.' },
   { q: 'Do you provide landscaping or tree removal?', a: 'No. Earth Green does not provide major landscaping, construction or large tree removal.' },
 ];
 ---
 <BaseLayout
   title="Gardener & Lawn Mowing in Perth | Earth Green, Victoria Park"
-  description="Professional garden maintenance in Victoria Park and Perth's south-east. Lawn mowing, hedge trimming, weeding, pruning and clean-ups. Free on-site quotes."
+  description="Garden maintenance based in Victoria Park, servicing the Perth metropolitan area. Lawn mowing, hedge trimming, weeding, pruning and clean-ups. Free quotes."
   schema={[faqSchema(faqs)]}
 >
   <!-- ============ HERO ============ -->
   <section class="hero flyer-wash" aria-labelledby="hero-h">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow">Garden maintenance · Victoria Park & surrounds</p>
+        <p class="eyebrow">Garden maintenance · Victoria Park, Perth</p>
         <h1 id="hero-h">Professional garden care for <span class="mark">Perth homes.</span></h1>
         <p class="lede">
-          Residential lawn mowing, hedge trimming, garden clean-ups and property maintenance across {site.base.suburb}
-          and Perth’s south-east.
+          Residential lawn mowing, hedge trimming, garden clean-ups and property maintenance. Based in {site.base.suburb},
+          servicing the Perth metropolitan area.
         </p>
         <ContactButtons location="hero" />
         <ul class="hero-ticks" role="list">
@@ -81,7 +81,7 @@ const faqs = [
         </div>
         <div class="base-card">
           <Icon name="pin" size={22} />
-          <div><strong>Based in {site.base.suburb}</strong><span>Servicing Perth’s inner south-east</span></div>
+          <div><strong>Based in {site.base.suburb}</strong><span>Servicing the Perth metropolitan area</span></div>
         </div>
       </div>
     </div>
@@ -153,21 +153,8 @@ const faqs = [
     </div>
   </section>
 
-  <!-- ============ AREAS ============ -->
-  <section class="section-tight bg-sand areas" aria-labelledby="areas-h">
-    <div class="wrap areas-grid">
-      <div>
-        <h2 id="areas-h">Service area</h2>
-        <p class="muted">Based in {site.base.suburb}, servicing residential properties across Perth and surrounding suburbs.</p>
-      </div>
-      <ul class="area-chips" role="list">
-        {primaryAreas.map((a, i) => (
-          <li class:list={['chip', { 'chip-lime': i === 0 }]}><Icon name="pin" size={16} /> {a.name}</li>
-        ))}
-        <li class="chip">+ surrounding suburbs</li>
-      </ul>
-    </div>
-  </section>
+  <!-- ============ SERVICE AREA ============ -->
+  <ServiceArea />
 
   <!-- ============ FAQ ============ -->
   <section class="section bg-paper" aria-labelledby="faq-h">
@@ -250,11 +237,4 @@ const faqs = [
   /* How */
   .how-foot { margin-top: 36px; display: grid; gap: 22px; }
 
-  /* Areas */
-  .areas-grid { display: grid; gap: 32px; align-items: center; }
-  @media (min-width: 900px) { .areas-grid { grid-template-columns: 0.9fr 1.1fr; } }
-  .areas h2 { font-size: var(--step-3); margin: 0.8rem 0; }
-  .area-chips { display: flex; flex-wrap: wrap; gap: 10px; }
-  .area-chips .chip { font-size: 1rem; padding: 0.5em 1em; }
-  .area-chips :global(svg) { color: var(--stem); }
 </style>

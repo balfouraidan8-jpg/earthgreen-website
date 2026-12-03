@@ -1,0 +1,28 @@
+---
+/**
+ * Service area statement. Earth Green is based in Victoria Park and services
+ * the whole Perth metropolitan area — no suburb lists, no map.
+ */
+import Icon from './Icon.astro';
+import { serviceArea } from '../config/site';
+interface Props { tone?: 'sand' | 'paper' }
+const { tone = 'sand' } = Astro.props;
+---
+<section class:list={['section-tight', 'area', tone === 'sand' ? 'bg-sand' : 'bg-paper']} aria-labelledby="area-h">
+  <div class="wrap area-grid">
+    <div class="pin" aria-hidden="true"><Icon name="pin" size={34} /></div>
+    <div class="copy">
+      <p class="eyebrow">Service area</p>
+      <h2 id="area-h">{serviceArea.statement}</h2>
+    </div>
+  </div>
+</section>
+<style>
+  .area-grid { display: flex; gap: 20px 28px; align-items: center; }
+  .pin { flex: none; width: 72px; height: 72px; border-radius: 22px; display: grid; place-items: center; background: var(--soil); color: var(--lime); }
+  h2 { font-size: var(--step-3); margin-top: 0.6rem; max-width: 24ch; }
+  @media (max-width: 600px) {
+    .area-grid { flex-direction: column; align-items: flex-start; }
+    .pin { width: 56px; height: 56px; border-radius: 16px; }
+  }
+</style>

@@ -1,6 +1,5 @@
 /** schema.org structured data builders (JSON-LD) for local SEO. */
 import { site } from '../config/site';
-import { primaryAreas, nearbyAreas } from '../data/areas';
 
 const origin = () => (import.meta.env.PUBLIC_SITE_URL || 'https://earthgreen.com.au').replace(/\/$/, '');
 export const BUSINESS_ID = () => `${origin()}/#business`;
@@ -31,10 +30,11 @@ export function localBusiness(logoUrl: string, imageUrl: string) {
       addressCountry: site.base.country,
     },
     geo: { '@type': 'GeoCoordinates', latitude: site.base.geo.lat, longitude: site.base.geo.lng },
-    areaServed: [...primaryAreas, ...nearbyAreas].map((a) => ({
-      '@type': 'Place',
-      name: `${a.name} WA ${a.postcode}`,
-    })),
+    areaServed: {
+      '@type': 'City',
+      name: 'Perth',
+      containedInPlace: { '@type': 'State', name: 'Western Australia' },
+    },
     knowsAbout: ['Lawn mowing', 'Hedge trimming', 'Garden maintenance', 'Garden clean-ups', 'Green waste removal'],
     sameAs: sameAs.length ? sameAs : undefined,
     taxID: site.abn || undefined,

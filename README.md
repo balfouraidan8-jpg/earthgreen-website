@@ -30,7 +30,7 @@ npm run dev        # http://localhost:4321
 |---|---|
 | **Add my Facebook / Instagram links**, phone, email, ABN, hours | `src/config/site.ts` |
 | Edit a service, or add / remove one | `src/content/services/*.md` |
-| Change suburbs | `src/data/areas.ts` |
+| Change the service area wording | `serviceArea` in `src/config/site.ts` |
 | Change homepage / About wording | `src/pages/index.astro`, `src/pages/about.astro` |
 | Colours and fonts | `src/styles/global.css` |
 | Replace photos | `src/assets/photos/` |

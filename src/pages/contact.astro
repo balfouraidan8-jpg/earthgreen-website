@@ -1,11 +1,10 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
-import AreaMap from '../components/AreaMap.astro';
+import ServiceArea from '../components/ServiceArea.astro';
 import CallPanel from '../components/CallPanel.astro';
 import Icon, { type IconName } from '../components/Icon.astro';
 import { site, contactLinks, socialLinks } from '../config/site';
-import { primaryAreas, nearbyAreas } from '../data/areas';
 import { breadcrumbs } from '../lib/schema';
 
 const cards: { icon: IconName; label: string; value: string; href: string; track: string; external: boolean; note: string }[] = [
@@ -19,7 +18,7 @@ const cards: { icon: IconName; label: string; value: string; href: string; track
 ---
 <BaseLayout
   title="Contact Earth Green | Gardener in Victoria Park, Perth"
-  description={`Call ${site.phone.display}, WhatsApp or email Earth Green to arrange a free on-site quote. Based in Victoria Park, servicing South Perth, Como and surrounds.`}
+  description={`Call ${site.phone.display}, WhatsApp or email Earth Green to arrange a free on-site quote. Based in Victoria Park, servicing the Perth metropolitan area.`}
   schema={[breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Contact', path: '/contact/' }])]}
 >
   <PageHero
@@ -48,23 +47,7 @@ const cards: { icon: IconName; label: string; value: string; href: string; track
     </div>
   </section>
 
-  <section class="section-tight" aria-labelledby="areas-h">
-    <div class="wrap grid-areas">
-      <div>
-        <h2 id="areas-h">Service area</h2>
-        <p class="muted lede-s">Based in {site.base.suburb}, servicing residential properties across Perth and surrounding suburbs.</p>
-        <ul class="suburbs" role="list">
-          {primaryAreas.map((a) => (
-            <li><Icon name="pin" size={18} /> <strong>{a.name}</strong> <span class="pc">{a.postcode}</span></li>
-          ))}
-        </ul>
-        <h3 class="nearby-h">Also nearby</h3>
-        <ul class="nearby" role="list">{nearbyAreas.map((a) => <li class="chip">{a.name}</li>)}</ul>
-        <p class="ask">Other suburbs by arrangement.</p>
-      </div>
-      <AreaMap />
-    </div>
-  </section>
+  <ServiceArea />
 </BaseLayout>
 
 <style>
@@ -76,14 +59,4 @@ const cards: { icon: IconName; label: string; value: string; href: string; track
   .cv { font-family: var(--font-display); font-weight: 800; font-size: var(--step-1); overflow-wrap: break-word; }
   .cn { font-size: var(--step--1); color: var(--ink-muted); }
 
-  .grid-areas { display: grid; gap: 40px; align-items: start; }
-  @media (min-width: 1000px) { .grid-areas { grid-template-columns: 1fr 1fr; } }
-  h2 { font-size: var(--step-3); margin: 0.8rem 0; }
-  .suburbs { margin-top: 1.4rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px 16px; }
-  .suburbs li { display: flex; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--line); }
-  .suburbs :global(svg) { color: var(--stem); flex: none; }
-  .pc { color: var(--ink-muted); font-size: var(--step--1); margin-left: auto; }
-  .nearby-h { margin-top: 1.6rem; font-size: var(--step-1); }
-  .nearby { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 0.8rem; }
-  .ask { margin-top: 1.6rem; padding: 18px 20px; background: var(--paper); border-radius: var(--radius-s); border-left: 6px solid var(--lime); }
 </style>
