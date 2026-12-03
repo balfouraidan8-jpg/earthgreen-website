@@ -12,5 +12,5 @@ includes:
   - Edging along paths, driveways and garden beds
   - Whipper-snipping around fences and fixtures
   - Verge mowing
-  - Clippings removed and hard surfaces blown clear
+  - Hard surfaces blown clear
 ---

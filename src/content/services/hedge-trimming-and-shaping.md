@@ -12,5 +12,5 @@ includes:
   - Formal hedges and topiary
   - Height and width reduction
   - Cutting back from paths, windows and fences
-  - Clippings removed
+  - Clean-up of clippings
 ---

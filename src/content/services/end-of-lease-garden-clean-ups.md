@@ -12,5 +12,4 @@ includes:
   - Weeding
   - Hedge and shrub trimming
   - Outdoor area clean-up
-  - Green waste removal
 ---

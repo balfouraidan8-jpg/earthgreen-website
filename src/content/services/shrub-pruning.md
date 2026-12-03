@@ -11,5 +11,5 @@ includes:
   - Shaping and size reduction
   - Removal of dead and damaged growth
   - Clearance from paths, windows and gutters
-  - Cuttings removed
+  - Clean-up of cuttings
 ---

@@ -11,5 +11,4 @@ includes:
   - Garden beds
   - Paving joints and gravel areas
   - Paths and driveways
-  - Weeds removed from site
 ---

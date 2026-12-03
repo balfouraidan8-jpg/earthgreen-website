@@ -1,7 +1,7 @@
 ---
-title: Leaf & debris removal
-shortTitle: Leaf & debris removal
-summary: Removal of leaves, branches and debris from lawns, garden beds and outdoor areas.
+title: Leaf & debris clean-up
+shortTitle: Leaf & debris clean-up
+summary: Clearing of leaves, branches and debris from lawns, garden beds and outdoor areas.
 category: cleanups
 order: 8
 icon: leaves
@@ -11,5 +11,4 @@ includes:
   - Lawns and garden beds
   - Courtyards, patios and side passages
   - Storm debris
-  - All material removed from site
 ---

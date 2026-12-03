@@ -11,6 +11,5 @@ includes:
   - Cutting back overgrowth
   - Weeding and bed clearing
   - Pruning of shrubs and hedges
-  - Removal of garden debris
-  - Green waste removal
+  - Clearing of garden debris
 ---
