@@ -7,7 +7,6 @@ import SocialLinks from '../components/SocialLinks.astro';
 import Icon from '../components/Icon.astro';
 import ServiceIcon from '../components/ServiceIcon.astro';
 import HowItWorks from '../components/HowItWorks.astro';
-import WhatWeDont from '../components/WhatWeDont.astro';
 import Faq from '../components/Faq.astro';
 import CtaBand from '../components/CtaBand.astro';
 import GrassEdge from '../components/GrassEdge.astro';
@@ -35,7 +34,7 @@ const faqs = [
   { q: 'How are quotes provided?', a: 'All quotes are provided on site, free of charge.' },
   { q: 'Which areas do you service?', a: 'Homes across the Perth metropolitan area.' },
   { q: 'How is green waste handled?', a: 'Where available, garden waste is placed in the property’s green waste bin. Off-site removal and disposal can be arranged at an additional cost.' },
-  { q: 'Do you provide landscaping or tree removal?', a: 'No. Earth Green does not provide major landscaping, construction or large tree removal.' },
+  { q: 'Can you help with work not listed here?', a: 'Contact Earth Green to discuss your requirements.' },
 ];
 ---
 <BaseLayout
@@ -147,7 +146,6 @@ const faqs = [
       <HowItWorks />
       <div class="how-foot">
         <CallPanel location="how_it_works" />
-        <WhatWeDont />
       </div>
     </div>
   </section>

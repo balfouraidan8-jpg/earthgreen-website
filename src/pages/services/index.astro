@@ -4,7 +4,6 @@ import { Picture } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import ServiceIcon from '../../components/ServiceIcon.astro';
-import WhatWeDont from '../../components/WhatWeDont.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import ContactButtons from '../../components/ContactButtons.astro';
 import BeforeAfterPair from '../../components/BeforeAfterPair.astro';
@@ -84,7 +83,6 @@ const groups = [
         <h2 id="waste-h">Green Waste &amp; Disposal</h2>
         <p>Where available, garden waste will be placed in the property’s green waste bin. Off-site removal and disposal can be arranged at an additional cost.</p>
       </div>
-      <WhatWeDont />
     </div>
   </section>
 
@@ -117,7 +115,7 @@ const groups = [
   h3 { font-size: var(--step-2); }
   .summary { font-size: var(--step-1); line-height: 1.45; max-width: 52ch; }
   .svc-results { order: 3; grid-column: 1 / -1; display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr)); }
-  .notes { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); align-items: stretch; }
+  .notes { max-width: 780px; }
   .waste { border: 1px solid var(--line); border-left: 6px solid var(--leaf); border-radius: var(--radius-s); padding: 18px 22px; background: var(--paper); }
   .waste h2 { font-size: var(--step-0); text-transform: uppercase; letter-spacing: 0.06em; }
   .waste p { margin-top: 0.3rem; color: var(--ink-muted); }
