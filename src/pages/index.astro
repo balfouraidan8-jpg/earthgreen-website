@@ -26,24 +26,16 @@ import catProperty from '../assets/photos/eg-home-dusk.jpg';
 const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
 
 const categories = [
-  { key: 'regular', title: 'Regular maintenance', blurb: 'Scheduled visits to keep lawns, hedges and garden beds in good condition all year.', img: catRegular, alt: 'An orange lawn mower on a freshly cut lawn' },
-  { key: 'cleanups', title: 'Garden clean-ups', blurb: 'One-off work to bring overgrown or neglected gardens back to a well-kept standard.', img: catCleanups, alt: 'A tidy Perth backyard with a mown lawn and well-kept garden beds' },
-  { key: 'property', title: 'Property preparation', blurb: 'End-of-lease and pre-sale garden preparation, plus rubbish removal by arrangement.', img: catProperty, alt: 'A modern home with a tidy native front garden at dusk' },
-] as const;
-
-const promises = [
-  { icon: 'clock', title: 'Reliable and punctual', text: 'We arrive at the agreed time. If weather or anything else affects the schedule, you’re told in advance.' },
-  { icon: 'chat', title: 'Clear, upfront quotes', text: 'Every job is inspected and quoted in person, with the price and scope agreed before work starts.' },
-  { icon: 'leaf', title: 'Quality workmanship', text: 'Clean edges, even cuts and careful pruning, finished with a full clean-up and all green waste removed.' },
-  { icon: 'shield', title: 'Direct contact with the owner', text: 'Earth Green is owner-operated, so the person who quotes your job is responsible for the result.' },
+  { key: 'regular', title: 'Regular maintenance', blurb: 'Scheduled or one-off.', img: catRegular, alt: 'An orange lawn mower on a freshly cut lawn' },
+  { key: 'cleanups', title: 'Garden clean-ups', blurb: 'Overgrown and neglected properties.', img: catCleanups, alt: 'A tidy Perth backyard with a mown lawn and well-kept garden beds' },
+  { key: 'property', title: 'Property preparation', blurb: 'End of lease and pre-sale.', img: catProperty, alt: 'A modern home with a tidy native front garden at dusk' },
 ] as const;
 
 const faqs = [
-  { q: 'How do I get a quote?', a: 'Contact us by phone, WhatsApp or email. We’ll arrange a suitable time to inspect the property and provide a quote in person. Quotes are free and there is no obligation.' },
-  { q: 'Which suburbs do you service?', a: `Earth Green is based in ${site.base.suburb} and services South Perth, Como, Kensington, Applecross, Manning, Mount Pleasant, Maylands, Canning Vale and surrounding suburbs. If you’re unsure whether we cover your area, please ask.` },
-  { q: 'Do you offer one-off jobs as well as regular maintenance?', a: 'Yes. Regular maintenance can be scheduled at a frequency that suits your property, and one-off services include garden clean-ups, end-of-lease and pre-sale preparation.' },
-  { q: 'Is green waste removal included?', a: 'Yes. All clippings, prunings and garden waste from the job are removed, unless you’d prefer to keep them for composting.' },
-  { q: 'Do you provide landscaping or tree removal?', a: 'No. Earth Green specialises in garden maintenance and property presentation. We don’t undertake major landscaping, construction, large tree removal or planting projects.' },
+  { q: 'How are quotes provided?', a: 'All quotes are provided on site, free of charge.' },
+  { q: 'Which areas do you service?', a: `Victoria Park and surrounding suburbs, including South Perth, Como, Kensington, Applecross, Manning, Mount Pleasant, Maylands and Canning Vale.` },
+  { q: 'Is green waste removal included?', a: 'Yes.' },
+  { q: 'Do you provide landscaping or tree removal?', a: 'No. Earth Green does not provide major landscaping, construction or large tree removal.' },
 ];
 ---
 <BaseLayout
@@ -58,14 +50,13 @@ const faqs = [
         <p class="eyebrow">Garden maintenance · Victoria Park & surrounds</p>
         <h1 id="hero-h">Professional garden care for <span class="mark">Perth homes.</span></h1>
         <p class="lede">
-          Earth Green provides lawn mowing, hedge trimming, pruning, weeding and garden clean-ups across {site.base.suburb},
-          South Perth, Como and surrounding suburbs. Every job is quoted clearly, completed to a high standard, and handled
-          directly by the owner.
+          Residential lawn mowing, hedge trimming, garden clean-ups and property maintenance across {site.base.suburb}
+          and Perth’s south-east.
         </p>
         <ContactButtons location="hero" />
         <ul class="hero-ticks" role="list">
           <li><Icon name="check" size={20} /> Free on-site quotes</li>
-          <li><Icon name="check" size={20} /> Locally owned and operated</li>
+          <li><Icon name="check" size={20} /> Independently owned and operated</li>
           <li><Icon name="check" size={20} /> Regular or one-off service</li>
           {site.publicLiabilityInsured && <li><Icon name="check" size={20} /> Fully insured</li>}
         </ul>
@@ -104,7 +95,6 @@ const faqs = [
       <div class="section-head">
         <p class="eyebrow">Services</p>
         <h2 id="svc-h">Garden maintenance services</h2>
-        <p class="lede">Regular maintenance, one-off clean-ups and property preparation. Choose a single service or combine several, and we’ll quote the work as one job.</p>
       </div>
 
       <div class="cats">
@@ -140,22 +130,10 @@ const faqs = [
   <!-- ============ WHY ============ -->
   <div class="bg-paper"><GrassEdge color="var(--soil)" seed={3} /></div>
   <section class="section bg-soil on-dark why" aria-labelledby="why-h">
-    <div class="wrap why-grid">
-      <div class="section-head">
-        <p class="eyebrow">Why Earth Green</p>
-        <h2 id="why-h">A reliable, <span class="lime">professional service.</span></h2>
-        <p class="lede">Earth Green is a locally owned business built on dependable service and quality workmanship. You deal directly with the owner, and every job is completed to the same high standard.</p>
-        <a class="btn" href="/about/">About Earth Green <Icon name="arrow" /></a>
-      </div>
-      <ul class="promises" role="list">
-        {promises.map((p, i) => (
-          <li data-reveal style={`transition-delay:${i * 70}ms`}>
-            <span class="p-icon"><Icon name={p.icon} size={24} /></span>
-            <h3>{p.title}</h3>
-            <p>{p.text}</p>
-          </li>
-        ))}
-      </ul>
+    <div class="wrap why-inner">
+      <p class="eyebrow">Why Earth Green</p>
+      <h2 id="why-h">Reliable garden maintenance with consistent workmanship and <span class="lime">direct communication.</span></h2>
+      <a class="btn" href="/about/">About Earth Green <Icon name="arrow" /></a>
     </div>
   </section>
   <div class="bg-cream-edge"><GrassEdge color="var(--soil)" flip seed={11} /></div>
@@ -164,7 +142,7 @@ const faqs = [
   <section class="section" aria-labelledby="how-h">
     <div class="wrap">
       <div class="section-head center">
-        <p class="eyebrow">Getting started</p>
+        <p class="eyebrow">Process</p>
         <h2 id="how-h">How it works</h2>
       </div>
       <HowItWorks />
@@ -179,9 +157,8 @@ const faqs = [
   <section class="section-tight bg-sand areas" aria-labelledby="areas-h">
     <div class="wrap areas-grid">
       <div>
-        <p class="eyebrow">Service area</p>
-        <h2 id="areas-h">{site.base.suburb} and surrounding suburbs</h2>
-        <p class="muted">If your suburb isn’t listed, please get in touch to check availability.</p>
+        <h2 id="areas-h">Service area</h2>
+        <p class="muted">Based in {site.base.suburb}, servicing residential properties across Perth and surrounding suburbs.</p>
       </div>
       <ul class="area-chips" role="list">
         {primaryAreas.map((a, i) => (
@@ -196,7 +173,6 @@ const faqs = [
   <section class="section bg-paper" aria-labelledby="faq-h">
     <div class="wrap-narrow">
       <div class="section-head center">
-        <p class="eyebrow">FAQ</p>
         <h2 id="faq-h">Frequently asked questions</h2>
       </div>
       <Faq faqs={faqs} />
@@ -266,15 +242,9 @@ const faqs = [
   .all-link { margin-top: 32px; text-align: center; }
 
   /* Why */
-  .why-grid { display: grid; gap: 40px; }
-  .why .section-head { justify-items: start; }
-  @media (min-width: 1000px) { .why-grid { grid-template-columns: 0.9fr 1.1fr; align-items: start; } .why .section-head { position: sticky; top: 120px; } }
+  .why-inner { display: grid; gap: 1.4rem; justify-items: start; max-width: 900px; }
+  .why h2 { font-size: var(--step-4); color: #fff; }
   .why h2 .lime { color: var(--lime); }
-  .promises { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); }
-  .promises li { background: rgb(255 255 255 / 0.05); border: 1px solid rgb(255 255 255 / 0.1); border-radius: var(--radius); padding: 24px; }
-  .p-icon { display: inline-grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; background: var(--lime); color: var(--soil); }
-  .promises h3 { font-size: var(--step-1); margin-top: 1rem; color: #fff; }
-  .promises p { margin-top: 0.5rem; color: #e3d3bd; }
   .bg-cream-edge { background: var(--cream); }
 
   /* How */

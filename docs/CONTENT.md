@@ -19,17 +19,18 @@ Each service is a Markdown file in `src/content/services/`. All of them appear o
 ---
 title: Mulching                      # Section heading
 shortTitle: Mulching                 # Used in menus and lists
-summary: One sentence.
+summary: One factual sentence describing the service.
 category: cleanups                   # regular | cleanups | property
 order: 7                             # Sort order
 icon: wheelbarrow                    # mower, hedge, weed, secateurs, rake, clean, wheelbarrow, leaves, trailer, key, sign, couch
 image: ../../assets/photos/soil-trowel.jpg
 imageAlt: Describe the photo for screen readers
 includes: [ … ]                      # "What's included" bullet list
-byArrangement: false                 # true shows an "ask us first" note
+byArrangement: false
 ---
-Body text in plain paragraphs.
 ```
+
+No body text is needed: the summary and the "includes" list are all that's shown.
 
 **Tip:** if a line contains a colon followed by a space, wrap the text in quotes.
 
@@ -67,6 +68,12 @@ All current photos are licensed stock (see `src/assets/photos/CREDITS.md`) and a
 - Use landscape JPGs at least 1600px wide, then run `npm run images`.
 
 ## Wording guidelines
+
+**Describe the service, not the sales pitch.** Use as few words as possible.
+- State what the service is and what it includes. Nothing else.
+- Don't explain techniques, justify basic expectations (turning up on time, cleaning up), or upsell other services.
+- No casual phrases, jokes or exaggeration.
+
 
 - Keep claims verifiable: no "Perth's #1", no years of experience or job counts unless true.
 - Avoid environmental claims ("eco-friendly", "sustainable") unless you can back them up. Australian Consumer Law treats unsupported green claims as misleading.

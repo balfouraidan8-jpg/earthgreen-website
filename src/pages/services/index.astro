@@ -1,5 +1,5 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { getCollection } from 'astro:content';
 import { Picture } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
@@ -11,14 +11,13 @@ import BeforeAfterPair from '../../components/BeforeAfterPair.astro';
 import { breadcrumbs } from '../../lib/schema';
 
 const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
-const rendered = await Promise.all(services.map(async (s) => ({ s, Content: (await render(s)).Content })));
 const results = (await getCollection('results', ({ data }) => !data.draft)).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 const resultsFor = (id: string) => results.filter((r) => r.data.service.id === id).slice(0, 2);
 
 const groups = [
-  { key: 'regular', title: 'Regular maintenance', text: 'Scheduled maintenance at a frequency that suits your property, or as a one-off service.' },
-  { key: 'cleanups', title: 'Garden clean-ups', text: 'One-off work to restore overgrown or neglected gardens.' },
-  { key: 'property', title: 'Property preparation', text: 'Preparation for end-of-lease inspections and property sales, plus rubbish removal by arrangement.' },
+  { key: 'regular', title: 'Regular maintenance' },
+  { key: 'cleanups', title: 'Garden clean-ups' },
+  { key: 'property', title: 'Property preparation' },
 ] as const;
 ---
 <BaseLayout
@@ -29,7 +28,7 @@ const groups = [
   <PageHero
     eyebrow="Services"
     title="Our services"
-    lede="Regular garden maintenance, one-off clean-ups and property preparation across Perth’s south-east. All work is quoted on site, free of charge."
+    lede="Residential garden maintenance across Perth’s south-east. All work is quoted on site, free of charge."
     crumbs={[{ name: 'Services' }]}
   >
     <ContactButtons location="services_hero" size="md" />
@@ -49,23 +48,19 @@ const groups = [
         <div class="group-head">
           <p class="eyebrow">{String(gi + 1).padStart(2, '0')}</p>
           <h2 id={`g-${g.key}`}>{g.title}</h2>
-          <p class="muted">{g.text}</p>
         </div>
         <div class="list">
-          {rendered.filter(({ s }) => s.data.category === g.key).map(({ s, Content }, i) => (
+          {services.filter((s) => s.data.category === g.key).map((s, i) => (
             <article class:list={['svc', { flip: i % 2 === 1 }]} id={s.id} aria-labelledby={`${s.id}-h`}>
               <div class="svc-img">
-                <Picture src={s.data.image} formats={['avif', 'webp']} alt={s.data.imageAlt} widths={[400, 640, 900]} sizes="(min-width: 960px) 440px, 92vw" />
+                <Picture src={s.data.image} formats={['avif', 'webp']} alt={s.data.imageAlt} widths={[400, 640, 900]} sizes="(min-width: 900px) 380px, 92vw" />
               </div>
               <div class="svc-body">
                 <div class="svc-title">
                   <span class="ic"><ServiceIcon name={s.data.icon} size={40} /></span>
                   <h3 id={`${s.id}-h`}>{s.data.title}</h3>
                 </div>
-                {s.data.byArrangement && <p class="chip chip-lime">Available by arrangement</p>}
                 <p class="summary">{s.data.summary}</p>
-                <div class="prose"><Content /></div>
-                <h4>What’s included</h4>
                 <ul class="ticks">{s.data.includes.map((x) => <li>{x}</li>)}</ul>
               </div>
               {resultsFor(s.id).length > 0 && (
@@ -100,23 +95,20 @@ const groups = [
   .group-head h2 { font-size: var(--step-3); }
 
   .list { display: grid; gap: clamp(28px, 4vw, 48px); }
-  .svc { display: grid; gap: 24px 48px; align-items: start; padding-bottom: clamp(28px, 4vw, 48px); border-bottom: 1px solid var(--line); }
+  .svc { display: grid; gap: 20px 40px; align-items: center; padding-bottom: clamp(28px, 4vw, 48px); border-bottom: 1px solid var(--line); }
   .list .svc:last-child { border-bottom: 0; padding-bottom: 0; }
   @media (min-width: 900px) {
-    .svc { grid-template-columns: 0.85fr 1.15fr; }
-    .svc.flip .svc-img { order: 2; }
+    .svc { grid-template-columns: 380px 1fr; }
+    .svc.flip { grid-template-columns: 1fr 380px; } .svc.flip .svc-img { order: 2; }
   }
   .svc:target .svc-body { box-shadow: inset 6px 0 0 var(--lime); padding-left: 18px; }
-  .svc-img { border-radius: var(--radius-l); overflow: hidden; aspect-ratio: 4 / 3; box-shadow: var(--shadow); }
+  .svc-img { border-radius: var(--radius); overflow: hidden; aspect-ratio: 3 / 2; box-shadow: var(--shadow); }
   .svc-img :global(img) { width: 100%; height: 100%; object-fit: cover; }
   .svc-body { display: grid; gap: 0.9rem; justify-items: start; transition: padding 0.2s; }
   .svc-title { display: flex; align-items: center; gap: 14px; }
   .ic { flex: none; width: 60px; height: 60px; border-radius: 18px; background: var(--cream); border: 1px solid var(--line); display: grid; place-items: center; }
   .bg-paper .ic { background: var(--cream); }
   h3 { font-size: var(--step-2); }
-  .summary { font-size: var(--step-1); font-weight: 600; line-height: 1.4; }
-  .prose { color: var(--ink-muted); max-width: 62ch; }
-  .prose :global(p + p) { margin-top: 0.8rem; }
+  .summary { font-size: var(--step-1); line-height: 1.45; max-width: 52ch; }
   .svc-results { order: 3; grid-column: 1 / -1; display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr)); }
-  h4 { margin-top: 0.4rem; font-size: var(--step-0); text-transform: uppercase; letter-spacing: 0.06em; }
 </style>

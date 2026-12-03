@@ -9,23 +9,23 @@ import { primaryAreas, nearbyAreas } from '../data/areas';
 import { breadcrumbs } from '../lib/schema';
 
 const cards: { icon: IconName; label: string; value: string; href: string; track: string; external: boolean; note: string }[] = [
-  { icon: 'phone' as const, label: 'Phone', value: site.phone.display, href: contactLinks.tel, track: 'call_click', external: false, note: 'The quickest way to book an on-site quote' },
+  { icon: 'phone' as const, label: 'Phone', value: site.phone.display, href: contactLinks.tel, track: 'call_click', external: false, note: '' },
   ...(site.whatsapp.enabled
-    ? [{ icon: 'whatsapp' as const, label: 'WhatsApp', value: 'Send a message', href: contactLinks.whatsapp, track: 'whatsapp_click', external: true, note: 'Useful for sending photos of the job' }]
+    ? [{ icon: 'whatsapp' as const, label: 'WhatsApp', value: 'Send a message', href: contactLinks.whatsapp, track: 'whatsapp_click', external: true, note: '' }]
     : []),
-  { icon: 'mail' as const, label: 'Email', value: site.email.address, href: contactLinks.email, track: 'email_click', external: false, note: 'For general enquiries and quote requests' },
-  ...socialLinks.map((s) => ({ icon: s.key, label: s.label, value: `Earth Green on ${s.label}`, href: s.href, track: 'social_click', external: true, note: 'Recent work and updates' })),
+  { icon: 'mail' as const, label: 'Email', value: site.email.address, href: contactLinks.email, track: 'email_click', external: false, note: '' },
+  ...socialLinks.map((s) => ({ icon: s.key, label: s.label, value: `Earth Green on ${s.label}`, href: s.href, track: 'social_click', external: true, note: '' })),
 ];
 ---
 <BaseLayout
   title="Contact Earth Green | Gardener in Victoria Park, Perth"
-  description={`Call ${site.phone.display}, WhatsApp or email Earth Green to book a free in-person garden quote. Based in Victoria Park, servicing South Perth, Como and surrounds.`}
+  description={`Call ${site.phone.display}, WhatsApp or email Earth Green to arrange a free on-site quote. Based in Victoria Park, servicing South Perth, Como and surrounds.`}
   schema={[breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Contact', path: '/contact/' }])]}
 >
   <PageHero
     eyebrow="Contact"
     title="Contact Earth Green"
-    lede="Quotes are provided free of charge, on site. Contact us by phone, WhatsApp or email to arrange a suitable time."
+    lede="Contact Earth Green to discuss your property maintenance requirements. All quotes are provided on site, free of charge."
     crumbs={[{ name: 'Contact' }]}
   />
 
@@ -39,7 +39,7 @@ const cards: { icon: IconName; label: string; value: string; href: string; track
               <span class="ci"><Icon name={c.icon} size={26} /></span>
               <span class="cl">{c.label}</span>
               <span class="cv">{c.value}</span>
-              <span class="cn">{c.note}</span>
+              {c.note && <span class="cn">{c.note}</span>}
               {c.external && <span class="visually-hidden">(opens in a new tab)</span>}
             </a>
           </li>
@@ -51,9 +51,8 @@ const cards: { icon: IconName; label: string; value: string; href: string; track
   <section class="section-tight" aria-labelledby="areas-h">
     <div class="wrap grid-areas">
       <div>
-        <p class="eyebrow">Service area</p>
-        <h2 id="areas-h">Based in {site.base.suburb}, servicing Perth’s south-east</h2>
-        <p class="muted lede-s">We focus on suburbs close to our {site.base.suburb} base, which allows us to be punctual and keep travel costs out of your quote.</p>
+        <h2 id="areas-h">Service area</h2>
+        <p class="muted lede-s">Based in {site.base.suburb}, servicing residential properties across Perth and surrounding suburbs.</p>
         <ul class="suburbs" role="list">
           {primaryAreas.map((a) => (
             <li><Icon name="pin" size={18} /> <strong>{a.name}</strong> <span class="pc">{a.postcode}</span></li>
@@ -61,7 +60,7 @@ const cards: { icon: IconName; label: string; value: string; href: string; track
         </ul>
         <h3 class="nearby-h">Also nearby</h3>
         <ul class="nearby" role="list">{nearbyAreas.map((a) => <li class="chip">{a.name}</li>)}</ul>
-        <p class="ask"><strong>Don’t see your suburb?</strong> Please get in touch to check availability.</p>
+        <p class="ask">Other suburbs by arrangement.</p>
       </div>
       <AreaMap />
     </div>
