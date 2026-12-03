@@ -12,7 +12,7 @@ export const site = {
   legalName: 'Earth Green',
   tagline: 'Gardening & property maintenance',
   description:
-    'Garden maintenance based in Victoria Park, servicing the Perth metropolitan area. Lawn mowing, hedge trimming, weeding, pruning and garden clean-ups. Free on-site quotes.',
+    'Garden maintenance for homes across Perth. Lawn mowing, hedge trimming, weeding, pruning and garden clean-ups. Free on-site quotes.',
 
   owner: {
     /** First name shown on the About page. */
@@ -110,7 +110,7 @@ export const socialLinks = (Object.keys(site.social) as SocialKey[])
 /** Where Earth Green works. Used everywhere the site mentions location. */
 export const serviceArea = {
   region: 'Perth metropolitan area',
-  statement: 'Based in Victoria Park, servicing the Perth metropolitan area.',
+  statement: 'Servicing homes across Perth.',
 };
 
 export const nav = [

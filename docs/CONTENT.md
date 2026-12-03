@@ -38,7 +38,7 @@ To **remove** a service, delete its file. To **hide** one temporarily, rename it
 
 ## Service area
 
-The site states: "Based in Victoria Park, servicing the Perth metropolitan area." Change it in one place, `serviceArea` in `src/config/site.ts`, and it updates everywhere (homepage, Contact page, footer and Google business data). There is deliberately no suburb list or map, so enquiries from anywhere in Perth aren't discouraged.
+The site states: "Servicing homes across Perth." Victoria Park only appears as the footer address and in the business details Google reads (good for local search) and is never presented as a limit. Change it in one place, `serviceArea` in `src/config/site.ts`, and it updates everywhere (homepage, Contact page, footer and Google business data). There is deliberately no suburb list or map, so enquiries from anywhere in Perth aren't discouraged.
 
 ## Adding before & after photos
 

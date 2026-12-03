@@ -33,25 +33,24 @@ const categories = [
 
 const faqs = [
   { q: 'How are quotes provided?', a: 'All quotes are provided on site, free of charge.' },
-  { q: 'Which areas do you service?', a: 'Earth Green is based in Victoria Park and services the Perth metropolitan area.' },
+  { q: 'Which areas do you service?', a: 'Homes across the Perth metropolitan area.' },
   { q: 'Is green waste removal included?', a: 'Yes.' },
   { q: 'Do you provide landscaping or tree removal?', a: 'No. Earth Green does not provide major landscaping, construction or large tree removal.' },
 ];
 ---
 <BaseLayout
-  title="Gardener & Lawn Mowing in Perth | Earth Green, Victoria Park"
-  description="Garden maintenance based in Victoria Park, servicing the Perth metropolitan area. Lawn mowing, hedge trimming, weeding, pruning and clean-ups. Free quotes."
+  title="Gardener & Lawn Mowing in Perth | Earth Green"
+  description="Garden maintenance for homes across Perth. Lawn mowing, hedge trimming, weeding, pruning and garden clean-ups. Free on-site quotes."
   schema={[faqSchema(faqs)]}
 >
   <!-- ============ HERO ============ -->
   <section class="hero flyer-wash" aria-labelledby="hero-h">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow">Garden maintenance · Victoria Park, Perth</p>
+        <p class="eyebrow">Garden maintenance · Perth</p>
         <h1 id="hero-h">Professional garden care for <span class="mark">Perth homes.</span></h1>
         <p class="lede">
-          Residential lawn mowing, hedge trimming, garden clean-ups and property maintenance. Based in {site.base.suburb},
-          servicing the Perth metropolitan area.
+          Residential lawn mowing, hedge trimming, garden clean-ups and property maintenance for homes across Perth.
         </p>
         <ContactButtons location="hero" />
         <ul class="hero-ticks" role="list">
@@ -81,7 +80,7 @@ const faqs = [
         </div>
         <div class="base-card">
           <Icon name="pin" size={22} />
-          <div><strong>Based in {site.base.suburb}</strong><span>Servicing the Perth metropolitan area</span></div>
+          <div><strong>Servicing all of Perth</strong><span>Free on-site quotes</span></div>
         </div>
       </div>
     </div>
